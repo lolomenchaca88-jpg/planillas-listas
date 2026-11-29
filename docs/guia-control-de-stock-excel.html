@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo llevar el control de stock en Excel (paso a paso, con fórmulas)</title>
+<meta name="description" content="Guía simple para llevar el control de stock e inventario en Excel o Google Sheets: qué columnas usar, fórmulas de stock actual, punto de reposición y valor del inventario.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-control-de-stock-excel.html">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.6}
+.w{max-width:680px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px;line-height:1.25}
+h2{font-size:21px;color:#1f7a4d;margin:28px 0 8px}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:18px 22px;margin:18px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:5px;font-size:14px;word-break:break-word}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#e8f5ee}
+.tw{overflow-x:auto}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center;margin:28px 0}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Cómo llevar el control de stock en Excel</h1>
+<p>Si tenés un comercio o vendés online, saber cuánto te queda de cada producto te evita quedarte sin mercadería o comprar de más. Con Excel (o Google Sheets) alcanza: estas son las 3 hojas y las fórmulas que necesitás.</p>
+
+<h2>1. Hoja «Productos»</h2>
+<p>Una fila por producto, con un código único. Columnas recomendadas:</p>
+<div class="tw"><table>
+<tr><th>A Código</th><th>B Producto</th><th>C Costo</th><th>D Precio</th><th>E Stock inicial</th><th>F Stock mínimo</th></tr>
+<tr><td>P001</td><td>Remera blanca M</td><td>4000</td><td>7500</td><td>20</td><td>5</td></tr>
+</table></div>
+
+<h2>2. Hojas «Compras» y «Ventas»</h2>
+<p>Cada movimiento es una fila nueva: <b>fecha, código, cantidad</b> (y precio en ventas). Nunca borres ni pises datos: siempre agregás abajo. Así tenés historial y el stock se calcula solo.</p>
+
+<h2>3. Fórmula de stock actual</h2>
+<p>En la hoja Productos agregá la columna G «Stock actual»:</p>
+<div class="box"><code>=E2 + SUMAR.SI(Compras!B:B; A2; Compras!C:C) - SUMAR.SI(Ventas!B:B; A2; Ventas!C:C)</code></div>
+<p>Stock inicial + todo lo que compraste − todo lo que vendiste de ese código. En Excel en inglés es <code>SUMIF</code>.</p>
+
+<h2>4. Alerta de reposición</h2>
+<p>Columna H «¿Reponer?»:</p>
+<div class="box"><code>=SI(G2&lt;=F2; "REPONER"; "OK")</code></div>
+<p>Sumale formato condicional (relleno rojo cuando dice REPONER) y vas a ver de un vistazo qué pedir al proveedor.</p>
+
+<h2>5. Valor del stock y margen</h2>
+<ul>
+<li>Valor del inventario a costo: <code>=SUMAPRODUCTO(C2:C200; G2:G200)</code></li>
+<li>Margen por producto: <code>=(D2-C2)/D2</code> con formato de porcentaje.</li>
+</ul>
+<p>¿No sabés a cuánto vender? Probá la <a href="calculadora-precio-venta.html">calculadora de precio de venta</a>.</p>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><b>Escribir el nombre en vez del código</b>: un espacio de más y SUMAR.SI no lo encuentra. Usá códigos y una lista desplegable.</li>
+<li><b>Editar el stock a mano</b>: rompe el historial. Si hay diferencias, cargá un ajuste como compra o venta.</li>
+<li><b>No hacer conteo físico</b>: una vez por mes contá y corregí con un ajuste.</li>
+</ul>
+
+<div class="cta"><b>¿Preferís no armarla vos?</b><p>La planilla <b>Control de Stock y Ventas</b> ya trae todo esto: stock automático, alertas de reposición, ganancia por venta y resumen mensual. Excel y Google Sheets.</p><a class="btn" href="index.html#productos">Ver la planilla</a></div>
+<p><small>Las fórmulas usan «;» como separador (configuración en español). Si tu Excel usa «,», reemplazalo.</small></p>
+</div>
+</body></html>
