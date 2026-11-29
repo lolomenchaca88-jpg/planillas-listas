@@ -1,0 +1,4 @@
+# Errores abiertos
+(ninguno)
+
+# Resueltos

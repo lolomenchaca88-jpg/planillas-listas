@@ -1,0 +1,193 @@
+"""Genera los productos Excel de Planillas Listas. Uso: python3 build_products.py <carpeta_salida>"""
+import sys, os
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.formatting.rule import CellIsRule
+from openpyxl.chart import BarChart, Reference
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "productos"
+os.makedirs(OUT, exist_ok=True)
+VERDE = "1F7A4D"; CLARO = "E8F5EE"; ROJO = "FDE2E1"
+H = Font(bold=True, color="FFFFFF"); HF = PatternFill("solid", fgColor=VERDE)
+IN = PatternFill("solid", fgColor="FFF8DC")  # celdas para completar
+thin = Side(style="thin", color="CCCCCC"); B = Border(left=thin, right=thin, top=thin, bottom=thin)
+MON = '"$"#,##0.00'
+
+def head(ws, row, cols, widths=None):
+    for i, c in enumerate(cols, 1):
+        x = ws.cell(row=row, column=i, value=c); x.font = H; x.fill = HF
+        x.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True); x.border = B
+    if widths:
+        for i, w in enumerate(widths, 1): ws.column_dimensions[chr(64 + i)].width = w
+    ws.freeze_panes = ws.cell(row=row + 1, column=1)
+
+def title(ws, t, sub):
+    ws["A1"] = t; ws["A1"].font = Font(bold=True, size=16, color=VERDE)
+    ws["A2"] = sub; ws["A2"].font = Font(italic=True, color="666666")
+
+def instr(wb, nombre, pasos):
+    ws = wb.create_sheet("Instrucciones", 0)
+    title(ws, nombre, "Planillas Listas · Completá solo las celdas amarillas. El resto se calcula solo.")
+    for i, p in enumerate(pasos, 4):
+        ws.cell(row=i, column=1, value=f"{i-3}. {p}")
+    ws.column_dimensions["A"].width = 110
+    ws.cell(row=len(pasos) + 6, column=1, value="Soporte y actualizaciones gratis: respondé el mail de compra.").font = Font(color="666666")
+
+# ---------- 1. Control de Stock y Ventas ----------
+def stock():
+    wb = Workbook(); P = wb.active; P.title = "Productos"
+    title(P, "Productos y Stock", "Cargá tus productos una vez. El stock se actualiza con Compras y Ventas.")
+    head(P, 4, ["Código", "Producto", "Costo unit.", "Precio venta", "Margen %", "Stock inicial", "Compras", "Ventas", "Stock actual", "Stock mínimo", "Estado", "Valor stock"],
+         [10, 28, 12, 12, 10, 11, 10, 10, 11, 11, 12, 14])
+    C = wb.create_sheet("Compras"); title(C, "Compras / Ingresos de mercadería", "")
+    head(C, 4, ["Fecha", "Código", "Producto", "Cantidad", "Costo unit.", "Total", "Proveedor"], [12, 10, 28, 10, 12, 14, 22])
+    V = wb.create_sheet("Ventas"); title(V, "Ventas", "")
+    head(V, 4, ["Fecha", "Código", "Producto", "Cantidad", "Precio unit.", "Total", "Ganancia", "Cliente", "Medio de pago"], [12, 10, 28, 10, 12, 14, 14, 22, 16])
+    N = 300
+    for r in range(5, 5 + 200):
+        for col in "ABCDFJ": P[f"{col}{r}"].fill = IN
+        P[f"E{r}"] = f'=IF(AND(C{r}>0,D{r}>0),(D{r}-C{r})/D{r},"")'
+        P[f"G{r}"] = f'=IF(A{r}="","",SUMIF(Compras!$B$5:$B${N},A{r},Compras!$D$5:$D${N}))'
+        P[f"H{r}"] = f'=IF(A{r}="","",SUMIF(Ventas!$B$5:$B${N},A{r},Ventas!$D$5:$D${N}))'
+        P[f"I{r}"] = f'=IF(A{r}="","",F{r}+G{r}-H{r})'
+        P[f"K{r}"] = f'=IF(A{r}="","",IF(I{r}<=0,"SIN STOCK",IF(I{r}<=J{r},"REPONER","OK")))'
+        P[f"L{r}"] = f'=IF(A{r}="","",I{r}*C{r})'
+        for col in "CDL": P[f"{col}{r}"].number_format = MON
+        P[f"E{r}"].number_format = "0.0%"
+    P.conditional_formatting.add("K5:K204", CellIsRule(operator="equal", formula=['"REPONER"'], fill=PatternFill("solid", fgColor="FFE699")))
+    P.conditional_formatting.add("K5:K204", CellIsRule(operator="equal", formula=['"SIN STOCK"'], fill=PatternFill("solid", fgColor=ROJO)))
+    lk = lambda r: f'=IF(B{r}="","",IFERROR(VLOOKUP(B{r},Productos!$A$5:$D$204,2,FALSE),"código inexistente"))'
+    dvp = DataValidation(type="list", formula1='"Efectivo,Transferencia,Débito,Crédito,Mercado Pago,Otro"', allow_blank=True); V.add_data_validation(dvp)
+    for r in range(5, N + 1):
+        for col in "ABDE": C[f"{col}{r}"].fill = IN
+        C[f"C{r}"] = lk(r); C[f"F{r}"] = f'=IF(D{r}="","",D{r}*E{r})'; C[f"G{r}"].fill = IN
+        C[f"A{r}"].number_format = "dd/mm/yyyy"
+        for col in "ABDEHI": V[f"{col}{r}"].fill = IN
+        V[f"C{r}"] = lk(r)
+        V[f"E{r}"] = f'=IF(B{r}="","",IFERROR(VLOOKUP(B{r},Productos!$A$5:$D$204,4,FALSE),""))'
+        V[f"E{r}"].fill = PatternFill("solid", fgColor=CLARO)
+        V[f"F{r}"] = f'=IF(D{r}="","",D{r}*E{r})'
+        V[f"G{r}"] = f'=IF(D{r}="","",F{r}-D{r}*IFERROR(VLOOKUP(B{r},Productos!$A$5:$D$204,3,FALSE),0))'
+        V[f"A{r}"].number_format = "dd/mm/yyyy"
+        for col in "EF": C[f"{col}{r}"].number_format = MON
+        for col in "EFG": V[f"{col}{r}"].number_format = MON
+        dvp.add(f"I{r}")
+    R = wb.create_sheet("Resumen", 1); title(R, "Resumen del negocio", "Elegí mes y año.")
+    R["A4"], R["B4"] = "Mes (1-12)", 1; R["A5"], R["B5"] = "Año", 2026
+    R["B4"].fill = IN; R["B5"].fill = IN
+    rows = [("Ventas del mes", f'=SUMPRODUCT((MONTH(Ventas!A5:A{N})=B4)*(YEAR(Ventas!A5:A{N})=B5)*(Ventas!A5:A{N}<>""),N(+Ventas!F5:F{N}))'),
+            ("Ganancia bruta del mes", f'=SUMPRODUCT((MONTH(Ventas!A5:A{N})=B4)*(YEAR(Ventas!A5:A{N})=B5)*(Ventas!A5:A{N}<>""),N(+Ventas!G5:G{N}))'),
+            ("Compras del mes", f'=SUMPRODUCT((MONTH(Compras!A5:A{N})=B4)*(YEAR(Compras!A5:A{N})=B5)*(Compras!A5:A{N}<>""),N(+Compras!F5:F{N}))'),
+            ("Ventas totales (histórico)", f"=SUM(Ventas!F5:F{N})"),
+            ("Valor del stock actual", "=SUM(Productos!L5:L204)"),
+            ("Productos a reponer", '=COUNTIF(Productos!K5:K204,"REPONER")+COUNTIF(Productos!K5:K204,"SIN STOCK")')]
+    for i, (k, f) in enumerate(rows, 7):
+        R[f"A{i}"] = k; R[f"B{i}"] = f; R[f"A{i}"].font = Font(bold=True)
+        if i < 12: R[f"B{i}"].number_format = MON
+    R.column_dimensions["A"].width = 30; R.column_dimensions["B"].width = 18
+    # ejemplo
+    P.append([]);
+    for r, row in enumerate([("A001", "Remera algodón", 4500, 9900, 10, 3), ("A002", "Buzo frisa", 9800, 21000, 5, 2)], 5):
+        for col, v in zip("ABCDFJ", row): P[f"{col}{r}"] = v
+    instr(wb, "Control de Stock y Ventas", [
+        "En 'Productos' cargá código, nombre, costo, precio, stock inicial y stock mínimo (hay 2 de ejemplo: borralos).",
+        "Cada vez que entra mercadería, anotala en 'Compras' con el código. El nombre aparece solo.",
+        "Cada venta va en 'Ventas': fecha, código y cantidad. El precio, total y ganancia se calculan solos.",
+        "La columna 'Estado' te avisa en amarillo cuándo reponer y en rojo cuando no hay stock.",
+        "En 'Resumen' elegí mes y año para ver ventas, ganancia y compras del mes.",
+        "Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.save(f"{OUT}/control-stock-ventas.xlsx")
+
+# ---------- 2. Presupuesto y Finanzas Personales ----------
+def finanzas():
+    wb = Workbook(); M = wb.active; M.title = "Movimientos"
+    title(M, "Movimientos", "Anotá cada ingreso y gasto.")
+    head(M, 4, ["Fecha", "Tipo", "Categoría", "Detalle", "Monto"], [12, 12, 20, 34, 14])
+    cats_g = ["Alquiler/Vivienda", "Supermercado", "Servicios", "Transporte", "Salud", "Educación", "Salidas", "Ropa", "Tarjeta/Deudas", "Ahorro", "Otros"]
+    cats_i = ["Sueldo", "Ventas/Changas", "Otros ingresos"]
+    dvt = DataValidation(type="list", formula1='"Ingreso,Gasto"'); dvc = DataValidation(type="list", formula1="=Categorias!$A$2:$A$15")
+    M.add_data_validation(dvt); M.add_data_validation(dvc)
+    N = 600
+    for r in range(5, N + 1):
+        for col in "ABCDE": M[f"{col}{r}"].fill = IN
+        M[f"A{r}"].number_format = "dd/mm/yyyy"; M[f"E{r}"].number_format = MON
+        dvt.add(f"B{r}"); dvc.add(f"C{r}")
+    K = wb.create_sheet("Categorias"); K["A1"], K["B1"] = "Categoría", "Presupuesto mensual"; K["A1"].font = K["B1"].font = Font(bold=True)
+    for i, c in enumerate(cats_i + cats_g, 2):
+        K[f"A{i}"] = c; K[f"B{i}"].fill = IN; K[f"B{i}"].number_format = MON
+    K.column_dimensions["A"].width = 22; K.column_dimensions["B"].width = 20
+    R = wb.create_sheet("Mes", 1); title(R, "Tablero del mes", "Elegí mes y año.")
+    R["A4"], R["B4"], R["A5"], R["B5"] = "Mes (1-12)", 1, "Año", 2026; R["B4"].fill = R["B5"].fill = IN
+    cond = f'(MONTH(Movimientos!$A$5:$A${N})=$B$4)*(YEAR(Movimientos!$A$5:$A${N})=$B$5)*(Movimientos!$A$5:$A${N}<>"")'
+    R["A7"], R["B7"] = "Ingresos", f'=SUMPRODUCT({cond}*(Movimientos!$B$5:$B${N}="Ingreso"),N(+Movimientos!$E$5:$E${N}))'
+    R["A8"], R["B8"] = "Gastos", f'=SUMPRODUCT({cond}*(Movimientos!$B$5:$B${N}="Gasto"),N(+Movimientos!$E$5:$E${N}))'
+    R["A9"], R["B9"] = "Te queda", "=B7-B8"
+    R["A10"], R["B10"] = "% ahorrado", '=IF(B7=0,"",B9/B7)'; R["B10"].number_format = "0.0%"
+    for c in ("B7", "B8", "B9"): R[c].number_format = MON
+    for c in ("A7", "A8", "A9", "A10"): R[c].font = Font(bold=True)
+    head(R, 12, ["Categoría", "Gastado", "Presupuesto", "Diferencia", "Estado"], [22, 14, 14, 14, 14]); R.freeze_panes = None
+    for i, c in enumerate(cats_g, 13):
+        R[f"A{i}"] = c
+        R[f"B{i}"] = f'=SUMPRODUCT({cond}*(Movimientos!$B$5:$B${N}="Gasto")*(Movimientos!$C$5:$C${N}=A{i}),N(+Movimientos!$E$5:$E${N}))'
+        R[f"C{i}"] = f"=IFERROR(VLOOKUP(A{i},Categorias!$A$2:$B$15,2,FALSE),0)"
+        R[f"D{i}"] = f"=C{i}-B{i}"
+        R[f"E{i}"] = f'=IF(C{i}=0,"",IF(B{i}>C{i},"TE PASASTE","OK"))'
+        for col in "BCD": R[f"{col}{i}"].number_format = MON
+    last = 12 + len(cats_g)
+    R.conditional_formatting.add(f"E13:E{last}", CellIsRule(operator="equal", formula=['"TE PASASTE"'], fill=PatternFill("solid", fgColor=ROJO)))
+    ch = BarChart(); ch.title = "Gasto vs presupuesto"; ch.height = 8; ch.width = 18
+    ch.add_data(Reference(R, min_col=2, max_col=3, min_row=12, max_row=last), titles_from_data=True)
+    ch.set_categories(Reference(R, min_col=1, min_row=13, max_row=last)); R.add_chart(ch, "G4")
+    instr(wb, "Presupuesto y Finanzas Personales", [
+        "En 'Categorias' poné cuánto querés gastar por mes en cada rubro (podés renombrar categorías).",
+        "En 'Movimientos' anotá cada ingreso y gasto: fecha, tipo, categoría y monto.",
+        "En 'Mes' elegí mes y año: ves cuánto entró, cuánto salió, cuánto te queda y en qué te pasaste.",
+        "El gráfico compara lo gastado contra lo presupuestado.",
+        "Tip: cargá los gastos una vez por día, te lleva 2 minutos."])
+    wb.save(f"{OUT}/presupuesto-finanzas-personales.xlsx")
+
+# ---------- 3. Pagos y comisiones por quincena ----------
+def quincena():
+    wb = Workbook(); E = wb.active; E.title = "Personal"
+    title(E, "Personal", "Cargá a cada persona y cómo se le paga.")
+    head(E, 4, ["Nombre", "Tarifa por tarea", "Tarifa por hora", "% comisión"], [22, 16, 16, 12])
+    for r in range(5, 35):
+        for col in "ABCD": E[f"{col}{r}"].fill = IN
+        E[f"B{r}"].number_format = E[f"C{r}"].number_format = MON; E[f"D{r}"].number_format = "0.0%"
+    for r, row in enumerate([("Juan", 3000, 2500, 0.05), ("Ana", 3500, 2800, 0.05)], 5):
+        for col, v in zip("ABCD", row): E[f"{col}{r}"] = v
+    D = wb.create_sheet("Registro diario"); title(D, "Registro diario", "Una fila por persona por día.")
+    head(D, 4, ["Fecha", "Nombre", "Tareas", "Horas", "Ventas generadas", "Adelanto", "Quincena", "A pagar"], [12, 22, 10, 10, 16, 12, 22, 14])
+    dv = DataValidation(type="list", formula1="=Personal!$A$5:$A$34"); D.add_data_validation(dv)
+    N = 1000
+    for r in range(5, N + 1):
+        for col in "ABCDEF": D[f"{col}{r}"].fill = IN
+        D[f"A{r}"].number_format = "dd/mm/yyyy"; dv.add(f"B{r}")
+        D[f"G{r}"] = f'=IF(A{r}="","",TEXT(A{r},"mm/yyyy")&IF(DAY(A{r})<=15," - 1ra"," - 2da"))'
+        D[f"H{r}"] = (f'=IF(B{r}="","",C{r}*IFERROR(VLOOKUP(B{r},Personal!$A$5:$D$34,2,FALSE),0)'
+                      f'+D{r}*IFERROR(VLOOKUP(B{r},Personal!$A$5:$D$34,3,FALSE),0)'
+                      f'+E{r}*IFERROR(VLOOKUP(B{r},Personal!$A$5:$D$34,4,FALSE),0)-F{r})')
+        for col in "EFH": D[f"{col}{r}"].number_format = MON
+    L = wb.create_sheet("Liquidación", 1); title(L, "Liquidación de quincena", "Elegí la quincena con el formato mm/aaaa - 1ra o 2da (ej: 01/2026 - 1ra).")
+    L["A4"], L["B4"] = "Quincena", "01/2026 - 1ra"; L["B4"].fill = IN; L["A4"].font = Font(bold=True)
+    head(L, 6, ["Nombre", "Tareas", "Horas", "Ventas", "Adelantos", "TOTAL A PAGAR"], [22, 12, 12, 16, 14, 18]); L.freeze_panes = None
+    rg = lambda c: f"'Registro diario'!${c}$5:${c}${N}"
+    for i in range(7, 37):
+        p = i - 2
+        L[f"A{i}"] = f'=IF(Personal!A{p}="","",Personal!A{p})'
+        for col, src in zip("BCDE", "CDEF"):
+            L[f"{col}{i}"] = f'=IF(A{i}="","",SUMIFS({rg(src)},{rg("B")},A{i},{rg("G")},$B$4))'
+        L[f"F{i}"] = f'=IF(A{i}="","",SUMIFS({rg("H")},{rg("B")},A{i},{rg("G")},$B$4))'
+        for col in "DEF": L[f"{col}{i}"].number_format = MON
+        L[f"F{i}"].font = Font(bold=True)
+    L["E38"], L["F38"] = "TOTAL", "=SUM(F7:F36)"; L["E38"].font = L["F38"].font = Font(bold=True); L["F38"].number_format = MON
+    instr(wb, "Pagos y Comisiones por Quincena", [
+        "En 'Personal' cargá a cada persona: lo que cobra por tarea, por hora y su % de comisión (dejá en 0 lo que no use).",
+        "En 'Registro diario' anotá cada día qué hizo cada uno: tareas, horas, ventas y adelantos.",
+        "La quincena se calcula sola según la fecha (1 al 15 = 1ra, 16 a fin de mes = 2da).",
+        "En 'Liquidación' escribí la quincena (ej: 01/2026 - 1ra) y ves cuánto pagarle a cada uno, ya descontados los adelantos.",
+        "Ideal para comercios, talleres, delivery, limpieza, vendedores y equipos con pago por tarea."])
+    wb.save(f"{OUT}/pagos-comisiones-quincena.xlsx")
+
+stock(); finanzas(); quincena(); print("ok", os.listdir(OUT))

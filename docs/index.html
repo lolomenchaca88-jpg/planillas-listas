@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planillas Listas · Plantillas Excel para emprendedores y pymes</title>
+<meta name="description" content="Plantillas de Excel y Google Sheets listas para usar: control de stock y ventas, presupuesto personal y liquidación de pagos por quincena. Descarga inmediata.">
+<style>
+:root{--v:#1f7a4d;--vc:#e8f5ee;--t:#1b1b1b;--g:#666}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);line-height:1.5}
+header{background:var(--v);color:#fff;padding:56px 20px 64px;text-align:center}
+header h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}header p{font-size:18px;max-width:640px;margin:0 auto 24px;opacity:.95}
+.btn{display:inline-block;background:#ffd84d;color:#1b1b1b;font-weight:700;padding:14px 26px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.s{background:var(--v);color:#fff}.wrap{max-width:1040px;margin:0 auto;padding:48px 20px}
+h2{text-align:center;font-size:30px;margin:0 0 8px}.sub{text-align:center;color:var(--g);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{border:1px solid #e3e3e3;border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card h3{margin:0 0 6px}.card ul{padding-left:18px;color:#333;flex:1}.precio{font-size:28px;font-weight:800;color:var(--v);margin:8px 0 14px}
+.combo{background:var(--vc);border:2px solid var(--v);border-radius:14px;padding:28px;text-align:center;margin-top:28px}
+.faq details{border-bottom:1px solid #eee;padding:14px 0}.faq summary{font-weight:600;cursor:pointer}
+footer{text-align:center;color:var(--g);padding:32px 20px;font-size:14px}a{color:var(--v)}
+</style>
+</head>
+<body>
+<header>
+<h1>Dejá de hacer cuentas a mano</h1>
+<p>Plantillas de Excel y Google Sheets en español, listas para usar en 5 minutos. Stock, ventas, gastos y pagos al personal: todo se calcula solo.</p>
+<a class="btn" href="#productos">Ver planillas</a>
+</header>
+
+<section class="wrap" id="productos">
+<h2>Planillas</h2><p class="sub">Pago único · Descarga inmediata · Funcionan en Excel y Google Sheets</p>
+<div class="grid">
+ <div class="card"><h3>Control de Stock y Ventas</h3>
+  <ul><li>Stock actual automático con alertas de reposición</li><li>Ganancia por venta y margen por producto</li><li>Resumen mensual de ventas, compras y valor del stock</li><li>Para comercios, emprendimientos y ventas online</li></ul>
+  <div class="precio">USD 7</div><a class="btn s" data-buy="stock" href="#">Comprar</a></div>
+ <div class="card"><h3>Presupuesto y Finanzas Personales</h3>
+  <ul><li>Ingresos, gastos y cuánto te queda cada mes</li><li>Presupuesto por categoría con alerta "te pasaste"</li><li>Gráfico de gasto vs presupuesto</li><li>% de ahorro automático</li></ul>
+  <div class="precio">USD 5</div><a class="btn s" data-buy="finanzas" href="#">Comprar</a></div>
+ <div class="card"><h3>Pagos y Comisiones por Quincena</h3>
+  <ul><li>Registro diario por persona: tareas, horas y ventas</li><li>Calcula comisiones y descuenta adelantos</li><li>Liquidación de cada quincena en un clic</li><li>Para talleres, comercios, delivery y equipos</li></ul>
+  <div class="precio">USD 7</div><a class="btn s" data-buy="quincena" href="#">Comprar</a></div>
+</div>
+<div class="combo"><h3 style="margin-top:0">Pack completo: las 3 planillas</h3>
+ <p>Ahorrás 37% y recibís gratis todas las planillas nuevas que saquemos.</p>
+ <div class="precio">USD 12</div><a class="btn" data-buy="pack" href="#">Quiero el pack</a></div>
+</section>
+
+<section class="wrap" style="background:#fafafa;max-width:none">
+<div style="max-width:720px;margin:0 auto;text-align:center">
+<h2>Gratis: calculadora de precio de venta</h2>
+<p class="sub">¿A cuánto tenés que vender para ganar lo que querés? Calculalo en 10 segundos.</p>
+<a class="btn s" href="calculadora-precio-venta.html">Usar la calculadora gratis</a>
+</div>
+</section>
+
+<section class="wrap faq" style="max-width:720px">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo la recibo?</summary><p>Apenas pagás te llega el archivo por mail para descargar.</p></details>
+<details><summary>¿Funciona en Google Sheets o en el celular?</summary><p>Sí. Se usa en Excel, en Google Sheets (Archivo → Importar) y en la app de Sheets del celular.</p></details>
+<details><summary>¿Necesito saber Excel?</summary><p>No. Completás las celdas amarillas y el resto se calcula solo. Cada planilla trae una hoja de instrucciones.</p></details>
+<details><summary>¿Cómo pago?</summary><p>Con tarjeta, débito y medios locales según tu país, a través de una plataforma de pago segura.</p></details>
+<details><summary>¿Y si no me sirve?</summary><p>Escribinos y te ayudamos a adaptarla. Si igual no te sirve, te devolvemos la plata dentro de los 7 días.</p></details>
+</section>
+
+<footer>© <span id="y"></span> Planillas Listas · <a href="calculadora-precio-venta.html">Calculadora gratis</a></footer>
+<script src="config.js"></script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-buy]').forEach(a=>{const u=(window.LINKS||{})[a.dataset.buy];
+ if(u){a.href=u;a.target='_blank';a.rel='noopener'}else{a.textContent='Muy pronto';a.style.opacity=.6;a.removeAttribute('href')}});
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Backlog (de arriba hacia abajo)
+
+- [ ] seo: guía "Cómo llevar el control de stock en Excel" → producto stock
+- [ ] producto: Presupuestos y cotizaciones para clientes (con IVA y descuento)
+- [ ] seo: calculadora de sueldo por hora y quincena → producto quincena
+- [ ] producto: Control de caja diaria para comercios
+- [ ] seo: guía "Cómo armar un presupuesto mensual personal" → producto finanzas
+- [ ] producto: Agenda de turnos y clientes (peluquerías, estéticas, consultorios)
+- [ ] seo: calculadora de punto de equilibrio → producto stock
+- [ ] producto: Control de gastos de un emprendimiento (ingresos, costos fijos y variables)
+- [ ] mejora: revisar que sitemap.xml tenga todas las páginas
+- [ ] producto: Planificador de deudas y cuotas
+- [ ] seo: calculadora de cuotas e interés de tarjeta → producto deudas
+- [ ] producto: Gestión de alquileres (inquilinos, vencimientos, ajustes)
