@@ -1,7 +1,7 @@
 # Backlog (de arriba hacia abajo)
 
 - [x] seo: guía "Cómo llevar el control de stock en Excel" → producto stock
-- [ ] producto: Presupuestos y cotizaciones para clientes (con IVA y descuento)
+- [x] producto: Presupuestos y cotizaciones para clientes (con IVA y descuento)
 - [ ] seo: calculadora de sueldo por hora y quincena → producto quincena
 - [ ] producto: Control de caja diaria para comercios
 - [ ] seo: guía "Cómo armar un presupuesto mensual personal" → producto finanzas

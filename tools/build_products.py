@@ -190,4 +190,81 @@ def quincena():
         "Ideal para comercios, talleres, delivery, limpieza, vendedores y equipos con pago por tarea."])
     wb.save(f"{OUT}/pagos-comisiones-quincena.xlsx")
 
-stock(); finanzas(); quincena(); print("ok", os.listdir(OUT))
+# ---------- 4. Presupuestos y cotizaciones para clientes ----------
+def presupuestos():
+    import datetime
+    wb = Workbook(); P = wb.active; P.title = "Presupuesto"
+    title(P, "Presupuesto / Cotización", "Completá los datos y los ítems. Subtotales, descuentos, IVA y total se calculan solos.")
+    D = wb.create_sheet("Datos"); title(D, "Datos del negocio y del cliente", "Se completan una vez y salen en cada presupuesto.")
+    D.column_dimensions["A"].width = 26; D.column_dimensions["B"].width = 40
+    datos = [(4, "NEGOCIO", None), (5, "Nombre / Razón social", "Estudio Ejemplo"), (6, "CUIT / DNI", "20-12345678-9"), (7, "Dirección", "Av. Siempre Viva 123"),
+             (8, "Teléfono", "11 5555-1234"), (9, "Email", "hola@ejemplo.com"), (11, "CLIENTE", None), (12, "Nombre / Razón social", "Cliente de Ejemplo SA"),
+             (13, "CUIT / DNI", "30-98765432-1"), (14, "Dirección", "Calle Falsa 456"), (15, "Teléfono", "11 4444-5678"), (16, "Email", "cliente@ejemplo.com")]
+    for r, k, v in datos:
+        D[f"A{r}"] = k; D[f"A{r}"].font = Font(bold=True)
+        if v is None: D[f"A{r}"].font = Font(bold=True, color=VERDE)
+        else: D[f"B{r}"] = v; D[f"B{r}"].fill = IN
+    labels = [(4, "Número de presupuesto", "0001", None), (5, "Fecha", datetime.date(2026, 1, 15), "dd/mm/yyyy"), (6, "Validez (días)", 15, "0"),
+              (7, "Válido hasta", '=IF(B5="","",B5+B6)', "dd/mm/yyyy"), (8, "IVA %", 0.21, "0.0%"), (9, "Descuento general %", 0.05, "0.0%"),
+              (10, "Condiciones de pago", "50% al aceptar, 50% a la entrega", None)]
+    for r, k, v, f in labels:
+        P[f"A{r}"] = k; P[f"A{r}"].font = Font(bold=True); P[f"B{r}"] = v
+        if f: P[f"B{r}"].number_format = f
+        if r != 7: P[f"B{r}"].fill = IN
+    P["D4"], P["D5"], P["D6"] = "Negocio", "Cliente", "Email cliente"
+    P["E4"], P["E5"], P["E6"] = '=IF(Datos!B5="","",Datos!B5)', '=IF(Datos!B12="","",Datos!B12)', '=IF(Datos!B16="","",Datos!B16)'
+    for c in ("D4", "D5", "D6"): P[c].font = Font(bold=True)
+    head(P, 12, ["Descripción", "Cantidad", "Precio unitario", "Desc. %", "Subtotal"], [42, 14, 16, 12, 18]); P.freeze_panes = None
+    dvp = DataValidation(type="decimal", operator="between", formula1="0", formula2="1", allow_blank=True,
+                         error="Ingresá un porcentaje entre 0% y 100%", errorTitle="Descuento inválido"); P.add_data_validation(dvp)
+    F, L = 13, 42
+    for r in range(F, L + 1):
+        for col in "ABCD": P[f"{col}{r}"].fill = IN
+        P[f"E{r}"] = f'=IF(OR(B{r}="",C{r}=""),"",B{r}*C{r}*(1-N(D{r})))'
+        P[f"C{r}"].number_format = MON; P[f"E{r}"].number_format = MON; P[f"D{r}"].number_format = "0.0%"
+        dvp.add(f"D{r}")
+    for r, row in enumerate([("Diseño de logo", 1, 50000, 0), ("Hosting anual", 2, 12000, 0.10), ("Mantenimiento mensual", 5, 8000, 0)], F):
+        for col, v in zip("ABCD", row): P[f"{col}{r}"] = v
+    tot = [(44, "Subtotal ítems", f"=SUM(E{F}:E{L})"), (45, "Descuento general", "=-E44*B9"),
+           (46, "Subtotal con descuento", "=E44+E45"), (47, "IVA", "=E46*B8"), (48, "TOTAL FINAL", "=E46+E47")]
+    for r, k, f in tot:
+        P[f"D{r}"] = k; P[f"E{r}"] = f; P[f"E{r}"].number_format = MON; P[f"D{r}"].font = Font(bold=True)
+    P["D48"].font = P["E48"].font = Font(bold=True, size=13, color=VERDE)
+    P.column_dimensions["D"].width = 24
+    H_ = wb.create_sheet("Historial", 2); title(H_, "Historial de presupuestos", "Una fila por presupuesto enviado. Actualizá el estado cuando el cliente responda.")
+    head(H_, 4, ["N°", "Fecha", "Cliente", "Concepto", "Total", "Válido hasta", "Estado", "Fecha respuesta", "Vigencia"], [8, 12, 26, 32, 16, 13, 13, 15, 12])
+    dve = DataValidation(type="list", formula1='"Enviado,Aceptado,Rechazado"', allow_blank=True, error="Elegí Enviado, Aceptado o Rechazado", errorTitle="Estado inválido")
+    H_.add_data_validation(dve)
+    N = 300
+    ej = [("0001", datetime.date(2026, 1, 15), "Cliente de Ejemplo SA", "Logo, hosting y mantenimiento", 128284.2, datetime.date(2026, 1, 30), "Aceptado", datetime.date(2026, 1, 20)),
+          ("0002", datetime.date(2026, 1, 22), "Otro Cliente SRL", "Rediseño de sitio web", 350000, datetime.date(2026, 2, 6), "Rechazado", datetime.date(2026, 2, 1)),
+          ("0003", datetime.date(2026, 2, 3), "Juan Pérez", "Mantenimiento anual", 96000, datetime.date(2026, 2, 18), "Enviado", None)]
+    for r in range(5, N + 1):
+        for col in "ABCDEFGH": H_[f"{col}{r}"].fill = IN
+        H_[f"I{r}"] = f'=IF(G{r}="","",IF(G{r}<>"Enviado","",IF(AND(F{r}<>"",TODAY()>F{r}),"VENCIDO","Vigente")))'
+        for col in "BFH": H_[f"{col}{r}"].number_format = "dd/mm/yyyy"
+        H_[f"E{r}"].number_format = MON; dve.add(f"G{r}")
+    for r, row in enumerate(ej, 5):
+        for col, v in zip("ABCDEFGH", row): H_[f"{col}{r}"] = v
+    H_.conditional_formatting.add(f"G5:G{N}", CellIsRule(operator="equal", formula=['"Aceptado"'], fill=PatternFill("solid", fgColor="C6EFCE")))
+    H_.conditional_formatting.add(f"G5:G{N}", CellIsRule(operator="equal", formula=['"Rechazado"'], fill=PatternFill("solid", fgColor=ROJO)))
+    H_.conditional_formatting.add(f"I5:I{N}", CellIsRule(operator="equal", formula=['"VENCIDO"'], fill=PatternFill("solid", fgColor="FFE699")))
+    H_["K4"], H_["L4"], H_["M4"] = "Estado", "Cantidad", "Monto"
+    for c in ("K4", "L4", "M4"): H_[c].font = Font(bold=True)
+    for i, est in enumerate(["Enviado", "Aceptado", "Rechazado"], 5):
+        H_[f"K{i}"] = est; H_[f"L{i}"] = f'=COUNTIF($G$5:$G${N},K{i})'
+        H_[f"M{i}"] = f'=SUMIF($G$5:$G${N},K{i},$E$5:$E${N})'; H_[f"M{i}"].number_format = MON
+    H_["K8"], H_["L8"] = "% aceptación", '=IF(L6+L7=0,"",L6/(L6+L7))'; H_["L8"].number_format = "0.0%"; H_["K8"].font = Font(bold=True)
+    H_.column_dimensions["K"].width = 14; H_.column_dimensions["L"].width = 12; H_.column_dimensions["M"].width = 18
+    instr(wb, "Presupuestos y Cotizaciones para Clientes", [
+        "En 'Datos' cargá los datos de tu negocio y del cliente (hay datos de ejemplo: reemplazalos).",
+        "En 'Presupuesto' completá número, fecha, validez en días, IVA (21% por defecto) y descuento general. La fecha de vencimiento se calcula sola.",
+        "Cargá los ítems: descripción, cantidad, precio unitario y descuento % por ítem (opcional). El subtotal de cada línea se calcula solo.",
+        "Abajo ves el subtotal, el descuento general, el IVA y el TOTAL FINAL. Si no cobrás IVA, poné 0% en la celda de IVA.",
+        "Cuando envíes el presupuesto, copiá número, fecha, cliente y total en 'Historial' y marcá el estado: Enviado, Aceptado o Rechazado.",
+        "En 'Historial' ves cuántos presupuestos tenés por estado, los montos y tu % de aceptación; los enviados que pasaron su fecha se marcan VENCIDO.",
+        "Para imprimir o mandar en PDF: Archivo > Imprimir (o Guardar como PDF) desde la hoja 'Presupuesto'.",
+        "Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.save(f"{OUT}/presupuestos.xlsx")
+
+stock(); finanzas(); quincena(); presupuestos(); print("ok", os.listdir(OUT))
