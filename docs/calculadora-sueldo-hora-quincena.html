@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de sueldo por hora y por quincena (gratis)</title>
+<meta name="description" content="Calculá el valor de tu hora, tu día, tu sueldo semanal y quincenal, y cuánto te corresponde por horas extra. Gratis y sin registro.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-sueldo-hora-quincena.html">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.5}
+.w{max-width:560px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px}h2{font-size:20px;color:#1f7a4d}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px;margin:18px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select{width:100%;padding:12px;font-size:17px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.r{font-size:15px;margin:8px 0}.big{font-size:34px;font-weight:800;color:#1f7a4d}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}details{margin:8px 0}summary{font-weight:600;cursor:pointer}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Calculadora de sueldo por hora y por quincena</h1>
+<p>Poné tu sueldo mensual (o lo que cobrás por hora) y tu jornada. Te mostramos cuánto vale tu hora, tu día y tu quincena, con horas extra incluidas.</p>
+<div class="box">
+<label for="modo">¿Qué dato tenés?</label>
+<select id="modo"><option value="m">Sueldo mensual</option><option value="h">Tarifa por hora</option></select>
+<label for="v" id="lv">Sueldo mensual ($)</label><input id="v" type="number" inputmode="decimal" min="0" value="1000">
+<label for="hd">Horas por día</label><input id="hd" type="number" inputmode="decimal" min="0" value="8">
+<label for="ds">Días trabajados por semana</label><input id="ds" type="number" inputmode="decimal" min="0" max="7" value="5">
+<label for="he">Horas extra en la quincena</label><input id="he" type="number" inputmode="decimal" min="0" value="0">
+<label for="rc">Recargo de horas extra (%)</label><input id="rc" type="number" inputmode="decimal" min="0" value="50">
+</div>
+<div class="box" id="out" aria-live="polite"></div>
+<div class="cta"><b>¿Pagás o cobrás por quincena?</b><p>La planilla Quincena (USD 7) registra horas, calcula comisiones, descuenta adelantos y liquida cada quincena en un clic.</p><a class="btn" id="buy" href="index.html#productos">Ver la planilla Quincena</a></div>
+<h2>Cómo se calcula</h2>
+<p><small>Valor hora = sueldo mensual ÷ (horas por día × días por semana × 4,33 semanas al mes). Valor día = valor hora × horas por día. Sueldo quincenal = sueldo mensual ÷ 2. Hora extra = valor hora × (1 + recargo). Total quincena = sueldo quincenal + horas extra. Los resultados son orientativos: las leyes laborales de cada país pueden fijar otros divisores y recargos.</small></p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Por qué se usan 4,33 semanas por mes?</summary><p>Un año tiene 52 semanas y 52 ÷ 12 = 4,33. Es más exacto que usar 4 semanas, que subestima el valor de la hora.</p></details>
+<details><summary>¿Cómo se calcula el valor de una hora extra?</summary><p>Se toma el valor de la hora normal y se le suma el recargo. Con 50%, cada hora extra se paga 1,5 veces la hora normal; con 100%, el doble.</p></details>
+<details><summary>¿El sueldo quincenal es siempre la mitad del mensual?</summary><p>Sí en esta calculadora: sueldo mensual ÷ 2. Algunas empresas descuentan adelantos o pagan distinto la primera quincena; eso lo podés llevar en la planilla Quincena.</p></details>
+<details><summary>¿Sirve si trabajo por hora y no tengo sueldo fijo?</summary><p>Sí. Elegí "Tarifa por hora" y se calcula el sueldo mensual, semanal y quincenal equivalente según tu jornada.</p></details>
+</div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),f=n=>'$ '+n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const W=4.33;
+function num(id){const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0}
+function calc(){
+ const modo=$('modo').value;$('lv').textContent=modo==='m'?'Sueldo mensual ($)':'Tarifa por hora ($)';
+ const v=num('v'),hd=num('hd'),ds=num('ds'),he=num('he'),rc=num('rc')/100;
+ const hs=hd*ds*W;
+ if(!v||!hs){$('out').innerHTML='<p class="r">Completá el monto, las horas por día y los días por semana con valores mayores a cero.</p>';return}
+ const mes=modo==='m'?v:v*hs,hora=mes/hs,dia=hora*hd,quin=mes/2,sem=hora*hd*ds,extra=he*hora*(1+rc);
+ $('out').innerHTML=`<div class="r">Valor de tu hora</div><div class="big">${f(hora)}</div>
+ <p class="r">Valor día: <b>${f(dia)}</b> · Sueldo semanal: <b>${f(sem)}</b></p>
+ <p class="r">Sueldo mensual: <b>${f(mes)}</b> · Sueldo quincenal: <b>${f(quin)}</b></p>
+ <p class="r">Horas extra (${he} h, recargo ${(rc*100).toFixed(0)}%): <b>${f(extra)}</b></p>
+ <p class="r">Total quincena: <b style="font-size:22px;color:#1f7a4d">${f(quin+extra)}</b></p>`}
+document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calc));calc();
+const u=(window.LINKS||{}).quincena,b=$('buy');
+if(u){b.href=u;b.target='_blank';b.rel='noopener'}else{b.textContent='Muy pronto';b.style.opacity=.6;b.removeAttribute('href')}
+</script>
+</body></html>

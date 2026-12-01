@@ -8,3 +8,4 @@ Ventas: ver motor/VENTAS.md (las carga el dueño).
 - 2026-11-28: MVP creado: 3 planillas verificadas, landing, calculadora de precio de venta, motor diario.
 - 2026-11-29: SEO: guía "Cómo llevar el control de stock en Excel" (docs/guia-control-de-stock-excel.html) + sitemap.
 - 2026-11-30: Producto: planilla "Presupuestos y cotizaciones" (productos/presupuestos.xlsx) en build_products.py, verificada 0 errores. Falta cargarla en Hotmart.
+- 2026-12-01: SEO: calculadora de sueldo por hora y quincena (docs/calculadora-sueldo-hora-quincena.html) + sitemap, CTA a Quincena.
