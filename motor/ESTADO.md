@@ -9,3 +9,4 @@ Ventas: ver motor/VENTAS.md (las carga el dueño).
 - 2026-11-29: SEO: guía "Cómo llevar el control de stock en Excel" (docs/guia-control-de-stock-excel.html) + sitemap.
 - 2026-11-30: Producto: planilla "Presupuestos y cotizaciones" (productos/presupuestos.xlsx) en build_products.py, verificada 0 errores. Falta cargarla en Hotmart.
 - 2026-12-01: SEO: calculadora de sueldo por hora y quincena (docs/calculadora-sueldo-hora-quincena.html) + sitemap, CTA a Quincena.
+- 2026-12-02: Producto: planilla "Control de caja diaria" (productos/caja.xlsx) en build_products.py, verificada 0 errores y probada con datos. Falta cargarla en Hotmart.

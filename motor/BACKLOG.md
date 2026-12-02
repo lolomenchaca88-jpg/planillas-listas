@@ -3,7 +3,7 @@
 - [x] seo: guía "Cómo llevar el control de stock en Excel" → producto stock
 - [x] producto: Presupuestos y cotizaciones para clientes (con IVA y descuento)
 - [x] seo: calculadora de sueldo por hora y quincena → producto quincena
-- [ ] producto: Control de caja diaria para comercios
+- [x] producto: Control de caja diaria para comercios
 - [ ] seo: guía "Cómo armar un presupuesto mensual personal" → producto finanzas
 - [ ] producto: Agenda de turnos y clientes (peluquerías, estéticas, consultorios)
 - [ ] seo: calculadora de punto de equilibrio → producto stock

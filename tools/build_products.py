@@ -267,4 +267,94 @@ def presupuestos():
         "Funciona en Excel y en Google Sheets (Archivo > Importar)."])
     wb.save(f"{OUT}/presupuestos.xlsx")
 
-stock(); finanzas(); quincena(); presupuestos(); print("ok", os.listdir(OUT))
+def caja():
+    wb = Workbook(); M = wb.active; M.title = "Movimientos"
+    title(M, "Movimientos de caja", "Una fila por movimiento. Completá fecha, concepto, tipo, medio de pago y monto.")
+    head(M, 4, ["Fecha", "Concepto", "Tipo", "Medio de pago", "Monto", "Observaciones", "Monto con signo"], [13, 34, 12, 18, 16, 34, 18])
+    dvt = DataValidation(type="list", formula1='"Ingreso,Egreso"', allow_blank=True, error="Elegí Ingreso o Egreso", errorTitle="Tipo inválido")
+    dvm = DataValidation(type="list", formula1='"Efectivo,Débito,Crédito,Transferencia,MercadoPago"', allow_blank=True,
+                         error="Elegí un medio de pago de la lista", errorTitle="Medio inválido")
+    dvf = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    dvn = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True, error="Ingresá el monto en positivo; el tipo define si suma o resta", errorTitle="Monto inválido")
+    for d in (dvt, dvm, dvf, dvn): M.add_data_validation(d)
+    N = 300
+    for r in range(5, N + 1):
+        for col in "ABCDEF": M[f"{col}{r}"].fill = IN
+        M[f"A{r}"].number_format = "dd/mm/yyyy"; M[f"E{r}"].number_format = MON; M[f"G{r}"].number_format = MON
+        M[f"G{r}"] = f'=IF(OR(E{r}="",C{r}=""),"",IF(C{r}="Ingreso",E{r},-E{r}))'
+        dvt.add(f"C{r}"); dvm.add(f"D{r}"); dvf.add(f"A{r}"); dvn.add(f"E{r}")
+    M.conditional_formatting.add(f"C5:C{N}", CellIsRule(operator="equal", formula=['"Ingreso"'], fill=PatternFill("solid", fgColor="C6EFCE")))
+    M.conditional_formatting.add(f"C5:C{N}", CellIsRule(operator="equal", formula=['"Egreso"'], fill=PatternFill("solid", fgColor=ROJO)))
+    rng = lambda c: f"Movimientos!${c}$5:${c}${N}"
+
+    C = wb.create_sheet("Cierre diario"); title(C, "Cierre de caja diario", "Una fila por día. Cargá la fecha y, al cerrar, el efectivo que contaste en el cajón.")
+    head(C, 4, ["Fecha", "Saldo inicial", "Ingresos en efectivo", "Egresos en efectivo", "Saldo teórico", "Efectivo contado", "Diferencia", "Estado"], [13, 16, 18, 18, 16, 18, 16, 14])
+    dvc = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True, error="Ingresá un monto mayor o igual a 0", errorTitle="Monto inválido")
+    dvd = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    C.add_data_validation(dvc); C.add_data_validation(dvd)
+    D = 370
+    for r in range(5, D + 1):
+        for col in "AF": C[f"{col}{r}"].fill = IN
+        if r == 5:
+            C["B5"].fill = IN
+            C["B5"].number_format = MON
+        else:
+            C[f"B{r}"] = f'=IF(A{r}="","",IF(F{r-1}<>"",F{r-1},IF(E{r-1}<>"",E{r-1},0)))'
+        C[f"C{r}"] = f'=IF(A{r}="","",SUMIFS({rng("E")},{rng("A")},A{r},{rng("C")},"Ingreso",{rng("D")},"Efectivo"))'
+        C[f"D{r}"] = f'=IF(A{r}="","",SUMIFS({rng("E")},{rng("A")},A{r},{rng("C")},"Egreso",{rng("D")},"Efectivo"))'
+        C[f"E{r}"] = f'=IF(A{r}="","",N(B{r})+C{r}-D{r})'
+        C[f"G{r}"] = f'=IF(OR(A{r}="",F{r}=""),"",F{r}-E{r})'
+        C[f"H{r}"] = f'=IF(OR(A{r}="",F{r}=""),"",IF(ROUND(G{r},2)=0,"OK",IF(G{r}<0,"FALTANTE","SOBRANTE")))'
+        C[f"A{r}"].number_format = "dd/mm/yyyy"
+        for col in "BCDEFG": C[f"{col}{r}"].number_format = MON
+        C[f"H{r}"].alignment = Alignment(horizontal="center")
+        dvd.add(f"A{r}"); dvc.add(f"F{r}")
+    dvc.add("B5"); C.freeze_panes = "A5"
+    C.conditional_formatting.add(f"H5:H{D}", CellIsRule(operator="equal", formula=['"OK"'], fill=PatternFill("solid", fgColor="C6EFCE")))
+    C.conditional_formatting.add(f"H5:H{D}", CellIsRule(operator="equal", formula=['"FALTANTE"'], fill=PatternFill("solid", fgColor=ROJO)))
+    C.conditional_formatting.add(f"H5:H{D}", CellIsRule(operator="equal", formula=['"SOBRANTE"'], fill=PatternFill("solid", fgColor="FFE699")))
+
+    R = wb.create_sheet("Resumen"); title(R, "Resumen del mes", "Escribí cualquier fecha del mes que querés ver (ej. 01/03/2026).")
+    R["A4"] = "Mes a resumir"; R["A4"].font = Font(bold=True); R["B4"] = None; R["B4"].fill = IN; R["B4"].number_format = "mm/yyyy"
+    dvr = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    R.add_data_validation(dvr); dvr.add("B4")
+    R["C4"] = '=IF(B4="","",DATE(YEAR(B4),MONTH(B4),1))'; R["C4"].number_format = "dd/mm/yyyy"; R["C4"].font = Font(color="FFFFFF")
+    R["D4"] = '=IF(B4="","",EDATE(C4,1))'; R["D4"].number_format = "dd/mm/yyyy"; R["D4"].font = Font(color="FFFFFF")
+    head(R, 6, ["Medio de pago", "Ingresos", "Egresos", "Neto"], [26, 18, 18, 18]); R.freeze_panes = None
+    medios = ["Efectivo", "Débito", "Crédito", "Transferencia", "MercadoPago"]
+    for i, m in enumerate(medios, 7):
+        R[f"A{i}"] = m
+        for col, t in (("B", "Ingreso"), ("C", "Egreso")):
+            R[f"{col}{i}"] = f'=IF($B$4="","",SUMIFS({rng("E")},{rng("D")},$A{i},{rng("C")},"{t}",{rng("A")},">="&$C$4,{rng("A")},"<"&$D$4))'
+        R[f"D{i}"] = f'=IF($B$4="","",B{i}-C{i})'
+    R["A12"] = "TOTAL"
+    for col in "BCD": R[f"{col}12"] = f'=IF($B$4="","",SUM({col}7:{col}11))'
+    for c in "ABCD": R[f"{c}12"].font = Font(bold=True, color=VERDE)
+    for r in range(7, 13):
+        for col in "BCD": R[f"{col}{r}"].number_format = MON
+    R["A14"] = "Ingresos vs egresos"; R["A14"].font = Font(bold=True, color=VERDE)
+    R["A15"], R["B15"] = "Total ingresos", '=IF($B$4="","",B12)'
+    R["A16"], R["B16"] = "Total egresos", '=IF($B$4="","",C12)'
+    R["A17"], R["B17"] = "Resultado del mes", '=IF($B$4="","",B15-B16)'
+    R["A18"], R["B18"] = "Egresos sobre ingresos", '=IF(OR($B$4="",N(B15)=0),"",B16/B15)'
+    for r in (15, 16, 17): R[f"B{r}"].number_format = MON
+    R["B18"].number_format = "0.0%"
+    for r in range(15, 19): R[f"A{r}"].font = Font(bold=True)
+    R["A19"] = "Diferencias de caja del mes"; R["A19"].font = Font(bold=True)
+    R["B19"] = f'=IF($B$4="","",SUMIFS(\'Cierre diario\'!$G$5:$G${D},\'Cierre diario\'!$A$5:$A${D},">="&$C$4,\'Cierre diario\'!$A$5:$A${D},"<"&$D$4))'
+    R["B19"].number_format = MON
+    ch = BarChart(); ch.type = "col"; ch.title = "Ingresos y egresos por medio de pago"; ch.height = 8; ch.width = 16
+    ch.add_data(Reference(R, min_col=2, max_col=3, min_row=6, max_row=11), titles_from_data=True)
+    ch.set_categories(Reference(R, min_col=1, min_row=7, max_row=11)); R.add_chart(ch, "F6")
+
+    instr(wb, "Control de Caja Diaria para Comercios", [
+        "En 'Movimientos' anotá cada ingreso y egreso: fecha, concepto, tipo (Ingreso o Egreso), medio de pago (lista) y monto siempre en positivo.",
+        "En 'Cierre diario' escribí la fecha de cada día en una fila nueva. Solo en la primera fila cargá el saldo inicial (lo que había en caja al empezar).",
+        "Los ingresos y egresos en efectivo de cada día se traen solos desde 'Movimientos'. El saldo teórico es lo que tendría que haber en el cajón.",
+        "Al cerrar, contá el efectivo real y cargalo en 'Efectivo contado'. Aparece la diferencia y el estado: OK, FALTANTE o SOBRANTE.",
+        "El saldo inicial del día siguiente se toma solo del efectivo contado del día anterior (o del saldo teórico si no lo cargaste).",
+        "En 'Resumen' escribí una fecha del mes que querés revisar y ves los totales por medio de pago, ingresos vs egresos y el gráfico.",
+        f"Hay lugar para {N-4} movimientos y {D-4} días. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.save(f"{OUT}/caja.xlsx")
+
+stock(); finanzas(); quincena(); presupuestos(); caja(); print("ok", os.listdir(OUT))
