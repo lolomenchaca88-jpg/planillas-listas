@@ -11,3 +11,4 @@ Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos
 - 2026-11-30: Producto: planilla "Presupuestos y cotizaciones" (productos/presupuestos.xlsx) en build_products.py, verificada 0 errores. Falta cargarla en Hotmart.
 - 2026-12-01: SEO: calculadora de sueldo por hora y quincena (docs/calculadora-sueldo-hora-quincena.html) + sitemap, CTA a Quincena.
 - 2026-12-02: Producto: planilla "Control de caja diaria" (productos/caja.xlsx) en build_products.py, verificada 0 errores y probada con datos. Falta cargarla en Hotmart.
+- 2026-12-03: SEO: guía "Cómo armar un presupuesto mensual personal" (docs/guia-presupuesto-mensual-personal.html) + sitemap, CTA a Finanzas.

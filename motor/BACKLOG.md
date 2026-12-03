@@ -4,7 +4,7 @@
 - [x] producto: Presupuestos y cotizaciones para clientes (con IVA y descuento)
 - [x] seo: calculadora de sueldo por hora y quincena → producto quincena
 - [x] producto: Control de caja diaria para comercios
-- [ ] seo: guía "Cómo armar un presupuesto mensual personal" → producto finanzas
+- [x] seo: guía "Cómo armar un presupuesto mensual personal" → producto finanzas
 - [ ] producto: Agenda de turnos y clientes (peluquerías, estéticas, consultorios)
 - [ ] seo: calculadora de punto de equilibrio → producto stock
 - [ ] producto: Control de gastos de un emprendimiento (ingresos, costos fijos y variables)
