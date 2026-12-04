@@ -5,7 +5,7 @@
 - [x] seo: calculadora de sueldo por hora y quincena → producto quincena
 - [x] producto: Control de caja diaria para comercios
 - [x] seo: guía "Cómo armar un presupuesto mensual personal" → producto finanzas
-- [ ] producto: Agenda de turnos y clientes (peluquerías, estéticas, consultorios)
+- [x] producto: Agenda de turnos y clientes (peluquerías, estéticas, consultorios)
 - [ ] seo: calculadora de punto de equilibrio → producto stock
 - [ ] producto: Control de gastos de un emprendimiento (ingresos, costos fijos y variables)
 - [ ] mejora: revisar que sitemap.xml tenga todas las páginas

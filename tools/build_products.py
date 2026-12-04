@@ -357,4 +357,99 @@ def caja():
         f"Hay lugar para {N-4} movimientos y {D-4} días. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
     wb.save(f"{OUT}/caja.xlsx")
 
-stock(); finanzas(); quincena(); presupuestos(); caja(); print("ok", os.listdir(OUT))
+def agenda():
+    import datetime
+    wb = Workbook(); C = wb.active; C.title = "Clientes"
+    NC, NS, NT = 300, 60, 500
+    title(C, "Clientes", "Una fila por cliente. Los turnos y el total gastado se calculan solos desde la hoja Turnos.")
+    head(C, 4, ["Nombre", "Teléfono", "Email", "Notas", "Turnos atendidos", "Total gastado"], [28, 18, 28, 36, 16, 18])
+    ejc = [("Lucía Fernández", "11 5555-0101", "lucia@ejemplo.com", "Alergia a tintura con amoníaco"),
+           ("Martín Gómez", "11 5555-0202", "martin@ejemplo.com", "Prefiere turnos a la tarde"),
+           ("Carolina Ruiz", "11 5555-0303", "", "Clienta nueva"),
+           ("Sofía Díaz", "11 5555-0404", "sofia@ejemplo.com", "")]
+    for r in range(5, NC + 1):
+        for col in "ABCD": C[f"{col}{r}"].fill = IN
+        C[f"E{r}"] = f'=IF(A{r}="","",COUNTIFS(Turnos!$C$5:$C${NT},A{r},Turnos!$F$5:$F${NT},"Atendido"))'
+        C[f"F{r}"] = f'=IF(A{r}="","",SUMIFS(Turnos!$E$5:$E${NT},Turnos!$C$5:$C${NT},A{r},Turnos!$F$5:$F${NT},"Atendido",Turnos!$G$5:$G${NT},"Sí"))'
+        C[f"F{r}"].number_format = MON; C[f"E{r}"].number_format = "0"
+    for r, row in enumerate(ejc, 5):
+        for col, v in zip("ABCD", row):
+            if v: C[f"{col}{r}"] = v
+
+    S = wb.create_sheet("Servicios"); title(S, "Servicios", "Lista de servicios con su duración y precio. Se usa para elegir el servicio en Turnos.")
+    head(S, 4, ["Servicio", "Duración (min)", "Precio", "Turnos del mes"], [30, 16, 16, 16])
+    dvdur = DataValidation(type="whole", operator="greaterThan", formula1="0", allow_blank=True, error="Ingresá minutos (número entero mayor a 0)", errorTitle="Duración inválida")
+    dvpr = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True, error="Ingresá un precio mayor o igual a 0", errorTitle="Precio inválido")
+    S.add_data_validation(dvdur); S.add_data_validation(dvpr)
+    ejs = [("Corte de pelo", 45, 12000), ("Color", 120, 35000), ("Manicura", 60, 9000), ("Consulta", 30, 15000)]
+    for r in range(5, NS + 1):
+        for col in "ABC": S[f"{col}{r}"].fill = IN
+        S[f"C{r}"].number_format = MON
+        S[f"D{r}"] = (f'=IF(OR(A{r}="",Resumen!$C$4=""),"",COUNTIFS(Turnos!$D$5:$D${NT},A{r},Turnos!$F$5:$F${NT},"<>Cancelado",'
+                      f'Turnos!$A$5:$A${NT},">="&Resumen!$C$4,Turnos!$A$5:$A${NT},"<"&Resumen!$D$4))')
+        dvdur.add(f"B{r}"); dvpr.add(f"C{r}")
+    for r, row in enumerate(ejs, 5):
+        for col, v in zip("ABC", row): S[f"{col}{r}"] = v
+
+    T = wb.create_sheet("Turnos"); title(T, "Turnos", "Una fila por turno. Elegí cliente y servicio de la lista; el precio se completa solo.")
+    head(T, 4, ["Fecha", "Hora", "Cliente", "Servicio", "Precio", "Estado", "Pagado", "Notas"], [13, 9, 28, 26, 16, 14, 11, 34])
+    dvf = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    dvcl = DataValidation(type="list", formula1=f"=Clientes!$A$5:$A${NC}", allow_blank=True, error="Elegí un cliente cargado en la hoja Clientes", errorTitle="Cliente inválido")
+    dvsv = DataValidation(type="list", formula1=f"=Servicios!$A$5:$A${NS}", allow_blank=True, error="Elegí un servicio cargado en la hoja Servicios", errorTitle="Servicio inválido")
+    dve = DataValidation(type="list", formula1='"Reservado,Atendido,Cancelado,Ausente"', allow_blank=True, error="Elegí Reservado, Atendido, Cancelado o Ausente", errorTitle="Estado inválido")
+    dvp = DataValidation(type="list", formula1='"Sí,No"', allow_blank=True, error="Elegí Sí o No", errorTitle="Valor inválido")
+    for d in (dvf, dvcl, dvsv, dve, dvp): T.add_data_validation(d)
+    ej = [(datetime.date(2026, 3, 2), datetime.time(10, 0), "Lucía Fernández", "Corte de pelo", "Atendido", "Sí", ""),
+          (datetime.date(2026, 3, 2), datetime.time(11, 0), "Martín Gómez", "Consulta", "Atendido", "Sí", "Control mensual"),
+          (datetime.date(2026, 3, 3), datetime.time(15, 30), "Carolina Ruiz", "Color", "Ausente", "No", "No avisó"),
+          (datetime.date(2026, 3, 4), datetime.time(16, 0), "Sofía Díaz", "Manicura", "Cancelado", "No", "Avisó con anticipación"),
+          (datetime.date(2026, 3, 5), datetime.time(10, 30), "Lucía Fernández", "Color", "Atendido", "No", "Queda pendiente el pago"),
+          (datetime.date(2026, 3, 9), datetime.time(17, 0), "Sofía Díaz", "Corte de pelo", "Reservado", "No", "")]
+    for r in range(5, NT + 1):
+        for col in "ABCDFGH": T[f"{col}{r}"].fill = IN
+        T[f"E{r}"] = f'=IF(D{r}="","",IFERROR(VLOOKUP(D{r},Servicios!$A$5:$C${NS},3,FALSE),""))'
+        T[f"A{r}"].number_format = "dd/mm/yyyy"; T[f"B{r}"].number_format = "hh:mm"; T[f"E{r}"].number_format = MON
+        dvf.add(f"A{r}"); dvcl.add(f"C{r}"); dvsv.add(f"D{r}"); dve.add(f"F{r}"); dvp.add(f"G{r}")
+    for r, (f, h, c, sv, e, pg, n) in enumerate(ej, 5):
+        T[f"A{r}"], T[f"B{r}"], T[f"C{r}"], T[f"D{r}"], T[f"F{r}"], T[f"G{r}"] = f, h, c, sv, e, pg
+        if n: T[f"H{r}"] = n
+    for txt, color in (("Atendido", "C6EFCE"), ("Cancelado", ROJO), ("Ausente", "FFE699")):
+        T.conditional_formatting.add(f"F5:F{NT}", CellIsRule(operator="equal", formula=[f'"{txt}"'], fill=PatternFill("solid", fgColor=color)))
+
+    R = wb.create_sheet("Resumen"); title(R, "Resumen del mes", "Escribí cualquier fecha del mes que querés ver (ej. 01/03/2026).")
+    R["A4"] = "Mes a resumir"; R["A4"].font = Font(bold=True); R["B4"] = datetime.date(2026, 3, 1); R["B4"].fill = IN; R["B4"].number_format = "mm/yyyy"
+    dvr = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    R.add_data_validation(dvr); dvr.add("B4")
+    R["C4"] = '=IF(B4="","",DATE(YEAR(B4),MONTH(B4),1))'; R["C4"].number_format = "dd/mm/yyyy"; R["C4"].font = Font(color="FFFFFF")
+    R["D4"] = '=IF(B4="","",EDATE(C4,1))'; R["D4"].number_format = "dd/mm/yyyy"; R["D4"].font = Font(color="FFFFFF")
+    head(R, 6, ["Indicador", "Valor"], [34, 22]); R.freeze_panes = None
+    tr = lambda c: f"Turnos!${c}$5:${c}${NT}"
+    mes = f'{tr("A")},">="&$C$4,{tr("A")},"<"&$D$4'
+    cnt = lambda est: f'=IF($B$4="","",COUNTIFS({mes},{tr("F")},"{est}"))'
+    filas = [("Turnos del mes", f'=IF($B$4="","",COUNTIFS({mes}))', "0"),
+             ("Atendidos", cnt("Atendido"), "0"),
+             ("Cancelados", cnt("Cancelado"), "0"),
+             ("Ausentes", cnt("Ausente"), "0"),
+             ("Cancelados + ausentes", '=IF($B$4="","",B9+B10)', "0"),
+             ("% de ausentismo", '=IF(OR($B$4="",N(B7)=0),"",B10/B7)', "0.0%"),
+             ("Ingresos cobrados", f'=IF($B$4="","",SUMIFS({tr("E")},{mes},{tr("F")},"Atendido",{tr("G")},"Sí"))', MON),
+             ("Pendiente de cobro (atendidos)", f'=IF($B$4="","",SUMIFS({tr("E")},{mes},{tr("F")},"Atendido",{tr("G")},"No"))', MON),
+             ("Servicio más pedido", f'=IF($B$4="","",IF(MAX(Servicios!$D$5:$D${NS})=0,"",INDEX(Servicios!$A$5:$A${NS},MATCH(MAX(Servicios!$D$5:$D${NS}),Servicios!$D$5:$D${NS},0))))', None)]
+    for i, (k, f, nf) in enumerate(filas, 7):
+        R[f"A{i}"] = k; R[f"A{i}"].font = Font(bold=True); R[f"B{i}"] = f
+        if nf: R[f"B{i}"].number_format = nf
+        R[f"B{i}"].alignment = Alignment(horizontal="right")
+    R["A13"].font = R["B13"].font = Font(bold=True, color=VERDE)
+
+    instr(wb, "Agenda de Turnos y Clientes", [
+        "En 'Servicios' cargá lo que ofrecés: nombre, duración en minutos y precio (hay ejemplos: reemplazalos).",
+        "En 'Clientes' anotá nombre, teléfono, email y notas de cada cliente. Los turnos atendidos y el total gastado se calculan solos.",
+        "En 'Turnos' cargá una fila por turno: fecha, hora, y elegí el cliente y el servicio de la lista desplegable. El precio se completa solo.",
+        "Actualizá el estado del turno: Reservado, Atendido, Cancelado o Ausente. Marcá 'Pagado' con Sí o No cuando cobres.",
+        "Si un cliente o servicio nuevo no aparece en la lista, primero cargalo en 'Clientes' o 'Servicios'.",
+        "En 'Resumen' escribí una fecha del mes que querés revisar y ves turnos, atendidos, cancelados, ausentismo, ingresos cobrados y el servicio más pedido.",
+        f"Hay lugar para {NC-4} clientes, {NS-4} servicios y {NT-4} turnos. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.move_sheet("Resumen", offset=0)
+    wb.save(f"{OUT}/agenda.xlsx")
+
+stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); print("ok", os.listdir(OUT))
