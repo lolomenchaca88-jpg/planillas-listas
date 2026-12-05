@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de punto de equilibrio para emprendedores (gratis)</title>
+<meta name="description" content="Calculá cuántas unidades tenés que vender por mes y por día para cubrir tus costos, cuánto facturar y cuántas vender para ganar lo que querés. Gratis y sin registro.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-punto-de-equilibrio.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Calculadora de punto de equilibrio para emprendedores (gratis)"><meta property="og:description" content="Calculá cuántas unidades tenés que vender por mes y por día para cubrir tus costos y cuánto tenés que facturar. Gratis y sin registro."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-punto-de-equilibrio.html"><meta property="og:locale" content="es_419">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.5}
+.w{max-width:560px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px}h2{font-size:20px;color:#1f7a4d}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px;margin:18px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select{width:100%;padding:12px;font-size:17px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.r{font-size:15px;margin:8px 0}.big{font-size:34px;font-weight:800;color:#1f7a4d}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}details{margin:8px 0}summary{font-weight:600;cursor:pointer}.err{color:#b3261e;font-weight:600}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Calculadora de punto de equilibrio</h1>
+<p>Poné tus costos fijos del mes, el precio al que vendés y lo que te cuesta cada unidad. Te decimos cuántas unidades y cuánta facturación necesitás para no perder plata.</p>
+<div class="box">
+<label for="cf">Costos fijos mensuales ($)</label><input id="cf" type="number" inputmode="decimal" min="0" value="100000">
+<label for="pv">Precio de venta por unidad ($)</label><input id="pv" type="number" inputmode="decimal" min="0" value="1000">
+<label for="cv">Costo variable por unidad ($)</label><input id="cv" type="number" inputmode="decimal" min="0" value="600">
+<label for="dm">Días de venta por mes</label><input id="dm" type="number" inputmode="decimal" min="1" max="31" value="30">
+<label for="g">Ganancia mensual deseada ($, opcional)</label><input id="g" type="number" inputmode="decimal" min="0" value="0">
+</div>
+<div class="box" id="out" aria-live="polite"></div>
+<div class="cta"><b>¿Vendés muchos productos?</b><p>La planilla de Control de Stock y Ventas calcula el margen de cada producto y te avisa cuándo reponer.</p><a class="btn" id="buy" href="index.html#productos">Ver la planilla</a></div>
+<h2>Qué es el punto de equilibrio</h2>
+<p>Es la cantidad de unidades que tenés que vender para que tus ingresos igualen tus costos: ni ganás ni perdés. Desde la unidad siguiente, empezás a tener ganancia.</p>
+<p><small>Fórmula: unidades de equilibrio = costos fijos ÷ (precio − costo variable). La diferencia entre precio y costo variable es el margen de contribución. Facturación de equilibrio = unidades × precio. Para una ganancia deseada: unidades = (costos fijos + ganancia) ÷ margen de contribución.</small></p>
+<p><small>Ejemplo: costos fijos $100.000, precio $1.000 y costo variable $600. Margen de contribución = $400 (40%). Equilibrio = 100.000 ÷ 400 = 250 unidades por mes, es decir $250.000 de facturación. Los resultados son orientativos.</small></p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué cuenta como costo fijo y qué como costo variable?</summary><p>Fijos son los que pagás venda o no venda: alquiler, sueldos, internet, monotributo o autónomos. Variables son los que dependen de cuánto vendés: materia prima, mercadería, packaging, envío y comisiones por venta.</p></details>
+<details><summary>¿Qué es el margen de contribución?</summary><p>Es lo que le queda a cada unidad vendida después de pagar su propio costo variable. Ese dinero es el que va cubriendo los costos fijos y, después, genera ganancia.</p></details>
+<details><summary>¿Qué hago si el punto de equilibrio me da muy alto?</summary><p>Tenés tres caminos: subir el precio, bajar el costo variable o recortar costos fijos. Cualquiera de los tres reduce las unidades que necesitás vender.</p></details>
+<details><summary>¿Con qué frecuencia conviene recalcularlo?</summary><p>Cada vez que cambien tus precios o tus costos, y como mínimo una vez al mes. Con inflación, un costo que no actualizás puede dejarte vendiendo por debajo del equilibrio sin darte cuenta.</p></details>
+</div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),f=n=>'$ '+n.toLocaleString('es-AR',{maximumFractionDigits:2}),n0=n=>n.toLocaleString('es-AR',{maximumFractionDigits:0});
+function num(id){const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0}
+const up=x=>Math.ceil(x-1e-9);
+function calc(){
+ const cf=num('cf'),pv=num('pv'),cv=num('cv'),dm=num('dm')||30,g=num('g');
+ if(!pv){$('out').innerHTML='<p class="r err">Ingresá un precio de venta mayor a cero.</p>';return}
+ if(pv<=cv){$('out').innerHTML='<p class="r err">El precio de venta tiene que ser mayor al costo variable. Si no, cada venta te hace perder plata y nunca llegás al equilibrio.</p>';return}
+ const mc=pv-cv,pct=mc/pv*100,u=up(cf/mc),fact=u*pv;
+ let h=`<div class="r">Tenés que vender por mes</div><div class="big">${n0(u)} unidades</div>
+ <p class="r">Facturación de equilibrio: <b>${f(fact)}</b> por mes</p>
+ <p class="r">Por día (${n0(dm)} días): <b>${(u/dm).toLocaleString('es-AR',{maximumFractionDigits:1})} unidades</b>${u?' · ~'+n0(up(u/dm))+' por día redondeando':''}</p>
+ <p class="r">Margen de contribución: <b>${f(mc)}</b> por unidad (<b>${pct.toFixed(1)}%</b>)</p>`;
+ if(g>0){const ug=up((cf+g)/mc);h+=`<hr><p class="r">Para ganar <b>${f(g)}</b> por mes necesitás vender <b>${n0(ug)} unidades</b> (${f(ug*pv)} de facturación, ${(ug/dm).toLocaleString('es-AR',{maximumFractionDigits:1})} por día).</p>`}
+ $('out').innerHTML=h}
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc();
+const l=(window.LINKS||{}).stock,b=$('buy');
+if(l){b.href=l;b.target='_blank';b.rel='noopener'}else{b.textContent='Muy pronto';b.style.opacity=.6;b.removeAttribute('href')}
+</script>
+</body></html>
