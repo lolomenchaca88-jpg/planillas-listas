@@ -452,4 +452,76 @@ def agenda():
     wb.move_sheet("Resumen", offset=0)
     wb.save(f"{OUT}/agenda.xlsx")
 
-stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); print("ok", os.listdir(OUT))
+def emprendimiento():
+    import datetime
+    wb = Workbook(); N = 500
+    dvf = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    dvn = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True, error="Ingresá el monto en positivo (mayor o igual a 0)", errorTitle="Monto inválido")
+    hojas = [("Ingresos", "Ingresos", "Una fila por ingreso. Completá fecha, concepto, categoría y monto.",
+              "Ventas de productos,Servicios,Cobro de señas,Otros ingresos", "Elegí una categoría de la lista", 
+              [(datetime.date(2026, 3, 3), "Venta pedido mayorista", "Ventas de productos", 480000),
+               (datetime.date(2026, 3, 12), "Servicio de instalación", "Servicios", 150000),
+               (datetime.date(2026, 4, 8), "Venta online", "Ventas de productos", 620000)]),
+             ("Costos fijos", "Costos fijos", "Gastos que pagás todos los meses, ventas o no: alquiler, sueldos, internet.",
+              "Alquiler,Sueldos,Servicios (luz, internet),Impuestos y monotributo,Seguros,Otros fijos", "Elegí una categoría de la lista",
+              [(datetime.date(2026, 3, 5), "Alquiler del local", "Alquiler", 250000),
+               (datetime.date(2026, 3, 10), "Internet y telefonía", "Servicios (luz, internet)", 35000),
+               (datetime.date(2026, 4, 5), "Alquiler del local", "Alquiler", 250000)]),
+             ("Costos variables", "Costos variables", "Gastos que cambian según cuánto vendés: mercadería, envíos, comisiones.",
+              "Mercadería e insumos,Packaging,Envíos,Comisiones y cobros,Publicidad,Otros variables", "Elegí una categoría de la lista",
+              [(datetime.date(2026, 3, 4), "Compra de mercadería", "Mercadería e insumos", 210000),
+               (datetime.date(2026, 3, 15), "Envíos a clientes", "Envíos", 28000),
+               (datetime.date(2026, 4, 9), "Compra de insumos", "Mercadería e insumos", 190000)])]
+    for i, (nom, tit, sub, cats, msg, ejs) in enumerate(hojas):
+        ws = wb.active if i == 0 else wb.create_sheet()
+        ws.title = nom; title(ws, tit, sub)
+        head(ws, 4, ["Fecha", "Concepto", "Categoría", "Monto"], [13, 38, 28, 18])
+        dvc = DataValidation(type="list", formula1=f'"{cats}"', allow_blank=True, error=msg, errorTitle="Categoría inválida")
+        ws.add_data_validation(dvc)
+        for r in range(5, N + 1):
+            for col in "ABCD": ws[f"{col}{r}"].fill = IN
+            ws[f"A{r}"].number_format = "dd/mm/yyyy"; ws[f"D{r}"].number_format = MON
+        dvf.add(f"A5:A{N}"); dvn.add(f"D5:D{N}"); dvc.add(f"C5:C{N}")
+        for r, (f, c, k, m) in enumerate(ejs, 5):
+            ws[f"A{r}"], ws[f"B{r}"], ws[f"C{r}"], ws[f"D{r}"] = f, c, k, m
+    for nom in ("Ingresos", "Costos fijos", "Costos variables"):
+        wb[nom].add_data_validation(dvf); wb[nom].add_data_validation(dvn)
+    q = lambda h, c: f"'{h}'!${c}$5:${c}${N}"
+
+    R = wb.create_sheet("Resumen mensual"); title(R, "Resumen mensual", "Escribí el año que querés ver. Todo se calcula solo desde las hojas de carga.")
+    R["A4"] = "Año"; R["A4"].font = Font(bold=True); R["B4"] = 2026; R["B4"].fill = IN
+    dva = DataValidation(type="whole", operator="between", formula1="2000", formula2="2100", allow_blank=False, error="Ingresá un año válido (ej. 2026)", errorTitle="Año inválido")
+    R.add_data_validation(dva); dva.add("B4")
+    head(R, 6, ["Mes", "Ingresos", "Costos fijos", "Costos variables", "Resultado", "Margen %"], [16, 18, 18, 18, 18, 12]); R.freeze_panes = None
+    for m in range(1, 13):
+        r = 6 + m
+        R[f"A{r}"] = f"=DATE($B$4,{m},1)"; R[f"A{r}"].number_format = "mmmm yyyy"
+        rango = lambda h: f'=SUMIFS({q(h, "D")},{q(h, "A")},">="&$A{r},{q(h, "A")},"<"&EDATE($A{r},1))'
+        R[f"B{r}"] = rango("Ingresos"); R[f"C{r}"] = rango("Costos fijos"); R[f"D{r}"] = rango("Costos variables")
+        R[f"E{r}"] = f"=B{r}-C{r}-D{r}"
+        R[f"F{r}"] = f'=IF(B{r}=0,"",E{r}/B{r})'
+    R["A19"] = "TOTAL"
+    for col in "BCDE": R[f"{col}19"] = f"=SUM({col}7:{col}18)"
+    R["F19"] = '=IF(B19=0,"",E19/B19)'
+    for c in "ABCDEF": R[f"{c}19"].font = Font(bold=True, color=VERDE)
+    for r in range(7, 20):
+        for col in "BCDE": R[f"{col}{r}"].number_format = MON
+        R[f"F{r}"].number_format = "0.0%"
+    R.conditional_formatting.add("E7:E19", CellIsRule(operator="lessThan", formula=["0"], fill=PatternFill("solid", fgColor=ROJO)))
+    R.conditional_formatting.add("E7:E19", CellIsRule(operator="greaterThan", formula=["0"], fill=PatternFill("solid", fgColor="C6EFCE")))
+    ch = BarChart(); ch.type = "col"; ch.title = "Ingresos y costos por mes"; ch.height = 8; ch.width = 18
+    ch.add_data(Reference(R, min_col=2, max_col=4, min_row=6, max_row=18), titles_from_data=True)
+    ch.set_categories(Reference(R, min_col=1, min_row=7, max_row=18)); R.add_chart(ch, "H6")
+
+    instr(wb, "Control de Gastos de un Emprendimiento", [
+        "En 'Ingresos' cargá cada cobro o venta: fecha, concepto, categoría (lista) y monto siempre en positivo (hay ejemplos: reemplazalos).",
+        "En 'Costos fijos' cargá los gastos que pagás todos los meses, vendas o no: alquiler, sueldos, internet, impuestos.",
+        "En 'Costos variables' cargá los gastos que dependen de lo que vendés: mercadería, insumos, envíos, comisiones, publicidad.",
+        "En 'Resumen mensual' escribí el año que querés ver. Se calculan solos los ingresos, costos fijos, costos variables, resultado y margen % de cada mes y del total.",
+        "Resultado = ingresos - costos fijos - costos variables. Margen % = resultado sobre ingresos. Si el resultado es negativo, se marca en rojo.",
+        "Las categorías se eligen de una lista desplegable; si necesitás otra, usá 'Otros' y aclará en el concepto.",
+        f"Hay lugar para {N-4} filas en cada hoja de carga. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.move_sheet("Resumen mensual", offset=0)
+    wb.save(f"{OUT}/emprendimiento.xlsx")
+
+stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); print("ok", os.listdir(OUT))

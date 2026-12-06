@@ -7,10 +7,11 @@
 - [x] seo: guía "Cómo armar un presupuesto mensual personal" → producto finanzas
 - [x] producto: Agenda de turnos y clientes (peluquerías, estéticas, consultorios)
 - [x] seo: calculadora de punto de equilibrio → producto stock
-- [ ] producto: Control de gastos de un emprendimiento (ingresos, costos fijos y variables)
+- [x] producto: Control de gastos de un emprendimiento (ingresos, costos fijos y variables)
 - [ ] mejora: revisar que sitemap.xml tenga todas las páginas
 - [ ] producto: Planificador de deudas y cuotas
 - [ ] seo: calculadora de cuotas e interés de tarjeta → producto deudas
 - [ ] producto: Gestión de alquileres (inquilinos, vencimientos, ajustes)
 - [ ] mejora: enlazar las guías y calculadoras desde index.html (sección "Recursos gratis")
 - [ ] mejora: unificar head de calculadora-precio-venta.html (canonical, og y CTA vía config.js)
+- [ ] seo: guía "Cómo calcular la rentabilidad de un emprendimiento" → producto emprendimiento
