@@ -15,3 +15,4 @@ Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos
 - 2026-12-04: Producto: planilla "Agenda de turnos y clientes" (productos/agenda.xlsx) en build_products.py, verificada 0 errores. Falta cargarla en Hotmart.
 - 2026-12-05: SEO: calculadora de punto de equilibrio (docs/calculadora-punto-de-equilibrio.html) + sitemap, CTA a Stock, verificada.
 - 2026-12-06: Producto: planilla "Control de gastos de un emprendimiento" (productos/emprendimiento.xlsx) en build_products.py, verificada 0 errores y probada con datos. Falta cargarla en Hotmart.
+- 2026-12-07: Mejora: revisado docs/sitemap.xml, ya tenía las 6 páginas públicas y valida; sin cambios.
