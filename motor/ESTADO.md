@@ -3,7 +3,7 @@
 Negocio: Planillas Listas — plantillas Excel/Sheets en español, pago único, venta global.
 Precios: Stock USD 7 · Finanzas USD 5 · Quincena USD 7 · Pack USD 12.
 Ventas: ver motor/VENTAS.md (las carga el dueño).
-Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos (presupuestos, caja, agenda, emprendimiento) pendientes de subir a Hotmart por el dueño.
+Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos (presupuestos, caja, agenda, emprendimiento, deudas) pendientes de subir a Hotmart por el dueño.
 
 ## Log
 - 2026-11-28: MVP creado: 3 planillas verificadas, landing, calculadora de precio de venta, motor diario.
@@ -16,3 +16,4 @@ Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos
 - 2026-12-05: SEO: calculadora de punto de equilibrio (docs/calculadora-punto-de-equilibrio.html) + sitemap, CTA a Stock, verificada.
 - 2026-12-06: Producto: planilla "Control de gastos de un emprendimiento" (productos/emprendimiento.xlsx) en build_products.py, verificada 0 errores y probada con datos. Falta cargarla en Hotmart.
 - 2026-12-07: Mejora: revisado docs/sitemap.xml, ya tenía las 6 páginas públicas y valida; sin cambios.
+- 2026-12-08: Producto: planilla "Planificador de deudas y cuotas" (productos/deudas.xlsx) en build_products.py, verificada 0 errores con datos de ejemplo (avalancha/bola de nieve). Falta cargarla en Hotmart.

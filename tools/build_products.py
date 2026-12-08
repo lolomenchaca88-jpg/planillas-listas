@@ -524,4 +524,73 @@ def emprendimiento():
     wb.move_sheet("Resumen mensual", offset=0)
     wb.save(f"{OUT}/emprendimiento.xlsx")
 
-stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); print("ok", os.listdir(OUT))
+def deudas():
+    import datetime
+    wb = Workbook(); ND = 34; NP = 500
+    D = wb.active; D.title = "Deudas"
+    title(D, "Mis deudas", "Una fila por deuda. Completá acreedor, saldo, tasa anual, cuota mínima y, si querés, un pago extra.")
+    head(D, 4, ["Acreedor / deuda", "Saldo actual", "Tasa anual %", "Cuota mínima mensual", "Pago extra mensual", "Interés del mes", "Cuota total mensual", "Meses para cancelar", "Intereses totales estimados"],
+         [30, 16, 13, 18, 16, 16, 18, 16, 20])
+    dvn = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True, error="Ingresá un monto mayor o igual a 0", errorTitle="Monto inválido")
+    dvt = DataValidation(type="decimal", operator="between", formula1="0", formula2="10", allow_blank=True, error="Ingresá la tasa anual como porcentaje (ej. 60%)", errorTitle="Tasa inválida")
+    D.add_data_validation(dvn); D.add_data_validation(dvt)
+    ejs = [("Tarjeta de crédito", 450000, 0.95, 40000, 10000), ("Préstamo personal", 1200000, 0.60, 90000, 0), ("Cuotas del celular", 180000, 0.0, 30000, 0)]
+    for r in range(5, ND + 1):
+        for col in "ABCDE": D[f"{col}{r}"].fill = IN
+        D[f"B{r}"].number_format = MON; D[f"D{r}"].number_format = MON; D[f"E{r}"].number_format = MON
+        D[f"C{r}"].number_format = "0.0%"
+        D[f"F{r}"] = f'=IF(B{r}="","",B{r}*N(C{r})/12)'
+        D[f"G{r}"] = f'=IF(B{r}="","",N(D{r})+N(E{r}))'
+        D[f"H{r}"] = f'=IF(B{r}="","",IF(B{r}<=0,0,IFERROR(ROUNDUP(NPER(N(C{r})/12,-G{r},B{r}),0),"Cuota insuficiente")))'
+        D[f"I{r}"] = f'=IF(B{r}="","",IF(B{r}<=0,0,IFERROR(MAX(0,G{r}*NPER(N(C{r})/12,-G{r},B{r})-B{r}),"Cuota insuficiente")))'
+        for col in "FGI": D[f"{col}{r}"].number_format = MON
+        D[f"H{r}"].number_format = "0"; D[f"H{r}"].alignment = Alignment(horizontal="center")
+    dvn.add(f"B5:B{ND}"); dvn.add(f"D5:E{ND}"); dvt.add(f"C5:C{ND}")
+    for r, (a, sd, t, cm, ex) in enumerate(ejs, 5):
+        D[f"A{r}"], D[f"B{r}"], D[f"C{r}"], D[f"D{r}"], D[f"E{r}"] = a, sd, t, cm, ex
+    D.conditional_formatting.add(f"H5:I{ND}", CellIsRule(operator="equal", formula=['"Cuota insuficiente"'], fill=PatternFill("solid", fgColor=ROJO)))
+
+    P = wb.create_sheet("Pagos"); title(P, "Pagos realizados", "Una fila por pago. Elegí la deuda de la lista y cargá fecha y monto.")
+    head(P, 4, ["Fecha", "Acreedor / deuda", "Monto pagado", "Saldo restante", "Observaciones"], [13, 30, 16, 18, 34])
+    dvf = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    dva = DataValidation(type="list", formula1=f"=Deudas!$A$5:$A${ND}", allow_blank=True, error="Elegí una deuda cargada en la hoja 'Deudas'", errorTitle="Deuda inválida")
+    P.add_data_validation(dvf); P.add_data_validation(dva); P.add_data_validation(dvn)
+    for r in range(5, NP + 1):
+        for col in "ABCE": P[f"{col}{r}"].fill = IN
+        P[f"A{r}"].number_format = "dd/mm/yyyy"; P[f"C{r}"].number_format = MON; P[f"D{r}"].number_format = MON
+        P[f"D{r}"] = f'=IF(OR(B{r}="",C{r}=""),"",MAX(0,SUMIFS(Deudas!$B$5:$B${ND},Deudas!$A$5:$A${ND},B{r})-SUMIFS($C$5:C{r},$B$5:B{r},B{r})))'
+    dvf.add(f"A5:A{NP}"); dva.add(f"B5:B{NP}"); dvn.add(f"C5:C{NP}")
+    for r, (f, a, m) in enumerate([(datetime.date(2026, 3, 10), "Tarjeta de crédito", 50000), (datetime.date(2026, 3, 12), "Préstamo personal", 90000), (datetime.date(2026, 4, 10), "Tarjeta de crédito", 50000)], 5):
+        P[f"A{r}"], P[f"B{r}"], P[f"C{r}"] = f, a, m
+
+    R = wb.create_sheet("Resumen"); title(R, "Resumen de deudas", "Todo se calcula solo desde las hojas 'Deudas' y 'Pagos'.")
+    rd = lambda c: f"Deudas!${c}$5:${c}${ND}"
+    filas = [("Deuda total", f"=SUM({rd('B')})", MON),
+             ("Cuota total mensual", f"=SUM({rd('G')})", MON),
+             ("Intereses del mes", f"=SUM({rd('F')})", MON),
+             ("Total pagado hasta hoy", f"=SUM(Pagos!$C$5:$C${NP})", MON),
+             ("Cantidad de deudas activas", f'=COUNTIF({rd("B")},">0")', "0"),
+             ("Mayor tasa (método avalancha): pagá extra a", f'=IF(COUNT({rd("C")})=0,"",INDEX({rd("A")},MATCH(MAX({rd("C")}),{rd("C")},0)))', "@"),
+             ("   Tasa anual de esa deuda", f'=IF(COUNT({rd("C")})=0,"",MAX({rd("C")}))', "0.0%"),
+             ("Menor saldo (bola de nieve): pagá extra a", f'=IF(COUNTIF({rd("B")},">0")=0,"",INDEX({rd("A")},MATCH(_xlfn.MINIFS({rd("B")},{rd("B")},">0"),{rd("B")},0)))', "@"),
+             ("   Saldo de esa deuda", f'=IF(COUNTIF({rd("B")},">0")=0,"",_xlfn.MINIFS({rd("B")},{rd("B")},">0"))', MON),
+             ("Meses hasta quedar libre de deudas", f'=IF(COUNT({rd("H")})=0,"",IF(COUNTIF({rd("H")},"Cuota insuficiente")>0,"Revisá las cuotas",MAX({rd("H")})))', "0"),
+             ("Intereses totales estimados", f'=IF(COUNT({rd("I")})=0,0,SUM({rd("I")}))', MON)]
+    for i, (k, f, nf) in enumerate(filas, 4):
+        R[f"A{i}"] = k; R[f"A{i}"].font = Font(bold=True); R[f"B{i}"] = f; R[f"B{i}"].number_format = nf
+        R[f"B{i}"].alignment = Alignment(horizontal="right")
+    R.column_dimensions["A"].width = 46; R.column_dimensions["B"].width = 26
+
+    instr(wb, "Planificador de Deudas y Cuotas", [
+        "En 'Deudas' cargá cada deuda: acreedor, saldo actual, tasa anual (ej. 60%), cuota mínima mensual y, si podés, un pago extra mensual (hay ejemplos: reemplazalos).",
+        "Para préstamos sin interés o cuotas sin recargo, poné tasa 0%.",
+        "La planilla calcula el interés del mes, la cuota total, los meses estimados para cancelar y los intereses totales, suponiendo que pagás siempre la misma cuota.",
+        "Si la cuota no alcanza ni para cubrir el interés, aparece 'Cuota insuficiente' en rojo: subí la cuota o el pago extra.",
+        "En 'Pagos' registrá cada pago (fecha, deuda de la lista y monto). Ves el saldo restante de esa deuda descontando tus pagos.",
+        "En 'Resumen' ves la deuda total, la cuota mensual, los meses para quedar libre y dos estrategias: avalancha (pagar extra a la deuda con mayor tasa, ahorra más intereses) y bola de nieve (pagar extra a la de menor saldo, da victorias rápidas).",
+        "Los cálculos son estimaciones con tasa nominal anual dividida en 12; el costo real puede variar según tu acreedor.",
+        f"Hay lugar para {ND-4} deudas y {NP-4} pagos. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.move_sheet("Resumen", offset=-2)
+    wb.save(f"{OUT}/deudas.xlsx")
+
+stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); deudas(); print("ok", os.listdir(OUT))
