@@ -10,7 +10,7 @@
 - [x] producto: Control de gastos de un emprendimiento (ingresos, costos fijos y variables)
 - [x] mejora: revisar que sitemap.xml tenga todas las páginas
 - [x] producto: Planificador de deudas y cuotas
-- [ ] seo: calculadora de cuotas e interés de tarjeta → producto deudas
+- [x] seo: calculadora de cuotas e interés de tarjeta → producto deudas
 - [ ] producto: Gestión de alquileres (inquilinos, vencimientos, ajustes)
 - [ ] mejora: enlazar las guías y calculadoras desde index.html (sección "Recursos gratis")
 - [ ] mejora: unificar head de calculadora-precio-venta.html (canonical, og y CTA vía config.js)

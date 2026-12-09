@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de cuotas e interés de tarjeta de crédito (gratis)</title>
+<meta name="description" content="Calculá cuánto interés pagás de verdad en una compra en cuotas (TEM y TEA implícitas) y en cuántos meses cancelás el saldo de tu tarjeta. Gratis y sin registro.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-cuotas-interes-tarjeta.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Calculadora de cuotas e interés de tarjeta de crédito (gratis)"><meta property="og:description" content="Descubrí la tasa real de tus cuotas y cuántos meses te lleva cancelar el saldo de la tarjeta. Gratis y sin registro."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-cuotas-interes-tarjeta.html"><meta property="og:locale" content="es_419">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.5}
+.w{max-width:560px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px}h2{font-size:20px;color:#1f7a4d}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px;margin:18px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select{width:100%;padding:12px;font-size:17px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.r{font-size:15px;margin:8px 0}.big{font-size:34px;font-weight:800;color:#1f7a4d}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center;margin:18px 0}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+.btn2{display:inline-block;margin-top:10px;color:#1f7a4d;font-weight:600}
+.tabs{display:flex;gap:8px}.tabs button{flex:1;padding:10px;font-size:15px;font-weight:700;border:1px solid #1f7a4d;background:#fff;color:#1f7a4d;border-radius:8px;cursor:pointer}.tabs button.on{background:#1f7a4d;color:#fff}
+small{color:#666}details{margin:8px 0}summary{font-weight:600;cursor:pointer}.err{color:#b3261e;font-weight:600}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Calculadora de cuotas e interés de tarjeta</h1>
+<p>Averiguá cuánto interés pagás realmente cuando comprás en cuotas, o en cuántos meses cancelás el saldo de tu tarjeta con un pago fijo.</p>
+<div class="box">
+<div class="tabs"><button type="button" id="t1" class="on">Compra en cuotas</button><button type="button" id="t2">Saldo / pago mínimo</button></div>
+<div id="m1">
+<label for="pr">Precio de contado ($)</label><input id="pr" type="number" inputmode="decimal" min="0" value="100000">
+<label for="n">Cantidad de cuotas</label><input id="n" type="number" inputmode="numeric" min="1" max="120" value="12">
+<label for="cu">Valor de cada cuota ($)</label><input id="cu" type="number" inputmode="decimal" min="0" value="12000">
+<label for="tn">O TNA que te cobran (%, opcional: se usa solo si dejás la cuota vacía)</label><input id="tn" type="number" inputmode="decimal" min="0" value="">
+</div>
+<div id="m2" hidden>
+<label for="sa">Saldo de la tarjeta ($)</label><input id="sa" type="number" inputmode="decimal" min="0" value="100000">
+<label for="tb">TNA de la tarjeta (%)</label><input id="tb" type="number" inputmode="decimal" min="0" value="120">
+<label for="pm">Pago mensual ($)</label><input id="pm" type="number" inputmode="decimal" min="0" value="15000">
+</div>
+</div>
+<div class="box" id="out" aria-live="polite"></div>
+<div class="cta"><b>¿Tenés varias cuotas y deudas a la vez?</b><p>El Planificador de deudas y cuotas te ordena vencimientos, saldos y te muestra cuál conviene pagar primero.</p><a class="btn" id="buy" href="index.html#productos">Ver el planificador</a><br><a class="btn2" id="pack" href="index.html#productos">Ver el Pack completo</a></div>
+<h2>Cómo leer las tasas</h2>
+<p><b>TNA</b> (tasa nominal anual): la tasa "de lista", sin capitalizar. <b>TEM</b> (tasa efectiva mensual): lo que realmente se te cobra por mes. <b>TEA</b> (tasa efectiva anual): la tasa mensual capitalizada durante 12 meses. <b>CFT</b> (costo financiero total): incluye la tasa más comisiones, seguros e impuestos; es el número que conviene comparar.</p>
+<p><small>Fórmulas: precio = cuota × (1 − (1 + i)<sup>−n</sup>) ÷ i, donde i es la TEM y n la cantidad de cuotas. Resolvemos i por bisección. TEA = (1 + TEM)<sup>12</sup> − 1. TNA = TEM × 12.</small></p>
+<p><small>Ejemplo: un producto de $100.000 en 12 cuotas de $10.000 suma $120.000: recargo de $20.000 (20%). La tasa implícita es de alrededor de 2,92% mensual (TEA cercana a 41%), aunque el recargo "parezca" solo 20%. Los resultados son orientativos y no incluyen comisiones ni impuestos.</small></p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Por qué la tasa es mayor que el recargo porcentual?</summary><p>Porque vas devolviendo capital con cada cuota: durante el plazo no debés el total, así que el interés se calcula sobre un saldo que baja. Un 20% de recargo en 12 cuotas equivale a una tasa mensual bastante mayor que 20% ÷ 12.</p></details>
+<details><summary>¿Qué es "cuotas sin interés"?</summary><p>Es cuando cuota × cantidad de cuotas es igual al precio de contado. Igual conviene preguntar si hay descuento por pagar de contado: ese descuento es el interés escondido.</p></details>
+<details><summary>¿Qué pasa si mi pago mensual no cubre el interés?</summary><p>La deuda crece en lugar de bajar y nunca se cancela. Necesitás pagar más que el interés del mes (saldo × TNA ÷ 12) para reducir el capital.</p></details>
+<details><summary>¿Los resultados incluyen comisiones e impuestos?</summary><p>No. Son un cálculo matemático sobre los datos que ingresás. Para el costo total real, mirá el CFT informado en tu resumen o en la oferta.</p></details>
+</div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),f=n=>n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}),p=n=>n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+function val(id){const s=$(id).value.trim();if(s==='')return null;const x=parseFloat(s);return isFinite(x)?x:NaN}
+const err=m=>'<p class="r err">'+m+'</p>';
+// valor presente de n cuotas de 1 a tasa i
+const pvf=(i,n)=>i===0?n:(1-Math.pow(1+i,-n))/i;
+function solveRate(price,c,n){
+ let lo=0,hi=1;while(c*pvf(hi,n)>price&&hi<1e6)hi*=2; // c*pvf decrece con i
+ for(let k=0;k<200;k++){const mid=(lo+hi)/2;if(c*pvf(mid,n)>price)lo=mid;else hi=mid}
+ return (lo+hi)/2}
+function cuotas(pr,n,cu,tn){
+ if(pr===null||isNaN(pr)||pr<=0)return {e:'Ingresá un precio de contado mayor a cero.'};
+ if(n===null||isNaN(n)||n<1||Math.floor(n)!==n)return {e:'Ingresá una cantidad de cuotas entera de 1 o más.'};
+ if(cu!==null&&(isNaN(cu)||cu<0))return {e:'El valor de la cuota no puede ser negativo.'};
+ if(tn!==null&&(isNaN(tn)||tn<0))return {e:'La TNA no puede ser negativa.'};
+ let c=cu,i;
+ if(c===null||c===0){
+  if(tn===null)return {e:'Ingresá el valor de la cuota o la TNA.'};
+  i=tn/100/12;c=pr/pvf(i,n);
+ }else{
+  const tot=c*n;
+  if(Math.abs(tot-pr)<0.005*Math.max(1,n))i=0;
+  else if(tot<pr)return {e:'La suma de las cuotas es menor al precio de contado: revisá los datos.'};
+  else i=solveRate(pr,c,n)}
+ const tot=c*n,rec=tot-pr;
+ return {c,tot,rec,pct:rec/pr*100,tem:i*100,tea:(Math.pow(1+i,12)-1)*100,tna:i*1200,sin:i===0}}
+function sim(s,tn,pm){
+ if(s===null||isNaN(s)||s<=0)return {e:'Ingresá un saldo mayor a cero.'};
+ if(tn===null||isNaN(tn)||tn<0)return {e:'Ingresá una TNA de cero o más.'};
+ if(pm===null||isNaN(pm)||pm<=0)return {e:'Ingresá un pago mensual mayor a cero.'};
+ const i=tn/100/12,int1=s*i;
+ if(pm<=int1)return {nopaga:true,int1};
+ let b=s,m=0,ti=0;
+ while(b>0.005&&m<1200){const it=b*i;ti+=it;b=b+it-pm;m++;if(b<0)b=0}
+ return {m,ti,tot:s+ti,int1}}
+function render(){
+ const m1=!$('m1').hidden;let h;
+ if(m1){
+  const r=cuotas(val('pr'),val('n'),val('cu'),val('tn'));
+  if(r.e)h=err(r.e);
+  else if(r.sin)h=`<div class="r">Resultado</div><div class="big">Sin interés</div><p class="r">Pagás ${f(r.tot)} en total, igual que el precio de contado.</p>`;
+  else h=`<div class="r">Tasa efectiva mensual (TEM) implícita</div><div class="big">${p(r.tem)}</div>
+  <p class="r">TEA: <b>${p(r.tea)}</b> · TNA equivalente: <b>${p(r.tna)}</b></p>
+  <p class="r">Cuota: <b>${f(r.c)}</b> · Total financiado: <b>${f(r.tot)}</b></p>
+  <p class="r">Recargo total: <b>${f(r.rec)}</b> (<b>${p(r.pct)}</b> sobre el contado)</p>`}
+ else{
+  const r=sim(val('sa'),val('tb'),val('pm'));
+  if(r.e)h=err(r.e);
+  else if(r.nopaga)h=err('Tu pago no cubre el interés del primer mes ('+f(r.int1)+'). La deuda crece y nunca se cancela: necesitás pagar más que eso.');
+  else h=`<div class="r">Cancelás el saldo en</div><div class="big">${r.m>=1200?'más de 100 años':r.m+(r.m===1?' mes':' meses')}</div>
+  <p class="r">Intereses totales: <b>${f(r.ti)}</b></p><p class="r">Total pagado: <b>${f(r.tot)}</b> · Interés del primer mes: <b>${f(r.int1)}</b></p>`}
+ $('out').innerHTML=h}
+function tab(one){$('m1').hidden=!one;$('m2').hidden=one;$('t1').className=one?'on':'';$('t2').className=one?'':'on';render()}
+$('t1').onclick=()=>tab(true);$('t2').onclick=()=>tab(false);
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',render));render();
+const L=window.LINKS||{},b=$('buy'),k=$('pack');
+if(L.deudas){b.href=L.deudas;b.target='_blank';b.rel='noopener'}else{b.textContent='Muy pronto';b.style.opacity=.6;b.removeAttribute('href')}
+if(L.pack){k.href=L.pack;k.target='_blank';k.rel='noopener'}else{k.style.display='none'}
+if(typeof module!=='undefined')module.exports={cuotas,sim};
+</script>
+</body></html>

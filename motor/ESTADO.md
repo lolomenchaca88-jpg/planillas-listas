@@ -17,3 +17,4 @@ Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos
 - 2026-12-06: Producto: planilla "Control de gastos de un emprendimiento" (productos/emprendimiento.xlsx) en build_products.py, verificada 0 errores y probada con datos. Falta cargarla en Hotmart.
 - 2026-12-07: Mejora: revisado docs/sitemap.xml, ya tenía las 6 páginas públicas y valida; sin cambios.
 - 2026-12-08: Producto: planilla "Planificador de deudas y cuotas" (productos/deudas.xlsx) en build_products.py, verificada 0 errores con datos de ejemplo (avalancha/bola de nieve). Falta cargarla en Hotmart.
+- 2026-12-09: SEO: calculadora de cuotas e interés de tarjeta (docs/calculadora-cuotas-interes-tarjeta.html) + sitemap, CTA a Deudas ("Muy pronto" hasta tener link) y Pack, verificada.
