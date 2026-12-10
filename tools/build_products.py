@@ -593,4 +593,135 @@ def deudas():
     wb.move_sheet("Resumen", offset=-2)
     wb.save(f"{OUT}/deudas.xlsx")
 
-stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); deudas(); print("ok", os.listdir(OUT))
+def alquileres():
+    import datetime
+    wb = Workbook(); NP = 34; NC = 600
+    P = wb.active; P.title = "Propiedades"
+    title(P, "Propiedades e inquilinos", "Una fila por contrato. Completá las celdas amarillas (hay ejemplos: reemplazalos).")
+    head(P, 4, ["Propiedad", "Inquilino", "Contacto", "Inicio de contrato", "Fin de contrato", "Monto inicial", "Índice de ajuste", "Frecuencia de ajuste (meses)", "% de ajuste por período", "Día de vencimiento", "Depósito"],
+         [32, 24, 22, 14, 14, 16, 14, 16, 14, 13, 16])
+    dvf = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    dvm = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True, error="Ingresá un monto mayor o igual a 0", errorTitle="Monto inválido")
+    dvi = DataValidation(type="list", formula1='"ICL,IPC,Casa Propia,Fijo,Otro"', allow_blank=True, error="Elegí un índice de la lista", errorTitle="Índice inválido")
+    dvq = DataValidation(type="whole", operator="between", formula1="0", formula2="60", allow_blank=True, error="Ingresá meses (0 si no hay ajuste)", errorTitle="Frecuencia inválida")
+    dvp = DataValidation(type="decimal", operator="between", formula1="0", formula2="5", allow_blank=True, error="Ingresá el porcentaje (ej. 15%)", errorTitle="Porcentaje inválido")
+    dvd = DataValidation(type="whole", operator="between", formula1="1", formula2="31", allow_blank=True, error="Ingresá un día entre 1 y 31", errorTitle="Día inválido")
+    for d in (dvf, dvm, dvi, dvq, dvp, dvd): P.add_data_validation(d)
+    ejp = [("Depto 2B - Av. Rivadavia 1200", "Ana Pereyra", "11 5555-1111", datetime.date(2026, 1, 1), datetime.date(2027, 12, 31), 400000, "ICL", 6, 0.15, 5, 400000),
+           ("Casa - Los Aromos 45", "Carlos Méndez", "11 5555-2222", datetime.date(2025, 9, 1), datetime.date(2026, 12, 31), 650000, "IPC", 12, 0.30, 10, 650000),
+           ("Local 3 - Galería Centro", "Estudio Rossi SRL", "11 5555-3333", datetime.date(2026, 3, 1), datetime.date(2029, 2, 28), 900000, "Fijo", 3, 0.08, 1, 1800000)]
+    for r in range(5, NP + 1):
+        for col in "ABCDEFGHIJK": P[f"{col}{r}"].fill = IN
+        P[f"D{r}"].number_format = "dd/mm/yyyy"; P[f"E{r}"].number_format = "dd/mm/yyyy"
+        P[f"F{r}"].number_format = MON; P[f"K{r}"].number_format = MON; P[f"I{r}"].number_format = "0.0%"
+    dvf.add(f"D5:E{NP}"); dvm.add(f"F5:F{NP}"); dvm.add(f"K5:K{NP}"); dvi.add(f"G5:G{NP}"); dvq.add(f"H5:H{NP}"); dvp.add(f"I5:I{NP}"); dvd.add(f"J5:J{NP}")
+    for r, row in enumerate(ejp, 5):
+        for col, v in zip("ABCDEFGHIJK", row): P[f"{col}{r}"] = v
+    pr = lambda c: f"Propiedades!${c}$5:${c}${NP}"
+
+    C = wb.create_sheet("Cobros"); title(C, "Cobros mensuales", "Una fila por mes y propiedad. Escribí el primer día del mes, elegí la propiedad y cargá lo cobrado.")
+    head(C, 4, ["Mes", "Propiedad", "Inquilino", "Monto esperado", "Monto cobrado", "Fecha de pago", "Vencimiento", "Estado", "Días de atraso", "Deuda", "Fila"],
+         [12, 32, 24, 16, 16, 14, 14, 12, 12, 16, 6])
+    dvmes = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (ej. 01/10/2026)", errorTitle="Fecha inválida")
+    dvpr = DataValidation(type="list", formula1=f"=Propiedades!$A$5:$A${NP}", allow_blank=True, error="Elegí una propiedad cargada en la hoja 'Propiedades'", errorTitle="Propiedad inválida")
+    for d in (dvmes, dvpr): C.add_data_validation(d)
+    dvmes.add(f"A5:A{NC}"); dvpr.add(f"B5:B{NC}"); dvm.add(f"E5:E{NC}"); dvf.add(f"F5:F{NC}")
+    ejc = [(datetime.date(2026, 10, 1), "Depto 2B - Av. Rivadavia 1200", 460000, datetime.date(2026, 10, 4)),
+           (datetime.date(2026, 10, 1), "Casa - Los Aromos 45", 845000, datetime.date(2026, 10, 12)),
+           (datetime.date(2026, 10, 1), "Local 3 - Galería Centro", 1049760, datetime.date(2026, 10, 1)),
+           (datetime.date(2026, 11, 1), "Depto 2B - Av. Rivadavia 1200", 460000, datetime.date(2026, 11, 5)),
+           (datetime.date(2026, 11, 1), "Casa - Los Aromos 45", 400000, datetime.date(2026, 11, 10)),
+           (datetime.date(2026, 11, 1), "Local 3 - Galería Centro", 1049760, datetime.date(2026, 11, 3)),
+           (datetime.date(2026, 12, 1), "Depto 2B - Av. Rivadavia 1200", 460000, datetime.date(2026, 12, 4)),
+           (datetime.date(2026, 12, 1), "Casa - Los Aromos 45", None, None),
+           (datetime.date(2026, 12, 1), "Local 3 - Galería Centro", None, None)]
+    for r in range(5, NC + 1):
+        for col in "ABEF": C[f"{col}{r}"].fill = IN
+        C[f"K{r}"] = f'=IF(B{r}="","",IFERROR(MATCH(B{r},{pr("A")},0),""))'
+        C[f"K{r}"].font = Font(color="999999")
+        C[f"C{r}"] = f'=IF(K{r}="","",INDEX({pr("B")},K{r}))'
+        C[f"D{r}"] = (f'=IF(OR(K{r}="",A{r}=""),"",INDEX({pr("F")},K{r})*(1+N(INDEX({pr("I")},K{r})))^IF(N(INDEX({pr("H")},K{r}))>0,'
+                      f'INT(MAX(0,(YEAR(A{r})-YEAR(INDEX({pr("D")},K{r})))*12+MONTH(A{r})-MONTH(INDEX({pr("D")},K{r})))/INDEX({pr("H")},K{r})),0))')
+        C[f"G{r}"] = f'=IF(OR(K{r}="",A{r}=""),"",DATE(YEAR(A{r}),MONTH(A{r}),MIN(DAY(EOMONTH(A{r},0)),MAX(1,N(INDEX({pr("J")},K{r}))))))'
+        C[f"H{r}"] = f'=IF(OR(K{r}="",A{r}=""),"",IF(AND(N(E{r})>0,N(E{r})>=D{r}),"Pagado",IF(N(E{r})>0,"Parcial",IF(TODAY()>G{r},"Atrasado","Pendiente"))))'
+        C[f"I{r}"] = f'=IF(H{r}="","",IF(OR(H{r}="Pendiente",H{r}="Atrasado"),MAX(0,TODAY()-G{r}),IF(F{r}="",0,MAX(0,F{r}-G{r}))))'
+        C[f"J{r}"] = f'=IF(H{r}="","",IF(OR(H{r}="Atrasado",H{r}="Parcial"),D{r}-N(E{r}),0))'
+        C[f"A{r}"].number_format = "mm/yyyy"
+        for col in "FG": C[f"{col}{r}"].number_format = "dd/mm/yyyy"
+        for col in "DEJ": C[f"{col}{r}"].number_format = MON
+        C[f"I{r}"].number_format = "0"
+    for r, (m, p, e, f) in enumerate(ejc, 5):
+        C[f"A{r}"], C[f"B{r}"] = m, p
+        if e is not None: C[f"E{r}"], C[f"F{r}"] = e, f
+    for txt, color in (("Pagado", "C6EFCE"), ("Parcial", "FFE699"), ("Atrasado", ROJO)):
+        C.conditional_formatting.add(f"H5:H{NC}", CellIsRule(operator="equal", formula=[f'"{txt}"'], fill=PatternFill("solid", fgColor=color)))
+
+    A = wb.create_sheet("Ajustes"); title(A, "Ajustes de alquiler", "Se calcula solo desde 'Propiedades': cuántos ajustes ya se aplicaron, el monto vigente y el próximo aumento.")
+    head(A, 4, ["Propiedad", "Monto inicial", "Inicio", "Frecuencia (meses)", "% de ajuste", "Ajustes aplicados", "Monto vigente hoy", "Próximo ajuste", "Nuevo monto desde esa fecha", "Aumento"],
+         [32, 16, 14, 14, 12, 12, 18, 14, 20, 16])
+    for i in range(5, NP + 1):
+        g = lambda c: f"Propiedades!{c}{i}"
+        A[f"A{i}"] = f'=IF({g("A")}="","",{g("A")})'
+        A[f"B{i}"] = f'=IF(A{i}="","",N({g("F")}))'
+        A[f"C{i}"] = f'=IF(OR(A{i}="",{g("D")}=""),"",{g("D")})'
+        A[f"D{i}"] = f'=IF(A{i}="","",N({g("H")}))'
+        A[f"E{i}"] = f'=IF(A{i}="","",N({g("I")}))'
+        A[f"F{i}"] = f'=IF(OR(A{i}="",C{i}=""),"",IF(D{i}>0,INT(MAX(0,(YEAR(TODAY())-YEAR(C{i}))*12+MONTH(TODAY())-MONTH(C{i}))/D{i}),0))'
+        A[f"G{i}"] = f'=IF(F{i}="","",B{i}*(1+E{i})^F{i})'
+        A[f"H{i}"] = f'=IF(F{i}="","",IF(D{i}>0,EDATE(C{i},(F{i}+1)*D{i}),"Sin ajuste"))'
+        A[f"I{i}"] = f'=IF(F{i}="","",IF(D{i}>0,G{i}*(1+E{i}),G{i}))'
+        A[f"J{i}"] = f'=IF(F{i}="","",I{i}-G{i})'
+        for col in "BGIJ": A[f"{col}{i}"].number_format = MON
+        A[f"C{i}"].number_format = "dd/mm/yyyy"; A[f"H{i}"].number_format = "dd/mm/yyyy"; A[f"E{i}"].number_format = "0.0%"
+        A[f"H{i}"].alignment = Alignment(horizontal="right")
+
+    R = wb.create_sheet("Resumen"); title(R, "Resumen de alquileres", "Cobrado vs esperado por mes, deuda por inquilino y contratos por vencer. Todo se calcula solo.")
+    R["A4"] = "Mes inicial"; R["A4"].font = Font(bold=True); R["B4"] = datetime.date(2026, 1, 1); R["B4"].fill = IN; R["B4"].number_format = "mm/yyyy"
+    dvr = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (ej. 01/01/2026)", errorTitle="Fecha inválida")
+    R.add_data_validation(dvr); dvr.add("B4")
+    head(R, 6, ["Mes", "Esperado", "Cobrado", "Diferencia", "% cobrado"], [34, 18, 18, 18, 14]); R.freeze_panes = None
+    cc = lambda c: f"Cobros!${c}$5:${c}${NC}"
+    for i in range(12):
+        r = 7 + i
+        R[f"A{r}"] = f'=IF($B$4="","",EDATE(DATE(YEAR($B$4),MONTH($B$4),1),{i}))'; R[f"A{r}"].number_format = "mm/yyyy"; R[f"A{r}"].alignment = Alignment(horizontal="left")
+        crit = f'{cc("A")},">="&$A{r},{cc("A")},"<"&EDATE($A{r},1)'
+        R[f"B{r}"] = f'=IF($A{r}="","",SUMIFS({cc("D")},{crit}))'
+        R[f"C{r}"] = f'=IF($A{r}="","",SUMIFS({cc("E")},{crit}))'
+        R[f"D{r}"] = f'=IF($A{r}="","",C{r}-B{r})'
+        R[f"E{r}"] = f'=IF(OR($A{r}="",N(B{r})=0),"",C{r}/B{r})'
+        for col in "BCD": R[f"{col}{r}"].number_format = MON
+        R[f"E{r}"].number_format = "0.0%"
+    R["A19"] = "Total"; R["B19"] = "=SUM(B7:B18)"; R["C19"] = "=SUM(C7:C18)"; R["D19"] = "=C19-B19"; R["E19"] = '=IF(B19=0,"",C19/B19)'
+    for col in "ABCDE": R[f"{col}19"].font = Font(bold=True, color=VERDE)
+    for col in "BCD": R[f"{col}19"].number_format = MON
+    R["E19"].number_format = "0.0%"
+    R["A21"] = "Deuda total de inquilinos"; R["B21"] = f'=SUM({cc("J")})'; R["B21"].number_format = MON
+    R["A22"] = "Contratos que vencen en los próximos 60 días"; R["B22"] = f'=COUNTIF($F$26:$F${25 + NP - 4},"Vence pronto")'
+    for c in ("A21", "A22", "B21", "B22"): R[c].font = Font(bold=True)
+    head(R, 25, ["Propiedad", "Inquilino", "Deuda (atrasado + parcial)", "Fin de contrato", "Días para vencer", "Aviso"], [34, 24, 24, 16, 16, 16]); R.freeze_panes = None
+    for k in range(NP - 4):
+        r = 26 + k; i = 5 + k
+        R[f"A{r}"] = f'=IF(Propiedades!A{i}="","",Propiedades!A{i})'
+        R[f"B{r}"] = f'=IF(A{r}="","",Propiedades!B{i})'
+        R[f"C{r}"] = f'=IF(A{r}="","",SUMIFS({cc("J")},{cc("B")},A{r}))'
+        R[f"D{r}"] = f'=IF(OR(A{r}="",Propiedades!E{i}=""),"",Propiedades!E{i})'
+        R[f"E{r}"] = f'=IF(D{r}="","",D{r}-TODAY())'
+        R[f"F{r}"] = f'=IF(E{r}="","",IF(E{r}<0,"Vencido",IF(E{r}<=60,"Vence pronto","")))'
+        R[f"C{r}"].number_format = MON; R[f"D{r}"].number_format = "dd/mm/yyyy"; R[f"E{r}"].number_format = "0"
+    R.conditional_formatting.add(f"F26:F{25 + NP - 4}", CellIsRule(operator="equal", formula=['"Vence pronto"'], fill=PatternFill("solid", fgColor="FFE699")))
+    R.conditional_formatting.add(f"F26:F{25 + NP - 4}", CellIsRule(operator="equal", formula=['"Vencido"'], fill=PatternFill("solid", fgColor=ROJO)))
+    R.conditional_formatting.add(f"C26:C{25 + NP - 4}", CellIsRule(operator="greaterThan", formula=["0"], fill=PatternFill("solid", fgColor=ROJO)))
+
+    instr(wb, "Gestión de Alquileres", [
+        "En 'Propiedades' cargá una fila por contrato: propiedad, inquilino, contacto, fechas, monto inicial, índice, cada cuántos meses se ajusta, % de ajuste, día de vencimiento y depósito (hay ejemplos: reemplazalos).",
+        "Si el contrato no tiene ajuste, poné frecuencia 0. El % de ajuste es el aumento por período (ej. 15%).",
+        "En 'Cobros' agregá una fila por mes y propiedad: escribí el primer día del mes (ej. 01/12/2026) y elegí la propiedad de la lista. El monto esperado se calcula solo con los ajustes ya aplicados.",
+        "Cuando cobres, cargá el monto cobrado y la fecha de pago. El estado cambia solo: Pagado, Parcial, Pendiente (todavía no venció) o Atrasado (venció y no se cobró).",
+        "Los días de atraso se calculan desde el vencimiento hasta la fecha de pago, o hasta hoy si todavía no pagó.",
+        "'Ajustes' muestra el monto vigente hoy, la fecha del próximo ajuste y el nuevo monto. El % es el que cargaste: actualizalo cuando conozcas el índice real (ICL, IPC, etc.).",
+        "En 'Resumen' ves lo esperado vs cobrado de 12 meses (cambiá el mes inicial), la deuda de cada inquilino y los contratos que vencen en los próximos 60 días.",
+        f"Hay lugar para {NP-4} propiedades y {NC-4} cobros. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.move_sheet("Resumen", offset=-3)
+    wb.save(f"{OUT}/alquileres.xlsx")
+
+stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); deudas(); alquileres(); print("ok", os.listdir(OUT))

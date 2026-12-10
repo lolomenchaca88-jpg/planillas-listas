@@ -11,8 +11,9 @@
 - [x] mejora: revisar que sitemap.xml tenga todas las páginas
 - [x] producto: Planificador de deudas y cuotas
 - [x] seo: calculadora de cuotas e interés de tarjeta → producto deudas
-- [ ] producto: Gestión de alquileres (inquilinos, vencimientos, ajustes)
+- [x] producto: Gestión de alquileres (inquilinos, vencimientos, ajustes)
 - [ ] mejora: enlazar las guías y calculadoras desde index.html (sección "Recursos gratis")
 - [ ] mejora: unificar head de calculadora-precio-venta.html (canonical, og y CTA vía config.js)
 - [ ] seo: guía "Cómo calcular la rentabilidad de un emprendimiento" → producto emprendimiento
 - [ ] mejora: agregar robots.txt en docs/ apuntando al sitemap
+- [ ] seo: guía "Cómo calcular el ajuste del alquiler" → producto alquileres
