@@ -17,4 +17,3 @@
 - [ ] seo: guía "Cómo calcular la rentabilidad de un emprendimiento" → producto emprendimiento
 - [ ] mejora: agregar robots.txt en docs/ apuntando al sitemap
 - [ ] seo: guía "Cómo calcular el ajuste del alquiler" → producto alquileres
-- [ ] seo: guía "Cómo calcular el ajuste de alquiler" → producto alquileres
