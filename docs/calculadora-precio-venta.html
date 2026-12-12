@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calculadora de precio de venta y margen de ganancia (gratis)</title>
 <meta name="description" content="Calculá a cuánto vender un producto según su costo, el margen que querés ganar, comisiones e impuestos. Gratis y sin registro.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-precio-venta.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Calculadora de precio de venta y margen de ganancia (gratis)"><meta property="og:description" content="Calculá a cuánto vender un producto según su costo, el margen que querés ganar, comisiones e impuestos. Gratis y sin registro."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-precio-venta.html"><meta property="og:locale" content="es_419">
 <style>
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.5}
 .w{max-width:560px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px}
@@ -26,9 +28,10 @@ small{color:#666}
 <label for="i">Impuestos sobre la venta (%)</label><input id="i" type="number" inputmode="decimal" value="0">
 </div>
 <div class="box" id="out"></div>
-<div class="cta"><b>¿Vendés muchos productos?</b><p>La planilla de Control de Stock y Ventas calcula el margen de cada producto y te avisa cuándo reponer.</p><a class="btn" href="index.html#productos">Ver la planilla</a></div>
+<div class="cta"><b>¿Vendés muchos productos?</b><p>La planilla de Control de Stock y Ventas calcula el margen de cada producto y te avisa cuándo reponer.</p><a class="btn" id="buy" href="index.html#productos">Ver la planilla</a></div>
 <p><small>Fórmula: precio = costo ÷ (1 − margen − comisión − impuestos). El margen es sobre el precio de venta, no sobre el costo.</small></p>
 </div>
+<script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id),f=n=>'$ '+n.toLocaleString('es-AR',{maximumFractionDigits:2});
 function calc(){const c=+$('c').value||0,m=(+$('m').value||0)/100,k=(+$('k').value||0)/100,i=(+$('i').value||0)/100,d=1-m-k-i;
@@ -37,5 +40,7 @@ function calc(){const c=+$('c').value||0,m=(+$('m').value||0)/100,k=(+$('k').val
  <p class="r">Ganancia: <b>${f(p*m)}</b> · Comisión: ${f(p*k)} · Impuestos: ${f(p*i)}</p>
  <p class="r">Recargo sobre el costo (markup): <b>${(c?(p/c-1)*100:0).toFixed(1)}%</b></p>`}
 document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc();
+const l=(window.LINKS||{}).stock,b=$('buy');
+if(l){b.href=l;b.target='_blank';b.rel='noopener'}else{b.textContent='Muy pronto';b.style.opacity=.6;b.removeAttribute('href')}
 </script>
 </body></html>

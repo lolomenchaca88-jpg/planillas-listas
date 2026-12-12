@@ -13,7 +13,7 @@
 - [x] seo: calculadora de cuotas e interés de tarjeta → producto deudas
 - [x] producto: Gestión de alquileres (inquilinos, vencimientos, ajustes)
 - [x] mejora: enlazar las guías y calculadoras desde index.html (sección "Recursos gratis")
-- [ ] mejora: unificar head de calculadora-precio-venta.html (canonical, og y CTA vía config.js)
+- [x] mejora: unificar head de calculadora-precio-venta.html (canonical, og y CTA vía config.js)
 - [ ] seo: guía "Cómo calcular la rentabilidad de un emprendimiento" → producto emprendimiento
-- [ ] mejora: agregar robots.txt en docs/ apuntando al sitemap
+- [x] mejora: agregar robots.txt en docs/ apuntando al sitemap (ya existía)
 - [ ] seo: guía "Cómo calcular el ajuste del alquiler" → producto alquileres
