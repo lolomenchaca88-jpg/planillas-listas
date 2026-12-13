@@ -21,3 +21,4 @@ Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos
 - 2026-12-10: Producto: planilla "Gestión de alquileres" (productos/alquileres.xlsx) en build_products.py: propiedades, cobros con estado/atraso, ajustes y resumen con vencimientos; verificada 0 errores. Falta cargarla en Hotmart.
 - 2026-12-11: Mejora: sección "Recursos gratis" en docs/index.html con links a las 5 guías/calculadoras, verificada (0 errores de consola).
 - 2026-12-12: Mejora: calculadora-precio-venta.html unificada (canonical, og, CTA vía config.js → Stock), verificada 0 errores de consola. robots.txt ya existía.
+- 2026-12-13: SEO: guía "Cómo calcular la rentabilidad de un emprendimiento" (docs/guia-rentabilidad-emprendimiento.html) + sitemap + link en index, CTA a Emprendimiento ("Muy pronto" hasta tener link) y Pack, verificada 0 errores.
