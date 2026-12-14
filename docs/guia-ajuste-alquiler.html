@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo calcular el ajuste del alquiler (con calculadora)</title>
+<meta name="description" content="Guía práctica para calcular el ajuste del alquiler: porcentaje fijo, índice de referencia o escalonado, con fórmulas, ejemplos numéricos y una calculadora gratis.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-ajuste-alquiler.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Cómo calcular el ajuste del alquiler (con calculadora)"><meta property="og:description" content="Guía práctica para calcular el ajuste del alquiler: porcentaje fijo, índice de referencia o escalonado, con fórmulas, ejemplos numéricos y una calculadora gratis."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-ajuste-alquiler.html"><meta property="og:locale" content="es_419">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.6}
+.w{max-width:680px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px;line-height:1.25}
+h2{font-size:21px;color:#1f7a4d;margin:28px 0 8px}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:18px 22px;margin:18px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:5px;font-size:14px;word-break:break-word}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#e8f5ee}
+.tw{overflow-x:auto}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center;margin:28px 0}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}.btn2{display:inline-block;margin-top:10px;color:#1f7a4d;font-weight:600}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #ccc;border-radius:8px;font-size:16px;font-family:inherit}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:140px}
+#calc-btn{margin-top:14px;background:#1f7a4d;color:#fff;font-weight:700;padding:11px 20px;border:0;border-radius:10px;font-size:16px;cursor:pointer}
+#res{margin-top:14px;font-size:16px}#res.err{color:#b00020}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Cómo calcular el ajuste del alquiler</h1>
+<p>Si alquilás o das en alquiler, tarde o temprano llega la pregunta: ¿cuánto corresponde que suba el alquiler? El ajuste mantiene el valor del alquiler al ritmo que acordaron las partes. Acá vas a ver los métodos más comunes, la fórmula y una calculadora para probar tus números.</p>
+
+<h2>Qué es el ajuste del alquiler</h2>
+<p>Es la actualización periódica del monto del alquiler durante el contrato. Qué se ajusta, cada cuánto y con qué método lo define el contrato y la normativa de tu país o región, así que lo primero es leer esa cláusula.</p>
+
+<h2>Métodos más comunes</h2>
+<ul>
+<li><b>Porcentaje fijo</b>: el contrato fija un aumento (por ejemplo, un % cada cierta cantidad de meses). Es el más simple y previsible.</li>
+<li><b>Índice de referencia</b>: el alquiler se actualiza según la variación de un índice (de inflación u otro que defina el contrato o la ley). Se compara el valor del índice al final del período contra el del inicio.</li>
+<li><b>Escalonado</b>: el contrato define montos o porcentajes distintos para cada tramo (por ejemplo, un valor el primer semestre y otro el siguiente).</li>
+</ul>
+
+<h2>Fórmulas</h2>
+<p>Con porcentaje: <code>Nuevo alquiler = alquiler actual × (1 + porcentaje ÷ 100)</code></p>
+<p>Con índice: <code>Nuevo alquiler = alquiler actual × (índice final ÷ índice inicial)</code></p>
+<p>Aumento en monto: <code>nuevo alquiler − alquiler actual</code>. Aumento en %: <code>(índice final ÷ índice inicial − 1) × 100</code>.</p>
+<p>Si el ajuste es escalonado, aplicá la fórmula tramo por tramo, usando como base el monto vigente en cada uno.</p>
+
+<h2>Ejemplos numéricos (solo ejemplos)</h2>
+<p>Los valores son inventados para ilustrar; no representan ningún índice real ni valores de mercado.</p>
+<div class="tw"><table>
+<tr><th>Caso</th><th>Datos de ejemplo</th><th>Cálculo</th><th>Nuevo alquiler</th></tr>
+<tr><td>Porcentaje fijo</td><td>Alquiler 100.000, ajuste 10%</td><td>100.000 × 1,10</td><td>110.000</td></tr>
+<tr><td>Por índice</td><td>Alquiler 100.000, índice inicial 200, final 230</td><td>100.000 × (230 ÷ 200)</td><td>115.000 (+15%)</td></tr>
+<tr><td>Escalonado</td><td>Alquiler 100.000; tramo 1 +5%, tramo 2 +8%</td><td>100.000 × 1,05 = 105.000; luego × 1,08</td><td>113.400</td></tr>
+</table></div>
+
+<h2>Calculadora de ajuste</h2>
+<div class="box">
+<label for="actual">Alquiler actual</label>
+<input id="actual" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej: 100000">
+<label for="modo">Método</label>
+<select id="modo"><option value="pct">Porcentaje</option><option value="idx">Índices (inicial / final)</option></select>
+<div id="g-pct"><label for="pct">Porcentaje de ajuste (%)</label><input id="pct" type="number" step="any" inputmode="decimal" placeholder="Ej: 10"></div>
+<div id="g-idx" class="row" style="display:none">
+<div><label for="ini">Índice inicial</label><input id="ini" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej: 200"></div>
+<div><label for="fin">Índice final</label><input id="fin" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej: 230"></div>
+</div>
+<button id="calc-btn" type="button">Calcular</button>
+<div id="res" aria-live="polite"></div>
+</div>
+
+<h2>Cómo hacerlo en Excel</h2>
+<ul>
+<li>Por porcentaje: <code>=actual*(1+porcentaje)</code> con la celda del porcentaje en formato %.</li>
+<li>Por índice: <code>=actual*(final/inicial)</code>.</li>
+<li>Guardá una fila por cada ajuste con fecha, método, base y nuevo monto, para tener el historial.</li>
+</ul>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><b>Ajustar sin fecha clara</b>: anotá cuándo corresponde el próximo ajuste.</li>
+<li><b>Usar el índice equivocado o un período distinto</b> al que dice el contrato.</li>
+<li><b>Sumar porcentajes</b> de varios tramos en vez de componerlos: 5% y luego 8% no es 13%, es 13,4%.</li>
+<li><b>Redondear antes de tiempo</b>: redondeá solo el monto final.</li>
+<li><b>No dejarlo por escrito</b>: comunicá el nuevo monto y cómo lo calculaste.</li>
+</ul>
+
+<h2>Preguntas frecuentes</h2>
+<p><b>¿Puedo usar cualquier índice?</b> Solo el que establezca el contrato o la normativa aplicable.</p>
+<p><b>¿Y si el índice baja?</b> Depende de lo que diga el contrato; revisalo antes de aplicar el resultado.</p>
+<p><b>¿Cada cuánto se ajusta?</b> Lo define el contrato y la ley local; no hay una regla única.</p>
+
+<div class="cta"><b>¿Tenés varias propiedades o inquilinos?</b><p>La planilla <b>Gestión de alquileres</b> te ordena contratos, vencimientos, cobros y ajustes en un solo lugar. Excel y Google Sheets.</p><a class="btn" id="buy" href="index.html#productos">Ver la planilla</a><br><a class="btn2" id="pack" href="index.html#productos">Ver el Pack completo</a></div>
+<p><small>Esta guía es orientativa y no constituye asesoramiento legal. Revisá tu contrato y la normativa vigente en tu país o localidad, o consultá a un profesional, antes de aplicar un ajuste.</small></p>
+</div>
+<script src="config.js"></script>
+<script>
+const L=window.LINKS||{},b=document.getElementById('buy'),k=document.getElementById('pack');
+if(L.alquileres){b.href=L.alquileres;b.target='_blank';b.rel='noopener'}else{b.textContent='Muy pronto';b.style.opacity=.6;b.removeAttribute('href')}
+if(L.pack){k.href=L.pack;k.target='_blank';k.rel='noopener'}else{k.style.display='none'}
+(function(){
+var $=function(i){return document.getElementById(i)};
+var modo=$('modo'),res=$('res');
+function fmt(n){return n.toLocaleString('es-AR',{maximumFractionDigits:2})}
+function err(m){res.className='err';res.textContent=m}
+modo.addEventListener('change',function(){var p=modo.value==='pct';$('g-pct').style.display=p?'':'none';$('g-idx').style.display=p?'none':''});
+$('calc-btn').addEventListener('click',function(){
+ var a=parseFloat($('actual').value);
+ if(!isFinite(a)||a<=0)return err('Ingresá un alquiler actual mayor que 0.');
+ var nuevo;
+ if(modo.value==='pct'){
+  var p=parseFloat($('pct').value);
+  if(!isFinite(p))return err('Ingresá el porcentaje de ajuste.');
+  if(p<=-100)return err('El porcentaje debe ser mayor que -100.');
+  nuevo=a*(1+p/100);
+ }else{
+  var i=parseFloat($('ini').value),f=parseFloat($('fin').value);
+  if(!isFinite(i)||!isFinite(f)||i<=0||f<=0)return err('Ingresá índices inicial y final mayores que 0.');
+  nuevo=a*(f/i);
+ }
+ var d=nuevo-a,pc=d/a*100;
+ res.className='';
+ res.innerHTML='Nuevo alquiler: <b id="out">'+fmt(Math.round(nuevo*100)/100)+'</b><br>Aumento: <b>'+fmt(Math.round(d*100)/100)+'</b> ('+fmt(Math.round(pc*100)/100)+'%)';
+});
+})();
+</script>
+</body></html>

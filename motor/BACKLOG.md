@@ -16,4 +16,4 @@
 - [x] mejora: unificar head de calculadora-precio-venta.html (canonical, og y CTA vía config.js)
 - [x] seo: guía "Cómo calcular la rentabilidad de un emprendimiento" → producto emprendimiento
 - [x] mejora: agregar robots.txt en docs/ apuntando al sitemap (ya existía)
-- [ ] seo: guía "Cómo calcular el ajuste del alquiler" → producto alquileres
+- [x] seo: guía "Cómo calcular el ajuste del alquiler" → producto alquileres
