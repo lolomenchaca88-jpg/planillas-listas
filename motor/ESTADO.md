@@ -1,7 +1,8 @@
 # Estado
 
 Negocio: Planillas Listas — plantillas Excel/Sheets en español, pago único, venta global.
-Precios: Stock USD 7 · Finanzas USD 5 · Quincena USD 7 · Pack USD 12.
+Precios: Stock 7 · Finanzas 5 · Quincena 7 · Presupuestos 7 · Caja 5 · Agenda 7 · Emprendimiento 7 · Deudas 5 · Alquileres 9 · Pack (las 9) 19 USD.
+Prioridad actual: VENDER. Cada 2 corridas, 1 debe ser de marketing (posts listos para publicar). Pausar productos nuevos hasta que haya ventas.
 Ventas: ver motor/VENTAS.md (las carga el dueño).
 Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos (presupuestos, caja, agenda, emprendimiento, deudas, alquileres) pendientes de subir a Hotmart por el dueño.
 
@@ -23,3 +24,4 @@ Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos
 - 2026-12-12: Mejora: calculadora-precio-venta.html unificada (canonical, og, CTA vía config.js → Stock), verificada 0 errores de consola. robots.txt ya existía.
 - 2026-12-13: SEO: guía "Cómo calcular la rentabilidad de un emprendimiento" (docs/guia-rentabilidad-emprendimiento.html) + sitemap + link en index, CTA a Emprendimiento ("Muy pronto" hasta tener link) y Pack, verificada 0 errores.
 - 2026-12-14: SEO: guía "Cómo calcular el ajuste del alquiler" con calculadora (docs/guia-ajuste-alquiler.html) + sitemap + link en index, CTA a Alquileres ("Muy pronto" hasta tener link) y Pack, verificada 0 errores.
+- 2026-12-14: 6 planillas nuevas sumadas al index, pack pasa a 9 planillas USD 19, página afiliados.html (50%), links nuevos pendientes de Hotmart.
