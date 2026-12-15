@@ -1,6 +1,6 @@
 # Backlog (de arriba hacia abajo)
 
-- [ ] marketing: crear marketing/semana-01/ con 7 posts listos (imagen PNG 1000x1500 + texto + hashtags), uno por planilla/calculadora, para Pinterest, Facebook e Instagram; mandarlos al dueño con SendUserFile
+- [x] marketing: crear marketing/semana-01/ con 7 posts listos (imagen PNG 1000x1500 + texto + hashtags), uno por planilla/calculadora, para Pinterest, Facebook e Instagram; mandarlos al dueño con SendUserFile
 - [ ] marketing: crear marketing/afiliados-kit/ con 3 imágenes y 3 textos listos para que los afiliados compartan
 - [ ] marketing: crear marketing/semana-02/ (7 posts nuevos, distintos ángulos: problema, antes/después, calculadora gratis)
 

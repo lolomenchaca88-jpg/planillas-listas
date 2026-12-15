@@ -1,0 +1,65 @@
+{
+  "brand": "Planillas Listas",
+  "base_url": "https://lolomenchaca88-jpg.github.io/planillas-listas/",
+  "posts": [
+    {
+      "file": "post-1-stock.png", "layout": "producto",
+      "badge": "USD 7 · Pago único", "kicker": "Planilla Excel y Google Sheets",
+      "title": "Controlá tu stock y tus ventas",
+      "points": ["Stock actual automático con alertas de reposición", "Ganancia por venta y margen por producto", "Resumen mensual de ventas, compras y valor del stock"],
+      "visual": {"type": "stock", "params": {"products": [
+        {"nombre": "Remera algodón", "costo": 4500, "precio": 9900, "inicial": 10, "compras": 0, "ventas": 2, "minimo": 3},
+        {"nombre": "Buzo frisa", "costo": 9800, "precio": 21000, "inicial": 5, "compras": 0, "ventas": 3, "minimo": 2},
+        {"nombre": "Gorra lisa", "costo": 2000, "precio": 4500, "inicial": 4, "compras": 0, "ventas": 4, "minimo": 3}],
+        "venta": {"producto": 0, "cantidad": 2}}}
+    },
+    {
+      "file": "post-2-finanzas.png", "layout": "producto",
+      "badge": "USD 5 · Pago único", "kicker": "Planilla Excel y Google Sheets",
+      "title": "Sabé cuánto te queda cada mes",
+      "points": ["Ingresos, gastos y cuánto te queda", "Alerta “te pasaste” por categoría", "% de ahorro automático"],
+      "visual": {"type": "finanzas", "params": {"ingresos": 450000, "categorias": [
+        {"nombre": "Alquiler", "gastado": 180000, "presupuesto": 180000},
+        {"nombre": "Supermercado", "gastado": 120000, "presupuesto": 110000},
+        {"nombre": "Transporte", "gastado": 42000, "presupuesto": 50000},
+        {"nombre": "Salidas", "gastado": 30000, "presupuesto": 40000}]}}
+    },
+    {
+      "file": "post-3-quincena.png", "layout": "producto",
+      "badge": "USD 7 · Pago único", "kicker": "Planilla Excel y Google Sheets",
+      "title": "Liquidá la quincena en un clic",
+      "points": ["Registro diario por persona: tareas, horas y ventas", "Calcula comisiones y descuenta adelantos", "Para talleres, comercios, delivery y equipos"],
+      "visual": {"type": "quincena", "params": {"quincena": "12/2026 - 1ra", "personas": [
+        {"nombre": "Juan", "tarifa_tarea": 3000, "tarifa_hora": 2500, "comision": 0.05, "tareas": 10, "horas": 40, "ventas": 200000, "adelanto": 20000},
+        {"nombre": "Ana", "tarifa_tarea": 3500, "tarifa_hora": 2800, "comision": 0.05, "tareas": 8, "horas": 36, "ventas": 150000, "adelanto": 0}]}}
+    },
+    {
+      "file": "post-4-precio-venta.png", "layout": "calculadora",
+      "badge": "Calculadora gratis", "kicker": "Precio de venta y margen",
+      "title": "¿A cuánto tenés que vender?",
+      "points": ["Poné tu costo y el margen que querés", "Cuenta comisiones e impuestos", "Gratis y sin registro"],
+      "visual": {"type": "precio", "params": {"costo": 1000, "margen": 40, "comision": 10, "impuestos": 0}}
+    },
+    {
+      "file": "post-5-equilibrio.png", "layout": "calculadora",
+      "badge": "Calculadora gratis", "kicker": "Punto de equilibrio",
+      "title": "¿Cuánto tenés que vender para no perder plata?",
+      "points": ["Unidades por mes y por día", "Cuánto tenés que facturar", "Cuántas vender para ganar lo que querés"],
+      "visual": {"type": "equilibrio", "params": {"costos_fijos": 100000, "precio": 1000, "costo_variable": 600, "dias": 30, "ganancia": 40000}}
+    },
+    {
+      "file": "post-6-sueldo.png", "layout": "calculadora",
+      "badge": "Calculadora gratis", "kicker": "Sueldo por hora y quincena",
+      "title": "¿Cuánto vale tu hora de trabajo?",
+      "points": ["Valor de tu hora, tu día y tu semana", "Sueldo quincenal", "Horas extra con recargo"],
+      "visual": {"type": "sueldo", "params": {"mensual": 866000, "horas_dia": 8, "dias_semana": 5, "extra_horas": 4, "recargo": 50}}
+    },
+    {
+      "file": "post-7-tarjeta.png", "layout": "calculadora",
+      "badge": "Calculadora gratis", "kicker": "Cuotas e interés de tarjeta",
+      "title": "¿Cuánto interés pagás en cuotas?",
+      "points": ["TEM y TEA implícitas de tu compra", "En cuántos meses cancelás tu saldo", "Gratis y sin registro"],
+      "visual": {"type": "tarjeta", "params": {"precio": 100000, "cuotas": 12, "cuota": 10000}}
+    }
+  ]
+}
