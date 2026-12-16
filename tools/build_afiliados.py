@@ -125,7 +125,7 @@ body{background:var(--crema)}
 .safe{position:absolute;left:0;right:0;top:250px;bottom:250px;padding:0 64px;display:flex;flex-direction:column;justify-content:space-between}
 .tag{display:inline-block;background:var(--v);color:#fff;font-weight:800;font-size:30px;padding:12px 28px;border-radius:999px}
 h1{font-size:118px;margin-top:22px;color:var(--vdd)}
-h1 em{font-style:normal;background:var(--y);padding:0 12px;border-radius:12px}
+h1 em{font-style:normal;display:inline-block;line-height:1;background:var(--y);padding:0 12px 10px;margin-top:14px;border-radius:12px}
 .lead{font-size:38px;font-weight:600;line-height:1.25;margin-top:20px;color:#333}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:27px;font-weight:800;color:var(--vd)}
 .venta{margin-top:18px;padding:22px 28px;font-size:28px;font-weight:600;line-height:1.4}
@@ -137,7 +137,7 @@ h1 em{font-style:normal;background:var(--y);padding:0 12px;border-radius:12px}
 .pie .cta{font-size:30px;padding:16px 28px}
 """
     body = f"""<div class="safe">
-<div><span class="tag">Planilla de Excel</span><h1>Tu stock, <em>sin cuentas a mano</em></h1>
+<div><span class="tag">Planilla de Excel</span><h1>Tu stock, sin <em>cuentas a mano</em></h1>
 <div class="lead">Control de Stock y Ventas: sabés qué tenés, qué reponer y cuánto ganás.</div></div>
 <div><div class="hd"><span>Hoja Productos</span><span class="ej">Ejemplo</span></div>
 <div class="card"><table><tr><th>Producto</th><th class="r">Margen</th><th class="r">Stock</th><th>Estado</th></tr>{rows}
