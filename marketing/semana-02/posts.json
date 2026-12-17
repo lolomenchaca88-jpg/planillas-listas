@@ -1,0 +1,224 @@
+{
+ "brand": "Planillas Listas",
+ "base_url": "https://lolomenchaca88-jpg.github.io/planillas-listas/",
+ "posts": [
+  {
+   "file": "post-1-sin-stock.png",
+   "layout": "problema",
+   "badge": "El problema",
+   "kicker": "Vendés productos",
+   "title": "Te piden algo y ya no queda",
+   "pains": [
+    "El cliente pregunta y recién ahí mirás si hay",
+    "Te enterás de que faltaba cuando ya vendiste",
+    "No sabés cuánta plata tenés parada en mercadería"
+   ],
+   "sol_label": "La solución · USD 7 · Pago único",
+   "sol_title": "Control de Stock y Ventas",
+   "mini": {
+    "type": "stock",
+    "params": {
+     "producto": {
+      "nombre": "Gorra lisa",
+      "inicial": 4,
+      "compras": 0,
+      "ventas": 2,
+      "minimo": 2
+     }
+    }
+   },
+   "points": [
+    "Stock actual automático con alertas de reposición",
+    "Valor del stock y ganancia por venta",
+    "Para comercios, emprendimientos y ventas online"
+   ]
+  },
+  {
+   "file": "post-2-presupuesto-pasado.png",
+   "layout": "problema",
+   "badge": "El problema",
+   "kicker": "Tu plata, cada mes",
+   "title": "El súper se pasó y no te diste cuenta",
+   "pains": [
+    "Anotás gastos en el celu, en un cuaderno y de memoria",
+    "Recién ves el exceso cuando llega el resumen",
+    "No sabés qué porcentaje de tus ingresos ahorraste"
+   ],
+   "sol_label": "La solución · USD 5 · Pago único",
+   "sol_title": "Presupuesto y Finanzas Personales",
+   "mini": {
+    "type": "finanzas",
+    "params": {
+     "categoria": {
+      "nombre": "Supermercado",
+      "presupuesto": 110000,
+      "gastado": 120000
+     }
+    }
+   },
+   "points": [
+    "Presupuesto por categoría con alerta “te pasaste”",
+    "Gráfico de gasto vs presupuesto y % de ahorro",
+    "Ingresos, gastos y cuánto te queda cada mes"
+   ],
+   "mini_zoom": 1.0
+  },
+  {
+   "file": "post-3-antes-despues-quincena.png",
+   "layout": "antesdespues",
+   "badge": "Pagos y Comisiones por Quincena",
+   "title": "Del cuaderno a la liquidación",
+   "antes": [
+    "Juan: 10 tareas × 3.000 + 40 hs × 2.500 + <span class='q'>¿comisión de qué?</span>",
+    "Adelanto $ 20.000 <span class='q'>¿lo descontaste?</span>",
+    "Ana: a ver la calculadora de nuevo..."
+   ],
+   "visual": {
+    "type": "quincena",
+    "params": {
+     "quincena": "12/2026 - 1ra",
+     "personas": [
+      {
+       "nombre": "Juan",
+       "tarifa_tarea": 3000,
+       "tarifa_hora": 2500,
+       "comision": 0.05,
+       "tareas": 10,
+       "horas": 40,
+       "ventas": 200000,
+       "adelanto": 20000
+      },
+      {
+       "nombre": "Ana",
+       "tarifa_tarea": 3500,
+       "tarifa_hora": 2800,
+       "comision": 0.05,
+       "tareas": 8,
+       "horas": 36,
+       "ventas": 150000,
+       "adelanto": 0
+      }
+     ]
+    }
+   },
+   "cta": "USD 7 · Pago único · Excel y Google Sheets",
+   "zoom": 1.0
+  },
+  {
+   "file": "post-4-antes-despues-stock.png",
+   "layout": "antesdespues",
+   "badge": "Control de Stock y Ventas",
+   "title": "Stock de memoria vs. stock en planilla",
+   "antes": [
+    "Remeras: quedan... <span class='q'>¿8? ¿7?</span>",
+    "Buzos: creo que 2. <span class='q'>¿Había más en el depósito?</span>",
+    "Gorras: <span class='q'>¿ya pedí o no?</span>"
+   ],
+   "visual": {
+    "type": "stock",
+    "params": {
+     "products": [
+      {
+       "nombre": "Remera algodón",
+       "costo": 4500,
+       "precio": 9900,
+       "inicial": 10,
+       "compras": 0,
+       "ventas": 2,
+       "minimo": 3
+      },
+      {
+       "nombre": "Buzo frisa",
+       "costo": 9800,
+       "precio": 21000,
+       "inicial": 5,
+       "compras": 0,
+       "ventas": 3,
+       "minimo": 2
+      },
+      {
+       "nombre": "Gorra lisa",
+       "costo": 2000,
+       "precio": 4500,
+       "inicial": 4,
+       "compras": 0,
+       "ventas": 4,
+       "minimo": 3
+      }
+     ],
+     "venta": {
+      "producto": 0,
+      "cantidad": 2
+     }
+    }
+   },
+   "cta": "USD 7 · Pago único · Excel y Google Sheets",
+   "zoom": 1.0
+  },
+  {
+   "file": "post-5-ajuste-alquiler.png",
+   "layout": "calculadora",
+   "badge": "Guía y calculadora gratis",
+   "kicker": "Ajuste de alquiler",
+   "title": "¿Cuánto te corresponde que suba el alquiler?",
+   "points": [
+    "Porcentaje fijo, por índice o escalonado",
+    "Fórmulas listas para Excel",
+    "Gratis y sin registro"
+   ],
+   "visual": {
+    "type": "alquiler",
+    "params": {
+     "alquiler": 100000,
+     "pct": 10,
+     "idx_inicial": 200,
+     "idx_final": 230,
+     "tramos": [
+      5,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "file": "post-6-rentabilidad.png",
+   "layout": "calculadora",
+   "badge": "Guía gratis",
+   "kicker": "Rentabilidad de un emprendimiento",
+   "title": "Vender mucho no es lo mismo que ganar",
+   "points": [
+    "Costos fijos y variables, sin mezclar",
+    "Margen de contribución y ganancia neta",
+    "Rentabilidad sobre ventas y ROI"
+   ],
+   "visual": {
+    "type": "rentabilidad",
+    "params": {
+     "unidades": 400,
+     "precio": 50,
+     "costo_var": 30,
+     "costos_fijos": 5000,
+     "inversion": 36000
+    }
+   }
+  },
+  {
+   "file": "post-7-presupuesto-personal.png",
+   "layout": "calculadora",
+   "badge": "Guía gratis",
+   "kicker": "Presupuesto mensual personal",
+   "title": "Armá tu presupuesto en 7 pasos",
+   "points": [
+    "Ingresos netos, gastos fijos y variables",
+    "Pagate primero: definí el ahorro",
+    "Fórmulas para Excel y Google Sheets"
+   ],
+   "visual": {
+    "type": "presupuesto",
+    "params": {
+     "ingreso": 1000
+    }
+   }
+  }
+ ]
+}

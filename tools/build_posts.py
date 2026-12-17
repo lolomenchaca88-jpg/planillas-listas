@@ -1,6 +1,6 @@
 """Genera los posts (PNG 1000x1500) de Planillas Listas con HTML + Playwright.
 
-Uso: python3 tools/build_posts.py marketing/semana-01
+Uso: python3 tools/build_posts.py marketing/semana-NN  (layouts: producto, calculadora, problema, antesdespues)
 Lee <carpeta>/posts.json (textos y datos de ejemplo) y escribe los PNG en la misma carpeta.
 Todos los números de los visuales se calculan acá a partir de los datos de entrada,
 así la aritmética de los ejemplos siempre cierra. Para otra semana: copiar posts.json y editar.
@@ -89,6 +89,40 @@ td{font-size:27px;font-weight:600;padding:16px 14px;border-top:2px solid #eef3f0
 .resrow b{font-size:32px;font-weight:900}
 .hd{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
 .hd .t{font-size:26px;font-weight:800;color:var(--vd)}
+
+/* layout problema */
+.problema{background:var(--vc)}
+.problema .top{padding:46px 64px 0}
+.problema .kick{display:flex;align-items:center;gap:20px;margin-bottom:18px}
+.problema .kicker{color:var(--r);font-weight:800}
+.problema h1{font-size:82px;color:var(--t)}
+.problema .pains{padding:30px 64px 0;display:flex;flex-direction:column;gap:14px}
+.problema .pain{display:flex;gap:20px;align-items:center;background:#fff;border-radius:20px;padding:16px 24px;font-size:31px;font-weight:700;line-height:1.2;border-left:10px solid var(--r)}
+.problema .pain .x{flex:none;width:44px;height:44px;border-radius:50%;background:var(--r);color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.problema .sol{margin:26px 64px 26px;flex:1;background:var(--v);color:#fff;border-radius:30px;padding:28px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.problema .sol .lab{font-size:24px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--y)}
+.problema .sol h2{font-size:48px;font-weight:900;letter-spacing:-1px;line-height:1.05}
+.problema .sol .pts li{font-size:30px}
+.problema .sol .pts .ck{background:var(--y);color:var(--t)}
+.problema .sol .mini{background:#fff;color:var(--t);border-radius:20px;padding:6px 0;overflow:hidden}
+.problema .foot{background:var(--t);color:#fff}
+.problema .foot .brand{color:var(--y)}
+/* layout antes/despues */
+.antesdespues .head{background:#fff;padding:34px 64px 26px;flex:none}
+.antesdespues .head h1{font-size:70px}
+.antesdespues .head .badge{font-size:26px;padding:8px 22px;margin-bottom:14px}
+.antesdespues .antes{flex:none;background:#efe9df;padding:26px 64px 28px;position:relative}
+.antesdespues .desp{flex:1;background:var(--vc);padding:22px 64px 24px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.antesdespues .tag{display:inline-block;font-size:26px;font-weight:900;letter-spacing:2px;padding:6px 20px;border-radius:10px;color:#fff;margin-bottom:12px}
+.antesdespues .antes .tag{background:var(--r)}
+.antesdespues .desp .tag{background:var(--v);margin-bottom:0}
+.antesdespues .nota{background:#fffdf6;border:2px dashed #b9ad98;border-radius:10px;padding:16px 26px;font-size:29px;font-weight:600;line-height:1.5;color:#3d3a34;transform:rotate(-.6deg)}
+.antesdespues .nota s{color:#8a8478}
+.antesdespues .nota .q{color:var(--r);font-weight:800}
+.antesdespues .zoom{display:flex;flex-direction:column;gap:12px}
+.antesdespues .cta{font-size:27px;font-weight:800;color:var(--vd);text-align:center;background:var(--y);border-radius:14px;padding:10px 16px;color:var(--t)}
+.antesdespues .foot{background:var(--v);color:#fff}
+.antesdespues .arrow{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:var(--y);color:var(--t);font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 """
 
 
@@ -270,21 +304,122 @@ def v_tarjeta(p):
 <div class="note">El recargo total es {pct(rec/pr*100, 0)}, pero la tasa anual (TEA) es mayor porque vas devolviendo capital cada mes.</div>"""
 
 
+def v_alquiler(p):
+    a = p["alquiler"]
+    n1 = a * (1 + p["pct"] / 100)
+    n2 = a * p["idx_final"] / p["idx_inicial"]
+    t1, t2 = p["tramos"]
+    e1 = a * (1 + t1 / 100)
+    e2 = e1 * (1 + t2 / 100)
+    comp = (e2 / a - 1) * 100
+    def row(t, dato, calc, res, extra=""):
+        return (f'<tr><td><b>{t}</b><div style="font-size:21px;color:var(--g);font-weight:600">{dato}</div></td>'
+                f'<td style="font-size:23px">{calc}</td><td class="r"><b>{res}</b>{extra}</td></tr>')
+    return f"""
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="hd t" style="font-size:26px;font-weight:800;color:var(--vd)">Alquiler de ejemplo: {money(a)}</span><span class="ej">Ejemplo</span></div>
+<div class="card"><table>
+<tr><th>Método</th><th>Cálculo</th><th class="r">Nuevo alquiler</th></tr>
+{row("Porcentaje fijo", f"ajuste {p['pct']}%", f"{num(a)} × {num(1 + p['pct']/100, 2)}", money(n1))}
+{row("Por índice", f"índice {p['idx_inicial']} → {p['idx_final']}", f"{num(a)} × ({p['idx_final']} ÷ {p['idx_inicial']})", money(n2), f'<div style="font-size:21px;color:var(--v);font-weight:800">+{pct((n2/a-1)*100, 0)}</div>')}
+{row("Escalonado", f"+{t1}% y luego +{t2}%", f"{num(a)} × {num(1+t1/100, 2)} × {num(1+t2/100, 2)}", money(e2))}
+</table></div>
+<div class="res"><div class="lab">Ojo con sumar porcentajes</div>
+<div class="big">{t1}% y {t2}% = {pct(comp, 1)}</div>
+<div class="sm">No es {t1+t2}%: el segundo tramo se aplica sobre {money(e1)}.</div></div>
+<div class="note">Valores inventados para ilustrar. Qué método usar lo define tu contrato y la normativa de tu zona.</div>"""
+
+
+def v_rentabilidad(p):
+    u, pv, cv, cf, inv = p["unidades"], p["precio"], p["costo_var"], p["costos_fijos"], p["inversion"]
+    ventas = u * pv
+    var = u * cv
+    mc = ventas - var
+    gan = mc - cf
+    rent = gan / ventas * 100
+    roi = gan / inv * 100
+    def r(l, v, b=False):
+        w = "900" if b else "600"
+        return f'<div class="inrow"><span class="lab">{l}</span><span class="val" style="font-weight:{w}">{v}</span></div>'
+    return f"""
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="hd t" style="font-size:26px;font-weight:800;color:var(--vd)">{u} unidades a {money(pv)} en el mes</span><span class="ej">Ejemplo</span></div>
+<div class="card">
+{r(f"Ventas  ({u} × {num(pv)})", money(ventas))}
+{r(f"Costos variables  ({u} × {num(cv)})", "− " + money(var))}
+{r("Margen de contribución", money(mc), True)}
+{r("Costos fijos", "− " + money(cf))}
+</div>
+<div class="res"><div class="lab">Ganancia neta del mes</div><div class="big">{money(gan)}</div>
+<div class="resrow" style="margin-top:14px"><span>Rentabilidad sobre ventas ({num(gan)} ÷ {num(ventas)})</span><b>{pct(rent, 0)}</b></div>
+<div class="resrow"><span>ROI mensual (inversión {money(inv)})</span><b>{pct(roi, 1)}</b></div></div>
+<div class="note">Ganancia neta = ventas − costos variables − costos fijos. Ejemplo ilustrativo.</div>"""
+
+
+def v_presupuesto(p):
+    ing = p["ingreso"]
+    parts = [("Necesidades", 50, "var(--v)", "#fff"), ("Gustos", 30, "var(--y)", "var(--t)"), ("Ahorro o deudas", 20, "var(--vd)", "#fff")]
+    bar = "".join(f'<div style="width:{pc}%;background:{bg};color:{fg};display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900">{pc}%</div>' for _, pc, bg, fg in parts)
+    rows = "".join(f'<div class="inrow"><span class="lab">{n}</span><span class="val">{money(ing*pc/100)}</span></div>' for n, pc, _, _ in parts)
+    return f"""
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="hd t" style="font-size:26px;font-weight:800;color:var(--vd)">Regla 50/30/20 como punto de partida</span><span class="ej">Ejemplo</span></div>
+<div class="card"><div class="inrow"><span class="lab">Ingreso neto del mes</span><span class="val">{money(ing)}</span></div></div>
+<div style="display:flex;height:84px;border-radius:20px;overflow:hidden">{bar}</div>
+<div class="card">{rows}</div>
+<div class="note">No es una ley: si tu alquiler pesa mucho, quizá te sirva 60/20/20. Lo importante es ver la proporción real.</div>"""
+
+
+def mini_stock(p):
+    pr = p["producto"]
+    actual = pr["inicial"] + pr["compras"] - pr["ventas"]
+    est = '<span class="pill rep">REPONER</span>' if actual <= pr["minimo"] else '<span class="pill ok">OK</span>'
+    return (f'<table><tr><th>Producto</th><th class="r">Stock</th><th class="r">Mín.</th><th>Estado</th></tr>'
+            f'<tr><td>{E(pr["nombre"])}</td><td class="r"><b>{actual}</b></td><td class="r">{pr["minimo"]}</td><td>{est}</td></tr></table>')
+
+
+def mini_finanzas(p):
+    c = p["categoria"]
+    over = c["gastado"] > c["presupuesto"]
+    est = '<span class="pill sin">TE PASASTE</span>' if over else '<span class="pill ok">OK</span>'
+    dif = c["gastado"] - c["presupuesto"]
+    return (f'<table><tr><th>Categoría</th><th class="r">Presupuesto</th><th class="r">Gastado</th><th>Estado</th></tr>'
+            f'<tr><td>{E(c["nombre"])}</td><td class="r">{money(c["presupuesto"])}</td><td class="r"><b>{money(c["gastado"])}</b></td><td>{est}</td></tr></table>'
+            f'<div style="padding:6px 14px 8px;font-size:23px;font-weight:600;color:var(--g)">Diferencia: {money(dif) if dif>0 else money(-dif)} {"por encima" if dif>0 else "por debajo"} del presupuesto</div>')
+
+
+MINIS = {"stock": mini_stock, "finanzas": mini_finanzas}
+
+
 VISUALS = {"stock": v_stock, "finanzas": v_finanzas, "quincena": v_quincena,
-           "precio": v_precio, "equilibrio": v_equilibrio, "sueldo": v_sueldo, "tarjeta": v_tarjeta}
+           "precio": v_precio, "equilibrio": v_equilibrio, "sueldo": v_sueldo, "tarjeta": v_tarjeta,
+           "alquiler": v_alquiler, "rentabilidad": v_rentabilidad, "presupuesto": v_presupuesto}
 
 
 # ---------- composición ----------
 def page(post, brand, url_corta):
-    vis = VISUALS[post["visual"]["type"]](post["visual"]["params"])
     foot = f'<div class="foot"><span class="brand">{E(brand)}</span><span class="url">{E(url_corta)}</span></div>'
     title = E(post["title"])
-    if post["layout"] == "producto":
+    if post["layout"] == "problema":
+        m = post["mini"]
+        pains = "".join(f'<div class="pain"><span class="x">✕</span><span>{E(t)}</span></div>' for t in post["pains"])
+        pts = "".join(f'<li><span class="ck">✓</span><span>{E(t)}</span></li>' for t in post["points"])
+        body = f"""<div class="top"><div class="kick"><span class="badge">{E(post["badge"])}</span>
+<span class="kicker">{E(post["kicker"])}</span></div><h1>{title}</h1></div>
+<div class="pains">{pains}</div>
+<div class="sol"><div><div class="lab">{E(post["sol_label"])}</div><h2>{E(post["sol_title"])}</h2></div>
+<div class="mini" style="zoom:{post.get("mini_zoom", 1.3)}">{MINIS[m["type"]](m["params"])}</div><ul class="pts">{pts}</ul></div>{foot}"""
+    elif post["layout"] == "antesdespues":
+        vis = VISUALS[post["visual"]["type"]](post["visual"]["params"])
+        notas = "".join(f"<div>{t}</div>" for t in post["antes"])
+        body = f"""<div class="head"><span class="badge">{E(post["badge"])}</span><h1>{title}</h1></div>
+<div class="antes"><span class="tag">ANTES</span><div class="nota">{notas}</div><div class="arrow">▼</div></div>
+<div class="desp"><span class="tag">DESPUÉS</span><div class="zoom" style="zoom:{post.get("zoom", 0.82)}">{vis}</div><div class="cta">{E(post["cta"])}</div></div>{foot}"""
+    elif post["layout"] == "producto":
+        vis = VISUALS[post["visual"]["type"]](post["visual"]["params"])
         pts = "".join(f'<li><span class="ck">✓</span><span>{E(t)}</span></li>' for t in post["points"])
         body = f"""<div class="top"><span class="badge">{E(post["badge"])}</span>
 <div class="kicker">{E(post["kicker"])}</div><h1>{title}</h1></div>
 <div class="mid"><div class="vis">{vis}</div><ul class="pts">{pts}</ul></div>{foot}"""
     else:
+        vis = VISUALS[post["visual"]["type"]](post["visual"]["params"])
         cards = "".join(f'<div class="c3"><b>{i+1}</b>{E(t)}</div>' for i, t in enumerate(post["points"]))
         body = f"""<div class="top"><div class="kick"><span class="badge">{E(post["badge"])}</span>
 <span class="kicker">{E(post["kicker"])}</span></div><h1>{title}</h1></div>
