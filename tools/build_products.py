@@ -164,7 +164,7 @@ def quincena():
     for r in range(5, N + 1):
         for col in "ABCDEF": D[f"{col}{r}"].fill = IN
         D[f"A{r}"].number_format = "dd/mm/yyyy"; dv.add(f"B{r}")
-        D[f"G{r}"] = f'=IF(A{r}="","",TEXT(A{r},"mm/yyyy")&IF(DAY(A{r})<=15," - 1ra"," - 2da"))'
+        D[f"G{r}"] = f'=IF(A{r}="","",TEXT(MONTH(A{r}),"00")&"/"&YEAR(A{r})&IF(DAY(A{r})<=15," - 1ra"," - 2da"))'
         D[f"H{r}"] = (f'=IF(B{r}="","",C{r}*IFERROR(VLOOKUP(B{r},Personal!$A$5:$D$34,2,FALSE),0)'
                       f'+D{r}*IFERROR(VLOOKUP(B{r},Personal!$A$5:$D$34,3,FALSE),0)'
                       f'+E{r}*IFERROR(VLOOKUP(B{r},Personal!$A$5:$D$34,4,FALSE),0)-F{r})')

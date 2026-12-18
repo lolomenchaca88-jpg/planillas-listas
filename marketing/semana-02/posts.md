@@ -56,7 +56,6 @@ Mirala acá: https://lolomenchaca88-jpg.github.io/planillas-listas/#productos
 ---
 
 ## Post 3 · Antes/después → Pagos y Comisiones por Quincena (USD 7)
-- ⚠️ NO publicar hasta resolver el error de Quincena anotado en motor/ERRORES.md
 - Día sugerido: Día 3 (miércoles)
 - Imagen: `post-3-antes-despues-quincena.png`
 - Link: https://lolomenchaca88-jpg.github.io/planillas-listas/#productos
