@@ -1,6 +1,7 @@
 """Genera los posts (PNG 1000x1500) de Planillas Listas con HTML + Playwright.
 
-Uso: python3 tools/build_posts.py marketing/semana-NN  (layouts: producto, calculadora, problema, antesdespues)
+Uso: python3 tools/build_posts.py marketing/semana-NN  (layouts: producto, calculadora, problema, antesdespues;
+el Pack se arma con el layout producto y los visuales pack_grid / pack_recibo / pack_grupos)
 Lee <carpeta>/posts.json (textos y datos de ejemplo) y escribe los PNG en la misma carpeta.
 Todos los números de los visuales se calculan acá a partir de los datos de entrada,
 así la aritmética de los ejemplos siempre cierra. Para otra semana: copiar posts.json y editar.
@@ -367,6 +368,52 @@ def v_presupuesto(p):
 <div class="note">No es una ley: si tu alquiler pesa mucho, quizá te sirva 60/20/20. Lo importante es ver la proporción real.</div>"""
 
 
+def pack_tot(p):
+    suma = sum(x["precio"] for x in p["planillas"])
+    return suma, suma - p["precio_pack"], (suma - p["precio_pack"]) / suma * 100
+
+
+def v_pack_grid(p):
+    suma, ahorro, pc = pack_tot(p)
+    tiles = "".join(
+        f'<div style="background:var(--vc);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;border-bottom:6px solid var(--v)">'
+        f'<div style="font-size:21px;font-weight:900;color:var(--v)">{i+1}</div>'
+        f'<div style="font-size:25px;font-weight:800;line-height:1.1">{E(x["nombre"])}</div></div>'
+        for i, x in enumerate(p["planillas"]))
+    return f"""
+<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;flex:1">{tiles}</div>
+<div class="res" style="display:flex;align-items:center;justify-content:space-between;padding:20px 30px">
+<div><div class="lab">Pack completo · pago único</div><div class="sm" style="margin-top:2px">Sueltas: USD {suma} · ahorrás <b>USD {ahorro}</b></div></div>
+<div class="big" style="font-size:84px;white-space:nowrap">USD {p["precio_pack"]}</div></div>"""
+
+
+def v_pack_recibo(p):
+    suma, ahorro, pc = pack_tot(p)
+    rows = "".join(
+        f'<div class="inrow" style="padding:8px 24px;font-size:25px"><span class="lab">{E(x["nombre"])}</span><span style="font-weight:800">USD {x["precio"]}</span></div>'
+        for x in p["planillas"])
+    return f"""
+<div class="card">{rows}
+<div class="inrow" style="background:var(--vc);padding:12px 24px"><span class="lab" style="font-weight:800">Suma de las 9 por separado</span><span style="font-weight:900;font-size:30px;text-decoration:line-through;text-decoration-color:var(--r);text-decoration-thickness:3px">USD {suma}</span></div></div>
+<div class="res"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="lab">Con el Pack pagás</div><div class="big">USD {p["precio_pack"]}</div></div>
+<div style="text-align:right"><div class="lab">Te ahorrás</div><div class="big" style="color:var(--y)">USD {ahorro}</div></div></div>
+<div class="sm">{suma} − {p["precio_pack"]} = {ahorro}: es un {num(pc, 0)}% menos que comprarlas sueltas.</div></div>"""
+
+
+def v_pack_grupos(p):
+    suma, ahorro, pc = pack_tot(p)
+    precios = {x["nombre"]: x["precio"] for x in p["planillas"]}
+    blocks = ""
+    for g in p["grupos"]:
+        items = "".join(f'<span style="display:inline-block;background:#fff;border-radius:12px;padding:7px 14px;font-size:24px;font-weight:700;margin:4px 6px 4px 0">{E(n)}</span>' for n in g["items"])
+        blocks += (f'<div style="background:var(--vc);border-radius:20px;padding:16px 22px"><div style="font-size:22px;font-weight:900;color:var(--vd);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">{E(g["titulo"])}</div>{items}</div>')
+    return f"""
+<div style="display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between">{blocks}</div>
+<div class="res" style="display:flex;align-items:center;justify-content:space-between;padding:20px 30px">
+<div><div class="lab">Las 9 en un solo pago</div><div class="sm" style="margin-top:2px">Ahorrás USD {ahorro} vs. comprarlas sueltas (USD {suma})</div></div>
+<div class="big" style="font-size:84px;white-space:nowrap">USD {p["precio_pack"]}</div></div>"""
+
+
 def mini_stock(p):
     pr = p["producto"]
     actual = pr["inicial"] + pr["compras"] - pr["ventas"]
@@ -385,11 +432,23 @@ def mini_finanzas(p):
             f'<div style="padding:6px 14px 8px;font-size:23px;font-weight:600;color:var(--g)">Diferencia: {money(dif) if dif>0 else money(-dif)} {"por encima" if dif>0 else "por debajo"} del presupuesto</div>')
 
 
-MINIS = {"stock": mini_stock, "finanzas": mini_finanzas}
+def mini_quincena(p):
+    ps = p["persona"]
+    a = ps["tareas"] * ps["tarifa_tarea"]
+    b = ps["horas"] * ps["tarifa_hora"]
+    c = ps["ventas"] * ps["comision"]
+    total = a + b + c - ps["adelanto"]
+    return (f'<table><tr><th>Nombre</th><th class="r">Comisión</th><th class="r">Adelanto</th><th class="r">A pagar</th></tr>'
+            f'<tr><td>{E(ps["nombre"])}</td><td class="r">{money(c)}</td><td class="r">− {money(ps["adelanto"])}</td><td class="r"><b>{money(total)}</b></td></tr></table>'
+            f'<div style="padding:6px 14px 8px;font-size:22px;font-weight:600;color:var(--g)">{ps["tareas"]} × {money(ps["tarifa_tarea"])} + {ps["horas"]} h × {money(ps["tarifa_hora"])} + {pct(ps["comision"]*100, 0)} de {money(ps["ventas"])} − adelanto</div>')
+
+
+MINIS = {"stock": mini_stock, "finanzas": mini_finanzas, "quincena": mini_quincena}
 
 
 VISUALS = {"stock": v_stock, "finanzas": v_finanzas, "quincena": v_quincena,
            "precio": v_precio, "equilibrio": v_equilibrio, "sueldo": v_sueldo, "tarjeta": v_tarjeta,
+           "pack_grid": v_pack_grid, "pack_recibo": v_pack_recibo, "pack_grupos": v_pack_grupos,
            "alquiler": v_alquiler, "rentabilidad": v_rentabilidad, "presupuesto": v_presupuesto}
 
 

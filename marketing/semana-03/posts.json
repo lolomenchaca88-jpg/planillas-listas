@@ -1,0 +1,318 @@
+{
+ "brand": "Planillas Listas",
+ "base_url": "https://lolomenchaca88-jpg.github.io/planillas-listas/",
+ "posts": [
+  {
+   "file": "post-1-pack-9-planillas.png",
+   "layout": "producto",
+   "badge": "Pack completo · USD 19",
+   "kicker": "Pago único · Excel y Google Sheets",
+   "title": "9 planillas, USD 19",
+   "visual": {
+    "type": "pack_grid",
+    "params": {
+     "planillas": [
+      {
+       "nombre": "Control de Stock y Ventas",
+       "precio": 7
+      },
+      {
+       "nombre": "Presupuesto y Finanzas Personales",
+       "precio": 5
+      },
+      {
+       "nombre": "Pagos y Comisiones por Quincena",
+       "precio": 7
+      },
+      {
+       "nombre": "Presupuestos y Cotizaciones",
+       "precio": 7
+      },
+      {
+       "nombre": "Control de Caja Diaria",
+       "precio": 5
+      },
+      {
+       "nombre": "Agenda de Turnos y Clientes",
+       "precio": 7
+      },
+      {
+       "nombre": "Gastos de un Emprendimiento",
+       "precio": 7
+      },
+      {
+       "nombre": "Planificador de Deudas y Cuotas",
+       "precio": 5
+      },
+      {
+       "nombre": "Gestión de Alquileres",
+       "precio": 9
+      }
+     ],
+     "precio_pack": 19
+    }
+   },
+   "points": [
+    "Stock, caja, quincena, agenda y más",
+    "Descarga inmediata, sin suscripción",
+    "Incluye las planillas nuevas que saquemos"
+   ]
+  },
+  {
+   "file": "post-2-pack-que-incluye.png",
+   "layout": "producto",
+   "badge": "Pack completo",
+   "kicker": "Qué incluye",
+   "title": "Tu negocio y tu plata en un pack",
+   "visual": {
+    "type": "pack_grupos",
+    "params": {
+     "planillas": [
+      {
+       "nombre": "Control de Stock y Ventas",
+       "precio": 7
+      },
+      {
+       "nombre": "Presupuesto y Finanzas Personales",
+       "precio": 5
+      },
+      {
+       "nombre": "Pagos y Comisiones por Quincena",
+       "precio": 7
+      },
+      {
+       "nombre": "Presupuestos y Cotizaciones",
+       "precio": 7
+      },
+      {
+       "nombre": "Control de Caja Diaria",
+       "precio": 5
+      },
+      {
+       "nombre": "Agenda de Turnos y Clientes",
+       "precio": 7
+      },
+      {
+       "nombre": "Gastos de un Emprendimiento",
+       "precio": 7
+      },
+      {
+       "nombre": "Planificador de Deudas y Cuotas",
+       "precio": 5
+      },
+      {
+       "nombre": "Gestión de Alquileres",
+       "precio": 9
+      }
+     ],
+     "precio_pack": 19,
+     "grupos": [
+      {
+       "titulo": "Vender y cobrar",
+       "items": [
+        "Stock y Ventas",
+        "Caja Diaria",
+        "Presupuestos y Cotizaciones",
+        "Agenda de Turnos"
+       ]
+      },
+      {
+       "titulo": "Equipo y números del negocio",
+       "items": [
+        "Pagos por Quincena",
+        "Gastos de un Emprendimiento",
+        "Gestión de Alquileres"
+       ]
+      },
+      {
+       "titulo": "Tu plata personal",
+       "items": [
+        "Presupuesto y Finanzas",
+        "Deudas y Cuotas"
+       ]
+      }
+     ]
+    }
+   },
+   "points": [
+    "9 planillas listas para usar en 5 minutos",
+    "Excel y Google Sheets, en español",
+    "Pago único de USD 19"
+   ]
+  },
+  {
+   "file": "post-3-pack-ahorro.png",
+   "layout": "producto",
+   "badge": "Pack completo",
+   "kicker": "Hacé la cuenta",
+   "title": "Sueltas: USD 59. Pack: USD 19",
+   "visual": {
+    "type": "pack_recibo",
+    "params": {
+     "planillas": [
+      {
+       "nombre": "Control de Stock y Ventas",
+       "precio": 7
+      },
+      {
+       "nombre": "Presupuesto y Finanzas Personales",
+       "precio": 5
+      },
+      {
+       "nombre": "Pagos y Comisiones por Quincena",
+       "precio": 7
+      },
+      {
+       "nombre": "Presupuestos y Cotizaciones",
+       "precio": 7
+      },
+      {
+       "nombre": "Control de Caja Diaria",
+       "precio": 5
+      },
+      {
+       "nombre": "Agenda de Turnos y Clientes",
+       "precio": 7
+      },
+      {
+       "nombre": "Gastos de un Emprendimiento",
+       "precio": 7
+      },
+      {
+       "nombre": "Planificador de Deudas y Cuotas",
+       "precio": 5
+      },
+      {
+       "nombre": "Gestión de Alquileres",
+       "precio": 9
+      }
+     ],
+     "precio_pack": 19
+    }
+   },
+   "points": [
+    "Ahorrás USD 40 frente a comprarlas una por una",
+    "Todas con fórmulas automáticas",
+    "Pago único, sin suscripción"
+   ]
+  },
+  {
+   "file": "post-4-problema-quincena.png",
+   "layout": "problema",
+   "badge": "El problema",
+   "kicker": "Tenés gente a cargo",
+   "title": "Llega la quincena y las cuentas no cierran",
+   "pains": [
+    "Tareas, horas y comisiones anotadas en tres lados",
+    "Te olvidás de descontar el adelanto",
+    "Cada liquidación te lleva una tarde"
+   ],
+   "sol_label": "La solución · USD 7 · Pago único",
+   "sol_title": "Pagos y Comisiones por Quincena",
+   "mini": {
+    "type": "quincena",
+    "params": {
+     "persona": {
+      "nombre": "Juan",
+      "tarifa_tarea": 3000,
+      "tarifa_hora": 2500,
+      "comision": 0.05,
+      "tareas": 10,
+      "horas": 40,
+      "ventas": 200000,
+      "adelanto": 20000
+     }
+    }
+   },
+   "points": [
+    "Registro diario por persona: tareas, horas y ventas",
+    "Calcula comisiones y descuenta adelantos",
+    "Liquidación de la quincena en un clic"
+   ],
+   "mini_zoom": 1.25
+  },
+  {
+   "file": "post-5-antes-despues-finanzas.png",
+   "layout": "antesdespues",
+   "badge": "Presupuesto y Finanzas Personales",
+   "title": "Del \"no sé en qué se fue\" al tablero del mes",
+   "antes": [
+    "Sueldo: llegó el 5 y para el 20 <span class='q'>¿ya no queda?</span>",
+    "Súper, delivery, salidas: <span class='q'>¿cuánto fue en total?</span>",
+    "Ahorro: <span class='q'>¿hubo o no hubo este mes?</span>"
+   ],
+   "visual": {
+    "type": "finanzas",
+    "params": {
+     "ingresos": 600000,
+     "categorias": [
+      {
+       "nombre": "Vivienda",
+       "presupuesto": 200000,
+       "gastado": 200000
+      },
+      {
+       "nombre": "Supermercado",
+       "presupuesto": 110000,
+       "gastado": 120000
+      },
+      {
+       "nombre": "Transporte",
+       "presupuesto": 50000,
+       "gastado": 42000
+      },
+      {
+       "nombre": "Salidas",
+       "presupuesto": 40000,
+       "gastado": 55000
+      }
+     ]
+    }
+   },
+   "cta": "USD 5 · Pago único · Excel y Google Sheets",
+   "zoom": 1.0
+  },
+  {
+   "file": "post-6-calculadora-cuotas.png",
+   "layout": "calculadora",
+   "badge": "Calculadora gratis",
+   "kicker": "Cuotas con tarjeta",
+   "title": "¿Esas cuotas son realmente \"sin interés\"?",
+   "points": [
+    "Ingresás precio y cuota",
+    "Ves la tasa real (TEM y TEA)",
+    "Pack: 9 planillas, USD 19"
+   ],
+   "visual": {
+    "type": "tarjeta",
+    "params": {
+     "precio": 80000,
+     "cuotas": 6,
+     "cuota": 16000
+    }
+   }
+  },
+  {
+   "file": "post-7-calculadora-equilibrio.png",
+   "layout": "calculadora",
+   "badge": "Calculadora gratis",
+   "kicker": "Punto de equilibrio",
+   "title": "¿Cuántas unidades tenés que vender para no perder?",
+   "points": [
+    "Costos fijos, precio y costo",
+    "Unidades por mes y por día",
+    "Pack: 9 planillas, USD 19"
+   ],
+   "visual": {
+    "type": "equilibrio",
+    "params": {
+     "costos_fijos": 150000,
+     "precio": 2500,
+     "costo_variable": 1500,
+     "dias": 26,
+     "ganancia": 50000
+    }
+   }
+  }
+ ]
+}
