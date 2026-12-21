@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de aguinaldo (SAC) en Argentina (gratis)</title>
+<meta name="description" content="Calculá tu aguinaldo (SAC) del 1º o 2º semestre, completo o proporcional según tu fecha de ingreso, con neto aproximado. Gratis y sin registro.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-aguinaldo.html">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.5}
+.w{max-width:560px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px}h2{font-size:20px;color:#1f7a4d}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px;margin:18px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select{width:100%;padding:12px;font-size:17px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.r{font-size:15px;margin:8px 0}.big{font-size:34px;font-weight:800;color:#1f7a4d}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}details{margin:8px 0}summary{font-weight:600;cursor:pointer}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Calculadora de aguinaldo (SAC)</h1>
+<p>Poné tu mejor sueldo bruto del semestre y calculá tu aguinaldo. Si ingresaste durante el semestre, te lo calculamos proporcional.</p>
+<div class="box">
+<label for="s">Mejor sueldo bruto mensual del semestre ($)</label><input id="s" type="number" inputmode="decimal" min="0" value="1000000">
+<label for="sem">Semestre</label>
+<select id="sem"><option value="1">1º semestre (enero a junio)</option><option value="2" selected>2º semestre (julio a diciembre)</option></select>
+<label for="y">Año del semestre</label><input id="y" type="number" inputmode="numeric" min="2000" max="2100" value="2026">
+<label for="ing">Fecha de ingreso (opcional)</label><input id="ing" type="date">
+<label for="neto">¿Mostrar neto aproximado?</label>
+<select id="neto"><option value="1">Sí, descontando 17% de aportes</option><option value="0">No</option></select>
+</div>
+<div class="box" id="out" aria-live="polite"></div>
+<div class="cta"><b>¿Liquidás sueldos y aguinaldos?</b><p>La planilla Quincena (USD 7) registra horas, calcula comisiones, descuenta adelantos y liquida cada período en un clic.</p><a class="btn" id="buy" href="index.html#productos">Ver la planilla Quincena</a>
+<p style="margin:14px 0 0"><a id="pack" href="index.html#productos">O llevate las 9 planillas por USD 19</a></p></div>
+<h2>Cómo se calcula</h2>
+<p><small>Según la Ley 23.041 y los arts. 121 y 122 de la LCT, el aguinaldo (Sueldo Anual Complementario) de cada semestre es el 50% de la mejor remuneración mensual, normal y habitual, devengada en ese semestre. Si trabajaste el semestre completo: aguinaldo = mejor sueldo ÷ 2. Si trabajaste solo una parte: aguinaldo = mejor sueldo ÷ 2 × días trabajados ÷ días del semestre. Usamos 181 días para el 1º semestre (182 en año bisiesto) y 184 para el 2º. El neto aproximado descuenta 17% de aportes y es solo una estimación: el valor real depende de tu recibo y de tu convenio.</small></p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuándo se paga el aguinaldo?</summary><p>El 1º semestre se paga hasta el 30 de junio y el 2º semestre hasta el 18 de diciembre. Si tu empleador no paga en término, corresponden intereses.</p></details>
+<details><summary>¿Qué remuneración se toma para calcularlo?</summary><p>La mejor remuneración mensual, normal y habitual, devengada en el semestre, no necesariamente la del último mes. Suelen contar el sueldo básico, adicionales habituales y comisiones. Los conceptos no habituales o no remunerativos pueden quedar afuera: verificalo con tu recibo y tu convenio.</p></details>
+<details><summary>¿Cómo se calcula el aguinaldo proporcional?</summary><p>Si no trabajaste todo el semestre (ingresaste o te fuiste a mitad de período), se toma la parte proporcional a los días trabajados: mejor sueldo ÷ 2 × días trabajados ÷ días del semestre. Poné tu fecha de ingreso y lo calculamos solo.</p></details>
+<details><summary>¿Se paga Ganancias sobre el aguinaldo?</summary><p>Depende de tu nivel de ingresos y de tu situación. El aguinaldo forma parte de las remuneraciones y puede entrar en el cálculo del impuesto a las Ganancias para quienes están alcanzados. Consultá con tu empleador o contador para tu caso.</p></details>
+</div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),f=n=>'$ '+n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function num(id){const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0}
+function calc(){
+ const s=num('s'),sem=$('sem').value,y=Math.round(num('y'))||2026;
+ if(!s){$('out').innerHTML='<p class="r">Ingresá tu mejor sueldo bruto del semestre con un valor mayor a cero.</p>';return}
+ const bis=(y%4===0&&y%100!==0)||y%400===0;
+ const total=sem==='1'?(bis?182:181):184;
+ const ini=sem==='1'?Date.UTC(y,0,1):Date.UTC(y,6,1),fin=sem==='1'?Date.UTC(y,5,30):Date.UTC(y,11,31);
+ let dias=total;
+ const ing=$('ing').value;
+ if(ing){const p=ing.split('-').map(Number),d=Date.UTC(p[0],p[1]-1,p[2]);
+  if(d>fin)dias=0;else if(d>ini)dias=Math.round((fin-d)/864e5)+1}
+ const agui=s/2*dias/total,prop=dias<total;
+ let h=`<div class="r">Aguinaldo bruto${prop?' (proporcional)':''}</div><div class="big">${f(agui)}</div>`;
+ if($('neto').value==='1')h+=`<p class="r">Neto aproximado (−17% de aportes): <b>${f(agui*0.83)}</b><br><small>Es una estimación: tu recibo real puede diferir.</small></p>`;
+ h+=`<p class="r">Días computados: <b>${dias} de ${total}</b></p>`;
+ if(dias===0)h+='<p class="r"><small>La fecha de ingreso es posterior al fin del semestre elegido.</small></p>';
+ $('out').innerHTML=h}
+document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calc));calc();
+const L=window.LINKS||{},b=$('buy'),pk=$('pack');
+if(L.quincena){b.href=L.quincena;b.target='_blank';b.rel='noopener'}else{b.textContent='Muy pronto';b.style.opacity=.6;b.removeAttribute('href')}
+if(L.pack){pk.href=L.pack;pk.target='_blank';pk.rel='noopener'}else{pk.textContent='Pack completo: muy pronto';pk.removeAttribute('href')}
+</script>
+</body></html>

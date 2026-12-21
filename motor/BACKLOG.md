@@ -22,4 +22,5 @@
 - [x] mejora: agregar robots.txt en docs/ apuntando al sitemap (ya existía)
 - [x] seo: guía "Cómo calcular el ajuste del alquiler" → producto alquileres
 - [x] marketing: crear marketing/semana-03/ (7 posts, foco Pack de 9 planillas)
+- [x] seo: calculadora de aguinaldo (SAC) proporcional → producto quincena + pack
 - [ ] mejora: cuando el dueño active los 6 links nuevos de Hotmart, pasarlos a docs/config.js (links en ESTADO 2026-12-14)
