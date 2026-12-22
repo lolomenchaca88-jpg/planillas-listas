@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pin: calculadora de precio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes glow{50%{box-shadow:0 0 0 14px rgba(255,216,77,.35)}}
+.a{animation:rise .7s ease-out both}.g{animation:glow 2.2s 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.a,.g{animation:none}}
+</style>
+</helmet>
+<div style="width:1000px;height:1500px;box-sizing:border-box;padding:80px 72px;background:#eef7f1;display:flex;flex-direction:column;gap:48px;font-family:Inter,sans-serif;color:#14130f">
+<div class="a" style="display:flex;flex-direction:column;gap:22px">
+<span style="align-self:flex-start;background:#1f7a4d;color:#ffffff;font-weight:700;font-size:24px;letter-spacing:2px;padding:12px 22px;border-radius:999px">GRATIS · SIN REGISTRO</span>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:96px;line-height:1.02;letter-spacing:-2px;color:#0f3d2a">¿A cuánto tenés que vender para ganar?</h1>
+<p style="margin:0;font-size:34px;line-height:1.35;color:#3d5a4a">Poné el costo y lo que querés ganar. La calculadora suma comisiones e impuestos por vos.</p>
+</div>
+<div class="a" style="animation-delay:.3s;background:#ffffff;border-radius:28px;padding:44px;display:flex;flex-direction:column;gap:22px;box-shadow:0 20px 50px rgba(15,61,42,.12)">
+<div style="display:flex;justify-content:space-between;font-size:32px;padding-bottom:18px;border-bottom:1px solid #e3ece6"><span>Costo del producto</span><span style="font-weight:700">$ 1.000</span></div>
+<div style="display:flex;justify-content:space-between;font-size:32px;padding-bottom:18px;border-bottom:1px solid #e3ece6"><span>Margen que querés</span><span style="font-weight:700">40%</span></div>
+<div style="display:flex;justify-content:space-between;font-size:32px;padding-bottom:18px;border-bottom:1px solid #e3ece6"><span>Comisión de la tarjeta</span><span style="font-weight:700">7%</span></div>
+<div class="g" style="background:#0f3d2a;color:#ffffff;border-radius:18px;padding:30px 32px;display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:32px;color:#cfe8da">Vendé a</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-size:76px;font-weight:700;color:#ffd84d">$ 1.887</span>
+</div>
+</div>
+<div class="a" style="animation-delay:.6s;margin-top:auto;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+<span style="font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;color:#0f3d2a">Usala gratis en Planillas Listas</span>
+<span style="font-size:28px;color:#3d5a4a">+ 9 planillas de Excel para tu negocio, desde USD 5</span>
+<span style="margin-top:14px;background:#ffd84d;color:#14130f;font-weight:700;font-size:34px;padding:24px 40px;border-radius:16px">Probala gratis →</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

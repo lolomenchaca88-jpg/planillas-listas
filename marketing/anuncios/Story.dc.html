@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Historia: 9 planillas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes nudge{50%{transform:translateY(-10px)}}
+.a{animation:rise .7s ease-out both}.t{animation:pop .5s ease-out both}.up{animation:nudge 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.a,.t,.up{animation:none}}
+</style>
+</helmet>
+<div style="width:1080px;height:1920px;box-sizing:border-box;padding:90px 80px 100px;background:#0f3d2a;display:flex;flex-direction:column;gap:56px;font-family:Inter,sans-serif;color:#ffffff">
+<div class="a" style="display:flex;flex-direction:column;gap:28px">
+<span style="align-self:flex-start;background:#ffd84d;color:#14130f;font-weight:700;font-size:30px;letter-spacing:2px;padding:14px 26px;border-radius:999px">PLANILLAS LISTAS</span>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:108px;line-height:1;letter-spacing:-3px">¿Tu negocio gana plata o solo factura?</h1>
+<p style="margin:0;font-size:42px;line-height:1.3;color:#cfe8da">Ordená tus números en 5 minutos. Sin saber Excel.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<div class="t" style="animation-delay:.5s;background:#ffffff;color:#14130f;border-radius:20px;padding:44px 26px;font-size:34px;font-weight:700;line-height:1.2">Stock y ventas</div>
+<div class="t" style="animation-delay:.6s;background:#ffffff;color:#14130f;border-radius:20px;padding:44px 26px;font-size:34px;font-weight:700;line-height:1.2">Caja diaria</div>
+<div class="t" style="animation-delay:.7s;background:#ffffff;color:#14130f;border-radius:20px;padding:44px 26px;font-size:34px;font-weight:700;line-height:1.2">Presupuestos a clientes</div>
+<div class="t" style="animation-delay:.8s;background:#ffffff;color:#14130f;border-radius:20px;padding:44px 26px;font-size:34px;font-weight:700;line-height:1.2">Turnos y clientes</div>
+<div class="t" style="animation-delay:.9s;background:#ffffff;color:#14130f;border-radius:20px;padding:44px 26px;font-size:34px;font-weight:700;line-height:1.2">Gastos del negocio</div>
+<div class="t" style="animation-delay:1s;background:#ffffff;color:#14130f;border-radius:20px;padding:44px 26px;font-size:34px;font-weight:700;line-height:1.2">Pagos por quincena</div>
+<div class="t" style="animation-delay:1.1s;background:#ffffff;color:#14130f;border-radius:20px;padding:44px 26px;font-size:34px;font-weight:700;line-height:1.2">Finanzas personales</div>
+<div class="t" style="animation-delay:1.2s;background:#ffffff;color:#14130f;border-radius:20px;padding:44px 26px;font-size:34px;font-weight:700;line-height:1.2">Deudas y cuotas</div>
+<div class="t" style="animation-delay:1.3s;background:#ffffff;color:#14130f;border-radius:20px;padding:44px 26px;font-size:34px;font-weight:700;line-height:1.2">Alquileres</div>
+</div>
+<div class="a" style="animation-delay:1.5s;display:flex;flex-direction:column;gap:14px;border-top:2px solid rgba(255,255,255,.18);padding-top:48px">
+<span style="font-size:38px;color:#cfe8da">Las 9 juntas · pago único</span>
+<div style="display:flex;align-items:baseline;gap:24px"><span style="font-family:'Space Grotesk',sans-serif;font-size:170px;font-weight:700;color:#ffd84d;line-height:1">USD 19</span><span style="font-size:52px;color:#9cc4ae;text-decoration:line-through">USD 59</span></div>
+<span style="font-size:34px;color:#cfe8da">Descarga inmediata · Garantía de 7 días</span>
+</div>
+<div class="up" style="margin-top:auto;align-self:center;display:flex;flex-direction:column;align-items:center;gap:16px">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ffd84d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+<span style="background:#ffd84d;color:#14130f;font-weight:700;font-size:44px;padding:30px 56px;border-radius:20px">Tocá el link y comprá</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
