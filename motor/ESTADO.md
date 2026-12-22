@@ -36,3 +36,4 @@ Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos
 - 2026-12-21: archivos (ZIP + manual PDF) subidos y registro finalizado de las 6 planillas nuevas; pack con zip de 9 planillas; links cargados en docs/config.js. Hotmart revisa cada producto (15 min a 1 día).
 - 2026-12-21: comisión de afiliados subida a 65% en los 10 productos.
 - 2026-12-21: Google Search Console verificado + sitemap enviado. Pinterest 'Planillas Listas' creado y conectado a Metricool; tablero 'Planillas Excel para emprendedores' (id 286541663731044485); 1 pin publicado, 3 programados (22, 23, 24/12). Prioridad: 1 pin por día.
+- 2026-12-21: el dueño pidió NO crear más planillas. El motor solo hace pines, SEO y mejoras chicas.

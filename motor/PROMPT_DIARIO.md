@@ -15,7 +15,7 @@ Reglas de ahorro: máximo 1 tarea por corrida, sin investigar de más, sin leer 
    Leé solo motor/ESTADO.md, motor/ERRORES.md y las primeras 15 líneas de motor/BACKLOG.md.
 3. Si ERRORES.md tiene algo abierto, arreglalo primero (esa es la tarea del día).
 4. Si no, tomá la primera tarea pendiente de BACKLOG.md. Tipos válidos:
-   - producto: agregar una planilla a tools/build_products.py, generarla, recalcularla con LibreOffice y verificar 0 errores.
+   - PROHIBIDO crear planillas nuevas: el dueño decidió que con las 9 actuales alcanza. No tocar tools/build_products.py salvo para arreglar un error.
    - seo: crear 1 página nueva en docs/ y sumarla a docs/sitemap.xml (guía o calculadora útil) con enlace a un producto.
    - mejora: un ajuste chico al sitio o a una planilla.
    - pin: diseñar 1 anuncio nuevo 1000x1500 en marketing/anuncios/<Nombre>.dc.html (copiar el estilo de Pinterest.dc.html: verde #0f3d2a/#1f7a4d, amarillo #ffd84d, Space Grotesk + Inter; un problema concreto + solución + precio; nada inventado), renderizarlo con `cd tools && npm i -s @fontsource/inter@5 @fontsource/space-grotesk@5 && python3 render_pins.py <Nombre>`, sumarlo a docs/pines.html, commit+push, y si hay herramientas de Metricool programarlo (createScheduledPost, blogId 8524429, SOLO provider pinterest, boardId 286541663731044485, pinLink a la página del producto, a las 20:xx hora Argentina del día siguiente). NUNCA publicar en Instagram, Facebook ni YouTube personales del dueño.
