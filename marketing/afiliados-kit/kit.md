@@ -4,7 +4,7 @@
 1. Creá tu cuenta gratis en Hotmart (la plataforma que cobra y te paga la comisión).
 2. Pedí la afiliación desde la página del programa o buscá "Planillas Listas" en el Mercado de Hotmart.
 3. Hotmart te da tu link personal para cada planilla: usá el del Pack con la imagen 1, el de Stock con la imagen 2 y el de Finanzas con la imagen 3.
-4. Pegá tu link donde dice [TU LINK DE AFILIADO] y publicá. Cada compra con tu link te deja el 50% de comisión.
+4. Pegá tu link donde dice [TU LINK DE AFILIADO] y publicá. Cada compra con tu link te deja el 65% de comisión.
 
 Imágenes (generadas con `python3 tools/build_afiliados.py`): los números de las tablas son ejemplos, rotulados "Ejemplo".
 
