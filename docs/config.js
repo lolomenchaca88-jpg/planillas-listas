@@ -10,5 +10,5 @@ window.LINKS = {
   deudas: "https://pay.hotmart.com/N108970020S",
   alquileres: "https://pay.hotmart.com/N108970066M",
   pack: "https://pay.hotmart.com/V108764911C",
-  afiliados: ""
+  afiliados: "https://affiliate.hotmart.com/affiliate-recruiting/view/2153P108764932"
 };
