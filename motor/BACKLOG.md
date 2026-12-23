@@ -1,6 +1,6 @@
 # Backlog (de arriba hacia abajo)
 
-- [ ] pin: Presupuestos para clientes ("¿Cuánto le cobrás al cliente?")
+- [x] pin: Presupuestos para clientes ("¿Cuánto le cobrás al cliente?")
 - [ ] pin: Agenda de turnos ("Clientes que faltan y no avisan")
 - [ ] pin: Deudas y cuotas ("Salí de las deudas con un plan")
 - [ ] pin: Alquileres ("¿Quién te debe el alquiler?")
