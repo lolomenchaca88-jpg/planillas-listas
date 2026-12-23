@@ -39,3 +39,4 @@ Links de pago Hotmart: cargados en docs/config.js (2026-12-02). Productos nuevos
 - 2026-12-21: el dueño pidió NO crear más planillas. El motor solo hace pines, SEO y mejoras chicas.
 - 2026-12-22: kit de afiliados (marketing/afiliados-kit/kit.md) pasado de 50% a 65%. Falta el link `afiliados` en docs/config.js: Hotmart no abre desde el navegador de Claude (bloqueo por región), lo tiene que pasar el dueño.
 - 2026-12-23: pin "Presupuestos" (¿Cuánto le cobrás al cliente?) diseñado, renderizado y sumado a docs/pines.html; programado en Pinterest (Metricool) para el 25/12 20:14.
+- 2026-12-23: kit de afiliados (docs/kit-afiliados.html) con sección por producto; link de reclutamiento Hotmart en config.js. Premio: >USD 200/mes vendidos => 70% el mes siguiente (se aplica a mano en Hotmart, comisión personalizada).
