@@ -1,2 +1,4 @@
 productos/
 *.pyc
+tools/package.json
+tools/package-lock.json
