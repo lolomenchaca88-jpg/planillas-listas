@@ -724,4 +724,93 @@ def alquileres():
     wb.move_sheet("Resumen", offset=-3)
     wb.save(f"{OUT}/alquileres.xlsx")
 
-stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); deudas(); alquileres(); print("ok", os.listdir(OUT))
+def ventas():
+    import datetime
+    wb = Workbook(); NP = 504; NC = 304
+    canales = ["Instagram", "WhatsApp", "Facebook", "Mercado Libre", "Local", "Otro"]
+    P = wb.active; P.title = "Pedidos"
+    title(P, "Pedidos", "Una fila por pedido. Completá las celdas amarillas (hay ejemplos: reemplazalos).")
+    head(P, 4, ["Fecha", "Cliente", "Canal", "Producto", "Cantidad", "Precio unitario", "Total", "Cobrado", "Pendiente", "Estado de pago", "Envío", "Costo de envío", "Observaciones"],
+         [13, 24, 16, 28, 10, 16, 16, 16, 16, 16, 15, 15, 32])
+    dvf = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    dvc = DataValidation(type="list", formula1=f"=Clientes!$A$5:$A${NC}", allow_blank=True, error="Elegí un cliente cargado en la hoja 'Clientes'", errorTitle="Cliente inválido")
+    dvk = DataValidation(type="list", formula1=f'"{",".join(canales)}"', allow_blank=True, error="Elegí un canal de la lista", errorTitle="Canal inválido")
+    dve = DataValidation(type="list", formula1='"Por preparar,Enviado,Entregado,Retira"', allow_blank=True, error="Elegí un estado de envío de la lista", errorTitle="Envío inválido")
+    dvn = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True, error="Ingresá un número mayor o igual a 0", errorTitle="Valor inválido")
+    for d in (dvf, dvc, dvk, dve, dvn): P.add_data_validation(d)
+    dvf.add(f"A5:A{NP}"); dvc.add(f"B5:B{NP}"); dvk.add(f"C5:C{NP}"); dve.add(f"K5:K{NP}")
+    dvn.add(f"E5:F{NP}"); dvn.add(f"H5:H{NP}"); dvn.add(f"L5:L{NP}")
+    for r in range(5, NP + 1):
+        for col in "ABCDEFHKLM": P[f"{col}{r}"].fill = IN
+        P[f"G{r}"] = f'=IF(OR(E{r}="",F{r}=""),"",E{r}*F{r})'
+        P[f"I{r}"] = f'=IF(G{r}="","",MAX(0,G{r}-N(H{r})))'
+        P[f"J{r}"] = f'=IF(G{r}="","",IF(N(H{r})>=G{r},"Pagado",IF(N(H{r})>0,"Seña","Sin pagar")))'
+        P[f"A{r}"].number_format = "dd/mm/yyyy"
+        for col in "FGHIL": P[f"{col}{r}"].number_format = MON
+    d = datetime.date
+    ejp = [(d(2026, 11, 5), "Sofía López", "Instagram", "Remera estampada", 2, 12000, 24000, "Entregado", 3500, None),
+           (d(2026, 11, 20), "Martín Gómez", "WhatsApp", "Buzo con capucha", 1, 35000, 15000, "Enviado", 4500, "Resta el saldo al recibir"),
+           (d(2026, 12, 10), "Lucía Fernández", "Mercado Libre", "Gorra bordada", 3, 8000, 0, "Por preparar", 0, None),
+           (d(2026, 12, 18), "Sofía López", "Instagram", "Bolso de tela", 1, 9000, 9000, "Retira", 0, None)]
+    for r, row in enumerate(ejp, 5):
+        for col, v in zip("ABCDEFHKLM", row): P[f"{col}{r}"] = v
+    P.conditional_formatting.add(f"J5:J{NP}", CellIsRule(operator="equal", formula=['"Sin pagar"'], fill=PatternFill("solid", fgColor=ROJO)))
+    P.conditional_formatting.add(f"J5:J{NP}", CellIsRule(operator="equal", formula=['"Seña"'], fill=PatternFill("solid", fgColor="FFE699")))
+    pe = lambda c: f"Pedidos!${c}$5:${c}${NP}"
+
+    C = wb.create_sheet("Clientes"); title(C, "Clientes", "Cargá nombre, contacto y ciudad. Los pedidos, totales y saldos se calculan solos.")
+    head(C, 4, ["Nombre", "Teléfono / usuario", "Ciudad", "Cantidad de pedidos", "Total comprado", "Saldo pendiente", "Último pedido"], [28, 24, 20, 14, 18, 18, 16])
+    for r in range(5, NC + 1):
+        for col in "ABC": C[f"{col}{r}"].fill = IN
+        C[f"B{r}"].number_format = "@"
+        C[f"D{r}"] = f'=IF(A{r}="","",COUNTIF({pe("B")},A{r}))'
+        C[f"E{r}"] = f'=IF(A{r}="","",SUMIFS({pe("G")},{pe("B")},A{r}))'
+        C[f"F{r}"] = f'=IF(A{r}="","",SUMIFS({pe("I")},{pe("B")},A{r}))'
+        C[f"G{r}"] = f'=IF(A{r}="","",IF(_xlfn.MAXIFS({pe("A")},{pe("B")},A{r})=0,"",_xlfn.MAXIFS({pe("A")},{pe("B")},A{r})))'
+        C[f"E{r}"].number_format = MON; C[f"F{r}"].number_format = MON; C[f"G{r}"].number_format = "dd/mm/yyyy"
+    for r, row in enumerate([("Sofía López", "@sofi.lopez", "Córdoba"), ("Martín Gómez", "11 5555-4444", "Rosario"), ("Lucía Fernández", "@lu.fernandez", "La Plata")], 5):
+        for col, v in zip("ABC", row): C[f"{col}{r}"] = v
+    cl = lambda c: f"Clientes!${c}$5:${c}${NC}"
+
+    R = wb.create_sheet("Resumen"); title(R, "Resumen de ventas", "Elegí el mes inicial (celda amarilla). Todo lo demás se calcula solo.")
+    R["A4"] = "Mes inicial"; R["A4"].font = Font(bold=True); R["B4"] = d(2026, 1, 1); R["B4"].fill = IN; R["B4"].number_format = "mm/yyyy"
+    R.add_data_validation(dvr := DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (ej. 01/01/2026)", errorTitle="Fecha inválida")); dvr.add("B4")
+    head(R, 6, ["Mes", "Ventas", "Cobrado", "Pendiente", "Cantidad de pedidos"], [34, 20, 18, 18, 20]); R.freeze_panes = None
+    for i in range(12):
+        r = 7 + i
+        R[f"A{r}"] = f'=IF($B$4="","",EDATE(DATE(YEAR($B$4),MONTH($B$4),1),{i}))'; R[f"A{r}"].number_format = "mm/yyyy"; R[f"A{r}"].alignment = Alignment(horizontal="left")
+        crit = f'{pe("A")},">="&$A{r},{pe("A")},"<"&EDATE($A{r},1)'
+        for col, src in zip("BCD", "GHI"):
+            R[f"{col}{r}"] = f'=IF($A{r}="","",SUMIFS({pe(src)},{crit}))'; R[f"{col}{r}"].number_format = MON
+        R[f"E{r}"] = f'=IF($A{r}="","",COUNTIFS({crit}))'
+    R["A19"] = "Total"
+    for col in "BCDE":
+        R[f"{col}19"] = f"=SUM({col}7:{col}18)"
+        if col != "E": R[f"{col}19"].number_format = MON
+    for col in "ABCDE": R[f"{col}19"].font = Font(bold=True, color=VERDE)
+    filas = [("Pendiente total de cobro", f"=SUM({pe('I')})", MON),
+             ("Pedidos por preparar", f'=COUNTIF({pe("K")},"Por preparar")', "0"),
+             ("Cliente que más compró", f'=IF(MAX({cl("E")})=0,"",INDEX({cl("A")},MATCH(MAX({cl("E")}),{cl("E")},0)))', "@"),
+             ("   Total comprado por ese cliente", f'=IF(MAX({cl("E")})=0,"",MAX({cl("E")}))', MON)]
+    for r, (k, f, nf) in enumerate(filas, 21):
+        R[f"A{r}"] = k; R[f"A{r}"].font = Font(bold=True); R[f"B{r}"] = f; R[f"B{r}"].number_format = nf
+        R[f"B{r}"].alignment = Alignment(horizontal="right")
+    head(R, 26, ["Canal (histórico)", "Pedidos", "Ventas"]); R.freeze_panes = None
+    for r, c in enumerate(canales, 27):
+        R[f"A{r}"] = c
+        R[f"B{r}"] = f'=COUNTIF({pe("C")},A{r})'
+        R[f"C{r}"] = f'=SUMIFS({pe("G")},{pe("C")},A{r})'; R[f"C{r}"].number_format = MON
+
+    instr(wb, "Control de Ventas y Clientes", [
+        "En 'Clientes' cargá una fila por cliente: nombre, teléfono o usuario y ciudad (hay ejemplos: reemplazalos). No repitas nombres.",
+        "En 'Pedidos' agregá una fila por pedido: fecha, cliente (de la lista), canal, producto, cantidad y precio unitario. El total se calcula solo.",
+        "Anotá en 'Cobrado' lo que ya te pagaron. Ves lo pendiente y el estado: Pagado, Seña (en amarillo) o Sin pagar (en rojo).",
+        "Actualizá 'Envío' a medida que avanzás: Por preparar, Enviado, Entregado o Retira. El costo de envío es informativo: no se suma al total.",
+        "En 'Clientes' ves solo cuántos pedidos hizo cada uno, cuánto compró, cuánto te debe y la fecha de su último pedido.",
+        "En 'Resumen' elegí el mes inicial y mirá 12 meses de ventas, cobrado, pendiente y cantidad de pedidos.",
+        "También en 'Resumen' tenés lo que te falta cobrar, los pedidos por preparar, las ventas por canal y el cliente que más compró.",
+        f"Hay lugar para {NP-4} pedidos y {NC-4} clientes. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.move_sheet("Resumen", offset=-2)
+    wb.save(f"{OUT}/ventas.xlsx")
+
+stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); deudas(); alquileres(); ventas(); print("ok", os.listdir(OUT))
