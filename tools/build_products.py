@@ -724,4 +724,109 @@ def alquileres():
     wb.move_sheet("Resumen", offset=-3)
     wb.save(f"{OUT}/alquileres.xlsx")
 
-stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); deudas(); alquileres(); print("ok", os.listdir(OUT))
+def ventas_redes():
+    import datetime
+    wb = Workbook(); C = wb.active; C.title = "Clientes"
+    NC, NP = 300, 500
+    rp = lambda c: f"Pedidos!${c}$5:${c}${NP}"
+    mes = f'{rp("A")},">="&DATE(Resumen!$B$5,Resumen!$B$4,1),{rp("A")},"<"&DATE(Resumen!$B$5,Resumen!$B$4+1,1)'
+
+    title(C, "Clientes", "Una fila por cliente, sin repetir nombres. Los pedidos y el total comprado se calculan solos.")
+    head(C, 4, ["Nombre", "Canal", "Teléfono / usuario", "Ciudad", "Pedidos", "Total comprado", "Comprado en el mes", "Orden"], [28, 14, 24, 20, 10, 18, 20, 8])
+    dvcc = DataValidation(type="list", formula1='"Instagram,WhatsApp,Otro"', allow_blank=True, error="Elegí Instagram, WhatsApp u Otro", errorTitle="Canal inválido")
+    C.add_data_validation(dvcc); dvcc.add(f"B5:B{NC}")
+    for r in range(5, NC + 1):
+        for col in "ABCD": C[f"{col}{r}"].fill = IN
+        C[f"E{r}"] = f'=IF(A{r}="","",COUNTIFS({rp("B")},A{r}))'
+        C[f"F{r}"] = f'=IF(A{r}="","",SUMIFS({rp("G")},{rp("B")},A{r}))'
+        C[f"G{r}"] = f'=IF(A{r}="","",SUMIFS({rp("G")},{rp("B")},A{r},{mes}))'
+        C[f"H{r}"] = f'=IF(N(G{r})>0,G{r}+ROW()/1000000,"")'  # desempata el top de clientes
+        C[f"F{r}"].number_format = MON; C[f"G{r}"].number_format = MON
+    C.column_dimensions["H"].hidden = True
+    ejc = [("Valentina López", "Instagram", "@valen.lopez", "Córdoba"),
+           ("Julieta Sosa", "WhatsApp", "351 555-0142", "Córdoba"),
+           ("Nicolás Herrera", "Instagram", "@nico.herrera", "Rosario"),
+           ("Camila Torres", "WhatsApp", "11 5555-0177", "Buenos Aires"),
+           ("Florencia Paz", "Instagram", "@flor.paz", "Mendoza"),
+           ("Diego Ramírez", "Otro", "diego@ejemplo.com", "La Plata")]
+    for r, row in enumerate(ejc, 5):
+        for col, v in zip("ABCD", row): C[f"{col}{r}"] = v
+
+    P = wb.create_sheet("Pedidos"); title(P, "Pedidos", "Una fila por pedido (un producto por fila). Total, saldo y estado de pago se calculan solos.")
+    head(P, 4, ["Fecha", "Cliente", "Canal", "Producto", "Cantidad", "Precio unitario", "Total", "Seña / cobrado", "Saldo pendiente", "Estado de pago", "Estado de envío", "Forma de envío", "Costo de envío"],
+         [13, 26, 13, 28, 10, 16, 16, 16, 16, 15, 15, 20, 15])
+    dvf = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    dvcl = DataValidation(type="list", formula1=f"=Clientes!$A$5:$A${NC}", allow_blank=True, error="Elegí un cliente cargado en la hoja Clientes", errorTitle="Cliente inválido")
+    dvca = DataValidation(type="list", formula1='"Instagram,WhatsApp,Otro"', allow_blank=True, error="Elegí Instagram, WhatsApp u Otro", errorTitle="Canal inválido")
+    dvn = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True, error="Ingresá un número mayor o igual a 0", errorTitle="Valor inválido")
+    dve = DataValidation(type="list", formula1='"Preparando,Enviado,Entregado"', allow_blank=True, error="Elegí Preparando, Enviado o Entregado", errorTitle="Estado inválido")
+    dvfe = DataValidation(type="list", formula1='"Correo,Moto / cadete,Retira en persona,Punto de encuentro,Otro"', allow_blank=True, error="Elegí una forma de envío de la lista", errorTitle="Envío inválido")
+    for d in (dvf, dvcl, dvca, dvn, dve, dvfe): P.add_data_validation(d)
+    dvf.add(f"A5:A{NP}"); dvcl.add(f"B5:B{NP}"); dvca.add(f"C5:C{NP}"); dvn.add(f"E5:F{NP}"); dvn.add(f"H5:H{NP}"); dve.add(f"K5:K{NP}"); dvfe.add(f"L5:L{NP}"); dvn.add(f"M5:M{NP}")
+    for r in range(5, NP + 1):
+        for col in "ABCDEFHKLM": P[f"{col}{r}"].fill = IN
+        P[f"G{r}"] = f'=IF(OR(E{r}="",F{r}=""),"",E{r}*F{r})'
+        P[f"I{r}"] = f'=IF(N(G{r})=0,"",MAX(0,G{r}-N(H{r})))'
+        P[f"J{r}"] = f'=IF(N(G{r})=0,"",IF(N(H{r})>=G{r},"Pagado",IF(N(H{r})>0,"Parcial","Pendiente")))'
+        P[f"A{r}"].number_format = "dd/mm/yyyy"
+        for col in "FGHIM": P[f"{col}{r}"].number_format = MON
+    d = lambda m, x: datetime.date(2026, m, x)
+    ej = [(d(3, 2), "Valentina López", "Instagram", "Set de velas aromáticas", 2, 8500, 17000, "Entregado", "Moto / cadete", 2500),
+          (d(3, 3), "Julieta Sosa", "WhatsApp", "Taza personalizada", 4, 6000, 12000, "Entregado", "Retira en persona", 0),
+          (d(3, 5), "Nicolás Herrera", "Instagram", "Remera estampada", 3, 12000, 36000, "Enviado", "Correo", 6500),
+          (d(3, 9), "Camila Torres", "WhatsApp", "Agenda artesanal", 1, 14500, 0, "Preparando", "Correo", 6500),
+          (d(3, 12), "Florencia Paz", "Instagram", "Set de velas aromáticas", 1, 8500, 8500, "Enviado", "Correo", 7200),
+          (d(3, 15), "Valentina López", "Instagram", "Taza personalizada", 2, 6000, 12000, "Entregado", "Punto de encuentro", 0),
+          (d(3, 18), "Diego Ramírez", "Otro", "Remera estampada", 2, 12000, 10000, "Preparando", "Moto / cadete", 3000),
+          (d(3, 21), "Julieta Sosa", "WhatsApp", "Agenda artesanal", 2, 14500, 29000, "Enviado", "Moto / cadete", 2500),
+          (d(3, 26), "Camila Torres", "WhatsApp", "Set de velas aromáticas", 3, 8500, 10000, "Preparando", "Correo", 6500),
+          (d(4, 2), "Nicolás Herrera", "Instagram", "Taza personalizada", 1, 6000, 0, "Preparando", "Correo", 6500)]
+    for r, row in enumerate(ej, 5):
+        for col, v in zip("ABCDEFHKLM", row): P[f"{col}{r}"] = v
+    for col, txt, color in (("J", "Pagado", "C6EFCE"), ("J", "Parcial", "FFE699"), ("J", "Pendiente", ROJO), ("K", "Entregado", "C6EFCE"), ("K", "Enviado", CLARO), ("K", "Preparando", "FFE699")):
+        P.conditional_formatting.add(f"{col}5:{col}{NP}", CellIsRule(operator="equal", formula=[f'"{txt}"'], fill=PatternFill("solid", fgColor=color)))
+
+    R = wb.create_sheet("Resumen"); title(R, "Resumen del mes", "Elegí mes y año.")
+    R["A4"], R["B4"], R["A5"], R["B5"] = "Mes (1-12)", 3, "Año", 2026; R["B4"].fill = R["B5"].fill = IN
+    R["A4"].font = R["A5"].font = Font(bold=True)
+    dvm = DataValidation(type="whole", operator="between", formula1="1", formula2="12", error="Ingresá un mes entre 1 y 12", errorTitle="Mes inválido")
+    dva = DataValidation(type="whole", operator="between", formula1="2000", formula2="2100", error="Ingresá un año válido (ej. 2026)", errorTitle="Año inválido")
+    R.add_data_validation(dvm); R.add_data_validation(dva); dvm.add("B4"); dva.add("B5")
+    head(R, 7, ["Indicador", "Valor"], [34, 22]); R.freeze_panes = None
+    filas = [("Pedidos del mes", f'=COUNTIFS({mes})', "0"),
+             ("Vendido", f'=SUMIFS({rp("G")},{mes})', MON),
+             ("Cobrado (de los pedidos del mes)", f'=SUMIFS({rp("H")},{mes})', MON),
+             ("Pendiente de cobro", f'=SUMIFS({rp("I")},{mes})', MON),
+             ("Pedidos sin enviar", f'=COUNTIFS({mes},{rp("K")},"<>Enviado",{rp("K")},"<>Entregado")', "0"),
+             ("Costo de envíos", f'=SUMIFS({rp("M")},{mes})', MON)]
+    for i, (k, f, nf) in enumerate(filas, 8):
+        R[f"A{i}"] = k; R[f"A{i}"].font = Font(bold=True); R[f"B{i}"] = f; R[f"B{i}"].number_format = nf
+    head(R, 15, ["Ventas por canal", "Vendido", "Pedidos", "% del total"], [34, 22, 12, 12]); R.freeze_panes = None
+    for i, canal in enumerate(["Instagram", "WhatsApp", "Otro"], 16):
+        R[f"A{i}"] = canal
+        R[f"B{i}"] = f'=SUMIFS({rp("G")},{rp("C")},A{i},{mes})'; R[f"B{i}"].number_format = MON
+        R[f"C{i}"] = f'=COUNTIFS({rp("C")},A{i},{mes})'
+        R[f"D{i}"] = f'=IF(N($B$9)=0,"",B{i}/$B$9)'; R[f"D{i}"].number_format = "0.0%"
+    head(R, 20, ["Top 5 clientes del mes", "Comprado"], [34, 22]); R.freeze_panes = None
+    orden = f"Clientes!$H$5:$H${NC}"
+    for n in range(1, 6):
+        r = 20 + n
+        pos = f"MATCH(LARGE({orden},{n}),{orden},0)"
+        R[f"A{r}"] = f'=IF(COUNT({orden})<{n},"",INDEX(Clientes!$A$5:$A${NC},{pos}))'
+        R[f"B{r}"] = f'=IF(COUNT({orden})<{n},"",INDEX(Clientes!$G$5:$G${NC},{pos}))'
+        R[f"B{r}"].number_format = MON
+    ch = BarChart(); ch.type = "col"; ch.title = "Ventas por canal"; ch.height = 7; ch.width = 14; ch.legend = None
+    ch.add_data(Reference(R, min_col=2, min_row=15, max_row=18), titles_from_data=True)
+    ch.set_categories(Reference(R, min_col=1, min_row=16, max_row=18)); R.add_chart(ch, "F7")
+
+    instr(wb, "Control de Ventas por Instagram y WhatsApp", [
+        "En 'Clientes' anotá nombre, canal (Instagram, WhatsApp u Otro), teléfono o usuario y ciudad (hay ejemplos: reemplazalos). No repitas nombres.",
+        "En 'Pedidos' cargá una fila por pedido: fecha, cliente (lista desplegable), canal, producto, cantidad y precio unitario. El total se calcula solo.",
+        "En 'Seña / cobrado' anotá todo lo que te pagaron de ese pedido. El saldo pendiente y el estado (Pagado, Parcial o Pendiente) salen solos.",
+        "Actualizá el estado de envío: Preparando, Enviado o Entregado. Elegí la forma de envío y anotá el costo.",
+        "El costo de envío se informa aparte y no se suma al total. Si se lo cobrás al cliente, cargalo como otra fila (producto 'Envío').",
+        "En 'Resumen' elegí mes y año: pedidos, vendido, cobrado, pendiente, pedidos sin enviar, ventas por canal y tus 5 mejores clientes.",
+        f"Hay lugar para {NC-4} clientes y {NP-4} pedidos. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.save(f"{OUT}/ventas-instagram-whatsapp.xlsx")
+
+stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); deudas(); alquileres(); ventas_redes(); print("ok", os.listdir(OUT))
