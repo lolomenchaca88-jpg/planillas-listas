@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo llevar las ventas de Instagram y WhatsApp en Excel</title>
+<meta name="description" content="Guía práctica para llevar tus ventas por Instagram y WhatsApp en Excel o Google Sheets: columnas, pendiente de cobro, seguimiento de envíos y resumen mensual, con ejemplos.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-ventas-instagram-whatsapp-excel.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Cómo llevar las ventas de Instagram y WhatsApp en Excel"><meta property="og:description" content="Guía práctica para llevar tus ventas por Instagram y WhatsApp en Excel o Google Sheets: columnas, pendiente de cobro, seguimiento de envíos y resumen mensual, con ejemplos."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-ventas-instagram-whatsapp-excel.html"><meta property="og:locale" content="es_AR">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.6}
+.w{max-width:680px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px;line-height:1.25}
+h2{font-size:21px;color:#1f7a4d;margin:28px 0 8px}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:18px 22px;margin:18px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:5px;font-size:14px;word-break:break-word}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#e8f5ee}
+.tw{overflow-x:auto}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center;margin:28px 0}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}.btn2{display:inline-block;margin-top:10px;color:#1f7a4d;font-weight:600}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Cómo llevar las ventas de Instagram y WhatsApp en Excel</h1>
+<p>Un pedido entra por mensaje directo, otro por WhatsApp, uno te deja una seña y otro te dice «te paso el resto cuando llega». Si todo queda en los chats, tarde o temprano se te pierde un cobro o un envío. Con una sola tabla en Excel (o Google Sheets) podés saber quién te debe, qué tenés que despachar y cuánto vendiste en el mes.</p>
+
+<h2>1. Qué columnas llevar</h2>
+<p>Armá una hoja llamada «Pedidos» con los títulos en la fila 1 y <b>una fila por producto pedido</b>. Si una clienta lleva dos productos distintos, van dos filas.</p>
+<div class="tw"><table>
+<tr><th>Col.</th><th>Dato</th><th>Cómo cargarlo</th></tr>
+<tr><td>A</td><td>Fecha</td><td>El día en que confirmó el pedido, en formato dd/mm/aaaa.</td></tr>
+<tr><td>B</td><td>Cliente</td><td>Nombre y apellido, escrito siempre igual.</td></tr>
+<tr><td>C</td><td>Canal</td><td>Instagram, WhatsApp u Otro.</td></tr>
+<tr><td>D</td><td>Producto</td><td>Con variante si hace falta: «Remera estampada M».</td></tr>
+<tr><td>E</td><td>Cantidad</td><td>Solo el número.</td></tr>
+<tr><td>F</td><td>Precio</td><td>Precio unitario que le pasaste a esa persona.</td></tr>
+<tr><td>G</td><td>Total</td><td>Fórmula.</td></tr>
+<tr><td>H</td><td>Cobrado</td><td>Todo lo que ya te pagó de esa fila, seña incluida.</td></tr>
+<tr><td>I</td><td>Pendiente</td><td>Fórmula.</td></tr>
+<tr><td>J</td><td>Estado de envío</td><td>Preparando, Enviado o Entregado.</td></tr>
+</table></div>
+<p>Para Canal y Estado de envío usá listas desplegables (Datos → Validación de datos). Así nadie escribe «insta», «IG» e «Instagram» para lo mismo, y los resúmenes suman bien.</p>
+
+<h2>2. Total y pendiente de cobro</h2>
+<p>En la fila 2 escribí estas fórmulas y copialas hacia abajo:</p>
+<div class="box">Total (G2): <code>=E2*F2</code><br>Pendiente (I2): <code>=MAX(0; G2-H2)</code></div>
+<p>El <code>MAX</code> evita que aparezcan saldos negativos si alguien te pagó de más (por ejemplo, porque incluyó el envío). Si querés ver de un vistazo cómo está cada pedido, sumá una columna K «Estado de pago»:</p>
+<div class="box"><code>=SI(H2&gt;=G2; "Pagado"; SI(H2&gt;0; "Parcial"; "Pendiente"))</code></div>
+
+<h3>Ejemplo</h3>
+<div class="tw"><table>
+<tr><th>Fecha</th><th>Cliente</th><th>Canal</th><th>Producto</th><th>Cant.</th><th>Precio</th><th>Total</th><th>Cobrado</th><th>Pendiente</th><th>Envío</th></tr>
+<tr><td>02/03/2026</td><td>Valentina</td><td>Instagram</td><td>Set de velas</td><td>2</td><td>$8.500</td><td>$17.000</td><td>$17.000</td><td>$0</td><td>Entregado</td></tr>
+<tr><td>05/03/2026</td><td>Nicolás</td><td>Instagram</td><td>Remera</td><td>3</td><td>$12.000</td><td>$36.000</td><td>$18.000</td><td>$18.000</td><td>Enviado</td></tr>
+<tr><td>09/03/2026</td><td>Camila</td><td>WhatsApp</td><td>Agenda</td><td>1</td><td>$14.500</td><td>$14.500</td><td>$0</td><td>$14.500</td><td>Preparando</td></tr>
+<tr><td>21/03/2026</td><td>Julieta</td><td>WhatsApp</td><td>Taza</td><td>4</td><td>$6.000</td><td>$24.000</td><td>$10.000</td><td>$14.000</td><td>Preparando</td></tr>
+</table></div>
+<p>En total vendiste $91.500, cobraste $45.000 y te falta cobrar $46.500. Las ventas y la plata en la mano no son lo mismo: en este ejemplo, todavía no entró más de la mitad.</p>
+
+<h2>3. Seguimiento de envíos</h2>
+<p>Usá siempre los mismos tres estados y definí qué significa cada uno:</p>
+<ul>
+<li><b>Preparando</b>: confirmado, pero todavía está en tu casa o taller.</li>
+<li><b>Enviado</b>: ya lo despachaste o se lo llevó el cadete.</li>
+<li><b>Entregado</b>: te confirmaron que lo recibieron, o lo retiraron.</li>
+</ul>
+<p>Cada mañana filtrá la columna J por «Preparando»: esa es tu lista de tareas. Una vez por semana revisá los «Enviado» que llevan varios días y preguntá si llegaron. Si trabajás con correo o moto, agregá columnas para la forma de envío, el número de seguimiento y el costo.</p>
+<p>Sobre el costo del envío, decidí una regla y respetala. Si lo pagás vos, anotalo en su propia columna como gasto. Si se lo cobrás al cliente, podés cargarlo como otra fila con el producto «Envío», así entra en el total y en el pendiente.</p>
+<p>Antes de despachar, mirá también la columna Pendiente. Si tu regla es «se envía con el pago completo», un filtro por Pendiente mayor que cero te muestra qué pedidos frenar.</p>
+
+<h2>4. Resumen mensual</h2>
+<p>En una hoja «Resumen» escribí el número de mes en B1 (por ejemplo, 3) y el año en B2 (2026). Después usá <code>SUMAR.SI.CONJUNTO</code> para sumar solo las fechas de ese mes. Vendido:</p>
+<div class="box"><code>=SUMAR.SI.CONJUNTO(Pedidos!G:G; Pedidos!A:A; "&gt;="&amp;FECHA(B2;B1;1); Pedidos!A:A; "&lt;"&amp;FECHA(B2;B1+1;1))</code></div>
+<p>Para Cobrado cambiá <code>G:G</code> por <code>H:H</code>, y para Pendiente por <code>I:I</code>. Para las ventas de un canal, agregá al final <code>; Pedidos!C:C; "Instagram"</code> dentro del paréntesis.</p>
+<p>Con las cuatro filas del ejemplo, marzo queda así:</p>
+<div class="tw"><table>
+<tr><th>Indicador</th><th>Cálculo</th><th>Resultado</th></tr>
+<tr><td>Vendido</td><td>17.000 + 36.000 + 14.500 + 24.000</td><td>$91.500</td></tr>
+<tr><td>Cobrado</td><td>17.000 + 18.000 + 0 + 10.000</td><td>$45.000</td></tr>
+<tr><td>Pendiente</td><td>0 + 18.000 + 14.500 + 14.000</td><td>$46.500</td></tr>
+<tr><td>Instagram</td><td>17.000 + 36.000</td><td>$53.000 (57,9%)</td></tr>
+<tr><td>WhatsApp</td><td>14.500 + 24.000</td><td>$38.500 (42,1%)</td></tr>
+<tr><td>Pedidos sin enviar</td><td>Camila y Julieta</td><td>2</td></tr>
+</table></div>
+<p>Ojo: «Cobrado» acá es lo cobrado de los pedidos de ese mes, aunque te hayan pagado después. Si necesitás saber cuánta plata entró en cada mes, anotá los pagos en otra hoja con su propia fecha.</p>
+<p>Tené presente también que vendido no es ganancia: falta descontar mercadería, packaging, comisiones y demás gastos. Para eso te sirve la <a href="guia-rentabilidad-emprendimiento.html">guía de rentabilidad de un emprendimiento</a>.</p>
+
+<h2>5. Errores comunes</h2>
+<ul>
+<li><b>Anotar «a la noche» de memoria</b>: cargá el pedido apenas se confirma.</li>
+<li><b>Escribir el mismo cliente de dos formas</b>: «Juli Sosa» y «Julieta Sosa» cuentan como dos personas. Conviene tener una lista de clientes y elegir de un desplegable.</li>
+<li><b>Sumar la seña como una venta aparte</b>: la seña va en Cobrado, en la misma fila del pedido.</li>
+<li><b>Borrar los pedidos entregados</b>: perdés el historial y el resumen del mes. Filtralos, no los borres.</li>
+<li><b>Escribir texto en columnas de números</b>: «8500 aprox» rompe la cuenta. Las aclaraciones van en una columna de notas.</li>
+<li><b>No actualizar el cobro</b>: cuando te transfieran el saldo, corregí Cobrado en ese momento.</li>
+</ul>
+
+<h2>Preguntas frecuentes</h2>
+<p><b>¿Puedo llevarlo desde el celular?</b> Sí, con la app de Google Sheets. Para cargar muchas filas o armar las fórmulas es más cómoda la computadora.</p>
+<p><b>¿Hace falta una hoja por mes?</b> No. Conviene una sola hoja de pedidos con la fecha: el resumen separa los meses solo y podés ver todo el historial de cada cliente.</p>
+<p><b>¿Cómo sé quién me debe hace más tiempo?</b> Filtrá Pendiente mayor que cero y ordená por Fecha, de la más vieja a la más nueva.</p>
+<p><b>¿Y si cancelan un pedido?</b> Sacalo de los totales: poné la cantidad en 0 y anotá «cancelado» en una columna de notas. Si devolviste una seña, poné también Cobrado en 0.</p>
+<p><b>¿Esto me sirve para facturar?</b> No. Es un control interno; las obligaciones impositivas consultalas con tu contador.</p>
+
+<div class="cta"><b>¿Preferís no armarla vos?</b><p>La planilla <b>Control de Ventas por Instagram y WhatsApp</b> trae hojas de clientes y pedidos; calcula total, saldo pendiente y estado de pago; tiene estado de envío y un resumen del mes con ventas por canal y tus 5 mejores clientes. Excel y Google Sheets. Disponible próximamente.</p><a class="btn" href="index.html#productos">Ver la planilla</a><br><a class="btn2" id="pack" href="index.html#productos">Ver el Pack completo</a></div>
+<p><small>Las fórmulas usan «;» como separador (configuración en español). Si tu Excel usa «,», reemplazalo. Los nombres e importes del ejemplo son ficticios.</small></p>
+</div>
+<script src="config.js"></script>
+<script>
+const L=window.LINKS||{},k=document.getElementById('pack');
+if(L.pack){k.href=L.pack;k.target='_blank';k.rel='noopener'}
+</script>
+</body></html>
