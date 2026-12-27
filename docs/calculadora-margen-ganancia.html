@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de margen de ganancia y markup (gratis)</title>
+<meta name="description" content="Poné cuánto te cuesta y a cuánto vendés: calculá tu ganancia, el margen sobre el precio y el markup sobre el costo. Convertí markup a margen. Gratis y sin registro.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-margen-ganancia.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Calculadora de margen de ganancia y markup (gratis)"><meta property="og:description" content="Poné cuánto te cuesta y a cuánto vendés: calculá tu ganancia, el margen sobre el precio y el markup sobre el costo. Convertí markup a margen. Gratis y sin registro."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-margen-ganancia.html"><meta property="og:locale" content="es_419">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.5}
+.w{max-width:560px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px}h2{font-size:20px;color:#1f7a4d}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px;margin:18px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select{width:100%;padding:12px;font-size:17px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.r{font-size:15px;margin:8px 0}.big{font-size:34px;font-weight:800;color:#1f7a4d}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}details{margin:8px 0}summary{font-weight:600;cursor:pointer}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Calculadora de margen de ganancia</h1>
+<p>¿Cuánto ganás de verdad con cada venta? Poné el costo y el precio y te mostramos la ganancia, el margen y el markup. Muchos emprendedores los confunden: un markup de 50% no es un margen de 50%.</p>
+<div class="box">
+<label for="c">Costo del producto ($)</label><input id="c" type="number" inputmode="decimal" min="0" value="1000">
+<label for="p">Precio de venta ($)</label><input id="p" type="number" inputmode="decimal" min="0" value="1500">
+<label for="k">Comisión de la plataforma o tarjeta (% del precio, opcional)</label><input id="k" type="number" inputmode="decimal" min="0" value="0">
+</div>
+<div class="box" id="out" aria-live="polite"></div>
+<div class="box"><b>Convertir markup a margen</b>
+<label for="mk">Markup que le sumás al costo (%)</label><input id="mk" type="number" inputmode="decimal" min="0" value="50">
+<div id="out2" class="r" aria-live="polite"></div></div>
+<div class="cta"><b>¿Querés ver el margen de todos tus productos?</b><p>La planilla de Control de Stock y Ventas (USD 7) calcula la ganancia de cada venta, el margen por producto y te avisa cuándo reponer.</p><a class="btn" id="buy" href="index.html#productos">Ver la planilla de Stock</a>
+<p style="margin:14px 0 0"><a id="pack" href="index.html#productos">O llevate las 9 planillas por USD 19</a></p>
+<p style="margin:8px 0 0"><a href="calculadora-precio-venta.html">¿Querés el camino inverso? Calculá el precio según el margen</a></p></div>
+<h2>Cómo se calcula</h2>
+<p><small>Ganancia = precio − costo − comisión. Margen = ganancia ÷ precio (cuánto de cada peso que cobrás te queda). Markup = ganancia ÷ costo (cuánto le sumaste al costo). Para pasar de markup a margen: margen = markup ÷ (1 + markup). Ejemplo: costo $ 1.000 y precio $ 1.500 → ganancia $ 500, margen 33,3% y markup 50%.</small></p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuál es la diferencia entre margen y markup?</summary><p>El margen se calcula sobre el precio de venta y el markup sobre el costo. Si comprás a $ 1.000 y vendés a $ 1.500, el markup es 50% pero el margen es 33,3%. El margen nunca puede llegar a 100%; el markup sí puede pasarlo.</p></details>
+<details><summary>¿Qué margen de ganancia es bueno?</summary><p>Depende del rubro, del volumen y de tus costos fijos. Lo importante es que la ganancia de todas tus ventas del mes cubra los gastos fijos (alquiler, servicios, sueldos) y deje algo. Para saber cuánto tenés que vender, usá la <a href="calculadora-punto-de-equilibrio.html">calculadora de punto de equilibrio</a>.</p></details>
+<details><summary>¿Tengo que restar la comisión de Mercado Pago o de la tarjeta?</summary><p>Sí. Si la plataforma te cobra un porcentaje del precio, esa plata no es ganancia. Cargala en el campo de comisión y la descontamos del cálculo.</p></details>
+</div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),f=n=>'$ '+n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}),pc=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
+function num(id){const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0}
+function calc(){
+ const c=num('c'),p=num('p'),k=num('k');
+ if(!c||!p){$('out').innerHTML='<p class="r">Ingresá costo y precio mayores a cero.</p>'}else{
+ const com=p*k/100,g=p-c-com,mg=g/p*100,mu=g/c*100;
+ $('out').innerHTML=`<div class="r">Ganancia por unidad</div><div class="big" style="color:${g<0?'#c0392b':'#1f7a4d'}">${f(g)}</div>`+
+ `<p class="r">Margen sobre el precio: <b>${pc(mg)}</b><br>Markup sobre el costo: <b>${pc(mu)}</b>${k?`<br>Comisión descontada: <b>${f(com)}</b>`:''}</p>`+
+ (g<0?'<p class="r"><small>Estás perdiendo plata con cada venta: subí el precio o bajá costos.</small></p>':'')}
+ const m=num('mk');$('out2').innerHTML=m?`Un markup de <b>${pc(m)}</b> equivale a un margen de <b>${pc(m/(100+m)*100)}</b>.`:'Ingresá un markup mayor a cero.'}
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc();
+const L=window.LINKS||{},b=$('buy'),pk=$('pack');
+if(L.stock){b.href=L.stock;b.target='_blank';b.rel='noopener'}else{b.textContent='Muy pronto';b.style.opacity=.6;b.removeAttribute('href')}
+if(L.pack){pk.href=L.pack;pk.target='_blank';pk.rel='noopener'}else{pk.textContent='Pack completo: muy pronto';pk.removeAttribute('href')}
+</script>
+</body></html>
