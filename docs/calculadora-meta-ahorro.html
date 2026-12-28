@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de ahorro: cuánto ahorrar por mes para tu meta 2027</title>
+<meta name="description" content="Calculá cuánto tenés que ahorrar por mes para llegar a tu meta en 2027: cargá el monto, lo que ya juntaste, el plazo y un rendimiento opcional. Gratis y sin registro.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-meta-ahorro.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Calculadora de ahorro: cuánto ahorrar por mes para tu meta 2027"><meta property="og:description" content="Calculá cuánto tenés que ahorrar por mes para llegar a tu meta en 2027: cargá el monto, lo que ya juntaste, el plazo y un rendimiento opcional. Gratis y sin registro."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/calculadora-meta-ahorro.html"><meta property="og:locale" content="es_419">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.5}
+.w{max-width:560px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px}h2{font-size:20px;color:#1f7a4d}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:22px;margin:18px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select{width:100%;padding:12px;font-size:17px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.r{font-size:15px;margin:8px 0}.big{font-size:34px;font-weight:800;color:#1f7a4d}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}details{margin:8px 0}summary{font-weight:600;cursor:pointer}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Calculadora de ahorro para tu meta 2027</h1>
+<p>¿Vacaciones, un fondo de emergencia, cambiar la compu? Poné cuánto querés juntar, cuánto tenés y en cuántos meses, y te decimos cuánto separar por mes.</p>
+<div class="box">
+<label for="m">Monto de la meta ($)</label><input id="m" type="number" inputmode="decimal" min="0" value="1200000">
+<label for="a">Ya ahorrado ($)</label><input id="a" type="number" inputmode="decimal" min="0" value="0">
+<label for="n">Plazo (meses)</label><input id="n" type="number" inputmode="numeric" min="1" step="1" value="12">
+<label for="i">Interés o rendimiento anual (%, opcional)</label><input id="i" type="number" inputmode="decimal" min="0" value="0">
+</div>
+<div class="box" id="out" aria-live="polite"></div>
+<div class="cta"><b>¿Querés saber de dónde sacar esa plata cada mes?</b><p>La planilla Presupuesto y Finanzas Personales (USD 5) te ayuda a ordenar ingresos y gastos para ver cuánto podés ahorrar.</p><a class="btn" data-buy="finanzas" href="index.html#productos">Ver la planilla de Finanzas</a>
+<p style="margin:14px 0 0"><a data-buy="pack" href="index.html#productos">O llevate las 9 planillas por USD 19</a></p></div>
+<h2>Cómo se calcula</h2>
+<p><small>Sin interés: ahorro mensual = (meta − ya ahorrado) ÷ meses. Con interés, usamos la tasa mensual r = tasa anual ÷ 12 y n meses: cuota = (meta − ahorrado × (1 + r)ⁿ) × r ÷ ((1 + r)ⁿ − 1). Se supone que depositás al final de cada mes y que el rendimiento no cambia. El resultado es una estimación: no contempla inflación, impuestos ni comisiones.</small></p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué rendimiento tengo que poner?</summary><p>El que te ofrezca hoy el instrumento donde vas a guardar la plata, expresado como tasa anual. Si no sabés o la guardás sin que rinda, dejalo en 0. Los rendimientos pueden cambiar y no están garantizados.</p></details>
+<details><summary>¿Qué pasa con la inflación?</summary><p>La calculadora no la estima. Si tu meta es un producto o un viaje, revisá su precio cada tanto, actualizá el monto y volvé a calcular.</p></details>
+<details><summary>¿Y si no llego a ahorrar esa cantidad por mes?</summary><p>Probá con un plazo más largo o una meta más chica. También podés revisar tus gastos del mes con la <a href="guia-presupuesto-mensual-personal.html">guía de presupuesto mensual</a>.</p></details>
+</div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),f=n=>'$ '+n.toLocaleString('es-AR',{maximumFractionDigits:0});
+function num(id){const x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0}
+function calc(){
+ const m=num('m'),a=num('a'),n=Math.floor(num('n')),r=num('i')/100/12,o=$('out');
+ if(!m||!n){o.innerHTML='<p class="r">Ingresá una meta y un plazo de al menos 1 mes.</p>';return}
+ const g=Math.pow(1+r,n),fut=a*g;
+ if(a>=m){o.innerHTML='<div class="big">¡Ya llegaste!</div><p class="r">Lo que tenés ahorrado cubre tu meta.</p>';return}
+ if(fut>=m){o.innerHTML='<div class="big">No necesitás aportar más</div><p class="r">Con ese rendimiento, lo que ya tenés alcanzaría la meta dentro del plazo.</p>';return}
+ const q=r?(m-fut)*r/(g-1):(m-a)/n;
+ if(!isFinite(q)){o.innerHTML='<p class="r">Revisá los valores: son demasiado grandes para calcular.</p>';return}
+ const int=Math.max(0,m-a-q*n);
+ o.innerHTML=`<div class="r">Tenés que ahorrar por mes</div><div class="big">${f(q)}</div>`+
+ `<p class="r">Durante <b>${n} ${n===1?'mes':'meses'}</b> vas a aportar <b>${f(q*n)}</b>${r?`<br>Rendimiento estimado: <b>${f(int)}</b>`:''}</p>`}
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc();
+document.querySelectorAll('[data-buy]').forEach(a=>{const u=(window.LINKS||{})[a.dataset.buy];
+ if(u){a.href=u;a.target='_blank';a.rel='noopener'}else{a.textContent='Muy pronto';a.style.opacity=.6;a.removeAttribute('href')}});
+</script>
+</body></html>
