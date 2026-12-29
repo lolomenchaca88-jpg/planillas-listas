@@ -10,9 +10,9 @@
 - [x] seo: guía "Cómo llevar las ventas de Instagram y WhatsApp en Excel" → producto ventas-redes
 - [x] seo: calculadora de margen de ganancia → producto stock
 - [x] seo: calculadora de meta de ahorro 2027 → producto finanzas
-- [ ] pin: Caja diaria ("¿Cuánta plata entró hoy?")
-- [ ] pin: Finanzas año nuevo ("Tu plata ordenada en 2027") → calculadora-meta-ahorro
-- [ ] mejora: pinLink y links de pines.html a la ficha/ancla específica de cada producto (no solo #productos)
+- [x] pin: Caja diaria ("¿Cuánta plata entró hoy?") — ya publicado (FacebookAd)
+- [x] pin: Finanzas año nuevo ("Tu plata ordenada en 2027") → calculadora-meta-ahorro
+- [x] mejora: pinLink y links de pines.html a la ficha/ancla específica de cada producto (no solo #productos)
 - [ ] seo: guía "Cómo calcular el sueldo de un empleado de comercio en Excel" → producto quincena
 - [ ] producto: Planificador de metas de ahorro (varias metas, aportes, % avance)
 

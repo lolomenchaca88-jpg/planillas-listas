@@ -18,7 +18,7 @@ h2{text-align:center;font-size:30px;margin:0 0 8px}.sub{text-align:center;color:
 .card p{flex:1;margin:0;color:#333}.combo{background:var(--vc);border:2px solid var(--v);border-radius:14px;padding:28px;text-align:center;margin-top:28px}
 .faq details{border-bottom:1px solid #eee;padding:14px 0}.faq summary{font-weight:600;cursor:pointer}
 footer{text-align:center;color:var(--g);padding:32px 20px;font-size:14px}a{color:var(--v)}
-</style>
+.card,.combo{scroll-margin-top:20px}.card:target,.combo:target{outline:3px solid #ffd84d;outline-offset:4px}</style>
 </head>
 <body>
 <header>
@@ -30,38 +30,38 @@ footer{text-align:center;color:var(--g);padding:32px 20px;font-size:14px}a{color
 <section class="wrap" id="productos">
 <h2>Planillas</h2><p class="sub">Pago único · Descarga inmediata · Funcionan en Excel y Google Sheets</p>
 <div class="grid">
- <div class="card"><h3>Control de Stock y Ventas</h3>
+ <div class="card" id="p-stock"><h3>Control de Stock y Ventas</h3>
   <ul><li>Stock actual automático con alertas de reposición</li><li>Ganancia por venta y margen por producto</li><li>Resumen mensual de ventas, compras y valor del stock</li><li>Para comercios, emprendimientos y ventas online</li></ul>
   <div class="precio">USD 7</div><a class="btn s" data-buy="stock" href="#">Comprar</a></div>
- <div class="card"><h3>Presupuesto y Finanzas Personales</h3>
+ <div class="card" id="p-finanzas"><h3>Presupuesto y Finanzas Personales</h3>
   <ul><li>Ingresos, gastos y cuánto te queda cada mes</li><li>Presupuesto por categoría con alerta "te pasaste"</li><li>Gráfico de gasto vs presupuesto</li><li>% de ahorro automático</li></ul>
   <div class="precio">USD 5</div><a class="btn s" data-buy="finanzas" href="#">Comprar</a></div>
- <div class="card"><h3>Pagos y Comisiones por Quincena</h3>
+ <div class="card" id="p-quincena"><h3>Pagos y Comisiones por Quincena</h3>
   <ul><li>Registro diario por persona: tareas, horas y ventas</li><li>Calcula comisiones y descuenta adelantos</li><li>Liquidación de cada quincena en un clic</li><li>Para talleres, comercios, delivery y equipos</li></ul>
   <div class="precio">USD 7</div><a class="btn s" data-buy="quincena" href="#">Comprar</a></div>
- <div class="card"><h3>Presupuestos y Cotizaciones</h3>
+ <div class="card" id="p-presupuestos"><h3>Presupuestos y Cotizaciones</h3>
   <ul><li>Presupuestos profesionales para tus clientes en minutos</li><li>Calcula IVA, descuentos y total solo</li><li>Historial de todo lo que cotizaste</li><li>Para oficios, servicios y comercios</li></ul>
   <div class="precio">USD 7</div><a class="btn s" data-buy="presupuestos" href="#">Comprar</a></div>
- <div class="card"><h3>Control de Caja Diaria</h3>
+ <div class="card" id="p-caja"><h3>Control de Caja Diaria</h3>
   <ul><li>Entradas y salidas del día por medio de pago</li><li>Cierre de caja con diferencia automática</li><li>Resumen del mes</li><li>Ideal para kioscos, almacenes y locales</li></ul>
   <div class="precio">USD 5</div><a class="btn s" data-buy="caja" href="#">Comprar</a></div>
- <div class="card"><h3>Agenda de Turnos y Clientes</h3>
+ <div class="card" id="p-agenda"><h3>Agenda de Turnos y Clientes</h3>
   <ul><li>Turnos por día con servicio y precio</li><li>Ficha de cada cliente y sus visitas</li><li>Resumen del mes: cobrado, pendiente y % de ausentismo</li><li>Peluquerías, estéticas, consultorios y profesionales</li></ul>
   <div class="precio">USD 7</div><a class="btn s" data-buy="agenda" href="#">Comprar</a></div>
- <div class="card"><h3>Gastos de un Emprendimiento</h3>
+ <div class="card" id="p-emprendimiento"><h3>Gastos de un Emprendimiento</h3>
   <ul><li>Ingresos, costos fijos y variables separados</li><li>Ganancia neta y margen de cada mes</li><li>Te muestra en qué se va la plata</li><li>Para saber si tu negocio realmente gana</li></ul>
   <div class="precio">USD 7</div><a class="btn s" data-buy="emprendimiento" href="#">Comprar</a></div>
- <div class="card"><h3>Planificador de Deudas y Cuotas</h3>
+ <div class="card" id="p-deudas"><h3>Planificador de Deudas y Cuotas</h3>
   <ul><li>Todas tus deudas y cuotas en un lugar</li><li>Qué pagar primero para salir más rápido</li><li>Registro de pagos y saldo pendiente</li><li>Cuántos meses te faltan para quedar libre de deudas</li></ul>
   <div class="precio">USD 5</div><a class="btn s" data-buy="deudas" href="#">Comprar</a></div>
- <div class="card"><h3>Gestión de Alquileres</h3>
+ <div class="card" id="p-alquileres"><h3>Gestión de Alquileres</h3>
   <ul><li>Propiedades, inquilinos y contratos</li><li>Cobros con estado y días de atraso</li><li>Ajustes de precio y próximos vencimientos</li><li>Para dueños e inmobiliarias chicas</li></ul>
   <div class="precio">USD 9</div><a class="btn s" data-buy="alquileres" href="#">Comprar</a></div>
- <div class="card"><h3>Ventas por Instagram y WhatsApp</h3>
+ <div class="card" id="p-ventas"><h3>Ventas por Instagram y WhatsApp</h3>
   <ul><li>Pedidos con cliente, canal, producto y total</li><li>Cobrado, seña y saldo pendiente automáticos</li><li>Estado de envío: preparando, enviado, entregado</li><li>Resumen del mes: ventas por canal y mejores clientes</li></ul>
   <div class="precio">Próximamente</div><span class="btn s" style="opacity:.6;cursor:default">Próximamente</span></div>
 </div>
-<div class="combo"><h3 style="margin-top:0">Pack completo: las 9 planillas</h3>
+<div class="combo" id="p-pack"><h3 style="margin-top:0">Pack completo: las 9 planillas</h3>
  <p>Por separado salen USD 59. Ahorrás más del 65% y recibís gratis las planillas nuevas que saquemos.</p>
  <div class="precio">USD 19</div><a class="btn" data-buy="pack" href="#">Quiero el pack</a></div>
 </section>
