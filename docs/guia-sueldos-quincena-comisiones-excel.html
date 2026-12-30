@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo calcular sueldos por quincena con comisiones en Excel</title>
+<meta name="description" content="Guía práctica para calcular sueldos por quincena en Excel: pago por hora, por tarea y comisión sobre ventas, adelantos, fórmulas y un ejemplo numérico.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-sueldos-quincena-comisiones-excel.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Cómo calcular sueldos por quincena con comisiones en Excel"><meta property="og:description" content="Guía práctica para calcular sueldos por quincena en Excel: pago por hora, por tarea y comisión sobre ventas, adelantos, fórmulas y un ejemplo numérico."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-sueldos-quincena-comisiones-excel.html"><meta property="og:locale" content="es_AR">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.6}
+.w{max-width:680px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px;line-height:1.25}
+h2{font-size:21px;color:#1f7a4d;margin:28px 0 8px}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:18px 22px;margin:18px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:5px;font-size:14px;word-break:break-word}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#e8f5ee}
+.tw{overflow-x:auto}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center;margin:28px 0}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}.btn2{display:inline-block;margin-top:10px;color:#1f7a4d;font-weight:600}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Cómo calcular sueldos por quincena con comisiones en Excel</h1>
+<p>Una persona cobra por hora, otra por trabajo terminado, alguien suma un porcentaje de lo que vende y en el medio hubo un adelanto. Si eso está repartido entre un cuaderno y los chats, cada quincena es una discusión. Con una tabla de registro diario y unas pocas fórmulas podés ver cuánto le corresponde a cada uno y de dónde sale cada número.</p>
+
+<h2>1. Las tres formas de pago</h2>
+<ul>
+<li><b>Por hora</b>: horas trabajadas × valor de la hora.</li>
+<li><b>Por tarea</b>: cantidad de trabajos o piezas × valor de cada uno.</li>
+<li><b>Comisión</b>: ventas de la persona × porcentaje acordado.</li>
+</ul>
+<p>Se pueden combinar. La cuenta general es: <b>total a pagar = horas + tareas + comisión − adelantos</b>. Dejá acordado de antemano el valor de la hora, el de cada tarea y el porcentaje, y si la comisión se calcula sobre lo vendido o sobre lo efectivamente cobrado.</p>
+
+<h2>2. El registro diario</h2>
+<p>Armá una hoja llamada «Registro» con los títulos en la fila 1 y una fila por persona y por día:</p>
+<div class="tw"><table>
+<tr><th>Col.</th><th>Dato</th><th>Cómo cargarlo</th></tr>
+<tr><td>A</td><td>Fecha</td><td>En formato dd/mm/aaaa.</td></tr>
+<tr><td>B</td><td>Nombre</td><td>Escrito siempre igual (mejor con lista desplegable).</td></tr>
+<tr><td>C</td><td>Horas</td><td>Horas del día.</td></tr>
+<tr><td>D</td><td>Valor hora</td><td>El acordado para esa persona.</td></tr>
+<tr><td>E</td><td>Tareas</td><td>Cantidad terminada.</td></tr>
+<tr><td>F</td><td>Valor tarea</td><td>Pago por cada una.</td></tr>
+<tr><td>G</td><td>Ventas</td><td>Importe vendido.</td></tr>
+<tr><td>H</td><td>% comisión</td><td>Con formato porcentaje (5%).</td></tr>
+<tr><td>I</td><td>Adelanto</td><td>Plata entregada antes del pago.</td></tr>
+<tr><td>J</td><td>Ganado</td><td>Fórmula.</td></tr>
+<tr><td>K</td><td>Quincena</td><td>Fórmula.</td></tr>
+</table></div>
+<p>En J2 calculá lo ganado en el día y copiá la fórmula hacia abajo:</p>
+<div class="box"><code>=C2*D2 + E2*F2 + G2*H2</code></div>
+
+<h2>3. Separar 1ra y 2da quincena</h2>
+<p>La 1ra quincena va del día 1 al 15; la 2da, del 16 al último día del mes (sea 28, 29, 30 o 31). En K2:</p>
+<div class="box"><code>=TEXTO(MES(A2);"00")&amp;"/"&amp;AÑO(A2)&amp;SI(DIA(A2)&lt;=15;" - 1ra";" - 2da")</code></div>
+<p>En Excel en inglés es:</p>
+<div class="box"><code>=TEXT(MONTH(A2),"00")&amp;"/"&amp;YEAR(A2)&amp;IF(DAY(A2)&lt;=15," - 1ra"," - 2da")</code></div>
+<p>Una venta o una hora del 15 de diciembre queda como «12/2026 - 1ra», y una del 16 como «12/2026 - 2da».</p>
+
+<h2>4. Totales por persona y quincena</h2>
+<p>En una hoja «Liquidación» poné el nombre en A2 y la quincena en B2, escrita igual que en la columna K (por ejemplo, <code>12/2026 - 1ra</code>). Lo ganado (C2), con <code>SUMAR.SI.CONJUNTO</code> (<code>SUMIFS</code> en inglés):</p>
+<div class="box"><code>=SUMAR.SI.CONJUNTO(Registro!J:J; Registro!B:B; A2; Registro!K:K; B2)</code></div>
+<p>Los adelantos (D2):</p>
+<div class="box"><code>=SUMAR.SI.CONJUNTO(Registro!I:I; Registro!B:B; A2; Registro!K:K; B2)</code></div>
+<p>Y el total a pagar (E2):</p>
+<div class="box"><code>=C2-D2</code></div>
+<p>Cargá cada adelanto el mismo día en que lo entregás, así se descuenta en la quincena correspondiente. Si querés descontarlo en otra, usá una fecha de esa quincena y aclaralo en una columna de notas. Si el total da negativo, el adelanto superó lo ganado: acordá con la persona cómo pasa la diferencia a la próxima.</p>
+
+<h2>5. Ejemplo</h2>
+<p>En la quincena, Juan trabajó 80 horas a $2.500, vendió $600.000 con un 5% de comisión y había pedido un adelanto de $50.000.</p>
+<div class="tw"><table>
+<tr><th>Concepto</th><th>Cálculo</th><th>Importe</th></tr>
+<tr><td>Horas</td><td>80 × $2.500</td><td>$200.000</td></tr>
+<tr><td>Comisión</td><td>5% de $600.000</td><td>$30.000</td></tr>
+<tr><td>Adelanto</td><td>Se descuenta</td><td>−$50.000</td></tr>
+<tr><th>Total a pagar</th><th>200.000 + 30.000 − 50.000</th><th>$180.000</th></tr>
+</table></div>
+
+<h2>Antes de pagar, revisá</h2>
+<ul>
+<li>Que no haya un mismo nombre escrito de dos maneras.</li>
+<li>Que todas las filas tengan fecha y que las fórmulas lleguen hasta la última.</li>
+<li>Que las ventas anuladas o devueltas estén corregidas, según lo que hayan acordado.</li>
+<li>Que guardes el detalle de cada quincena para poder mostrarlo si hay dudas.</li>
+</ul>
+<p><b>Importante:</b> esta es una guía de cálculo práctico para ordenar tus cuentas. No reemplaza la liquidación legal, el recibo de sueldo ni el asesoramiento de un contador, que es quien puede decirte qué conceptos corresponden en tu caso.</p>
+<p>Para una cuenta rápida, también tenés la <a href="calculadora-sueldo-hora-quincena.html">calculadora de sueldo por hora y por quincena</a>.</p>
+
+<div class="cta"><b>¿Preferís no armarla vos?</b><p>La <b>Planilla Pagos y Comisiones por Quincena</b> trae el registro diario de tareas, horas y ventas por persona, calcula comisiones, descuenta adelantos y arma la liquidación de cada quincena.</p><a class="btn" href="index.html#p-quincena">Planilla Pagos y Comisiones por Quincena, USD 7</a><br><a class="btn2" href="index.html#p-pack">Ver el Pack completo</a></div>
+<p><small>Las fórmulas en español usan «;» como separador. Si tu Excel usa «,», reemplazalo. El nombre y los importes del ejemplo son ficticios.</small></p>
+</div>
+</body></html>

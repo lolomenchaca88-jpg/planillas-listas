@@ -13,7 +13,9 @@
 - [x] pin: Caja diaria ("¿Cuánta plata entró hoy?") — ya publicado (FacebookAd)
 - [x] pin: Finanzas año nuevo ("Tu plata ordenada en 2027") → calculadora-meta-ahorro
 - [x] mejora: pinLink y links de pines.html a la ficha/ancla específica de cada producto (no solo #productos)
-- [ ] seo: guía "Cómo calcular el sueldo de un empleado de comercio en Excel" → producto quincena
+- [x] seo: guía "Cómo calcular sueldos por quincena con comisiones en Excel" → producto quincena
+- [x] pin: Quincena ("¿Cuánto le pagás a cada uno esta quincena?")
+- [ ] pin: Emprendimiento/Pack ángulo nuevo con productos reales
 - [ ] producto: Planificador de metas de ahorro (varias metas, aportes, % avance)
 
 - [x] marketing: crear marketing/semana-01/ con 7 posts listos (imagen PNG 1000x1500 + texto + hashtags), uno por planilla/calculadora, para Pinterest, Facebook e Instagram; mandarlos al dueño con SendUserFile
