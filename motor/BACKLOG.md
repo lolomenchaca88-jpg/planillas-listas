@@ -15,8 +15,12 @@
 - [x] mejora: pinLink y links de pines.html a la ficha/ancla específica de cada producto (no solo #productos)
 - [x] seo: guía "Cómo calcular sueldos por quincena con comisiones en Excel" → producto quincena
 - [x] pin: Quincena ("¿Cuánto le pagás a cada uno esta quincena?")
-- [ ] pin: Emprendimiento/Pack ángulo nuevo con productos reales
-- [ ] producto: Planificador de metas de ahorro (varias metas, aportes, % avance)
+- [x] pin: Emprendimiento/Pack ángulo nuevo con productos reales (Pack 2027)
+- [x] producto: Planificador de metas de ahorro (varias metas, aportes, % avance)
+- [ ] seo: guía "Cómo planificar varias metas de ahorro en Excel" → producto metas (CTA a index#p-metas hasta que haya link)
+- [ ] pin: Metas de ahorro ("¿Cuánto tenés que ahorrar por mes?") — esperar link de pago
+- [ ] pin: Caja diaria ángulo nuevo ("¿Cerró la caja o falta plata?")
+- [ ] mejora: revisar textos de pines si siguen en 0 impresiones a mediados de enero
 
 - [x] marketing: crear marketing/semana-01/ con 7 posts listos (imagen PNG 1000x1500 + texto + hashtags), uno por planilla/calculadora, para Pinterest, Facebook e Instagram; mandarlos al dueño con SendUserFile
 - [x] marketing: crear marketing/afiliados-kit/ con 3 imágenes y 3 textos listos para que los afiliados compartan

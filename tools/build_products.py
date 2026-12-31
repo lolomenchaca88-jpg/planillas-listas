@@ -3,7 +3,7 @@ import sys, os
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
-from openpyxl.formatting.rule import CellIsRule
+from openpyxl.formatting.rule import CellIsRule, DataBarRule
 from openpyxl.chart import BarChart, Reference
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "productos"
@@ -829,4 +829,80 @@ def ventas_redes():
         f"Hay lugar para {NC-4} clientes y {NP-4} pedidos. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
     wb.save(f"{OUT}/ventas-instagram-whatsapp.xlsx")
 
-stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); deudas(); alquileres(); ventas_redes(); print("ok", os.listdir(OUT))
+def metas_ahorro():
+    import datetime
+    wb = Workbook(); M = wb.active; M.title = "Metas"
+    NM, NA = 34, 500
+    ap = lambda c: f"Aportes!${c}$5:${c}${NA}"
+
+    title(M, "Metas de ahorro", "Una fila por meta, sin repetir nombres. Completá las celdas amarillas (hay ejemplos: reemplazalos).")
+    head(M, 4, ["Meta", "Monto objetivo", "Fecha objetivo", "Ahorrado", "Falta", "% avance", "Meses restantes", "Aporte mensual sugerido", "Estado"],
+         [30, 18, 16, 16, 16, 18, 12, 18, 14])
+    dvm = DataValidation(type="decimal", operator="greaterThan", formula1="0", allow_blank=True, showErrorMessage=True, error="Ingresá un monto mayor a 0", errorTitle="Monto inválido")
+    dvf = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, showErrorMessage=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    M.add_data_validation(dvm); M.add_data_validation(dvf); dvm.add(f"B5:B{NM}"); dvf.add(f"C5:C{NM}")
+    for r in range(5, NM + 1):
+        for col in "ABC": M[f"{col}{r}"].fill = IN
+        M[f"D{r}"] = f'=IF(A{r}="","",SUMIF({ap("B")},A{r},{ap("C")}))'
+        M[f"E{r}"] = f'=IF(OR(A{r}="",N(B{r})<=0),"",MAX(0,B{r}-D{r}))'
+        M[f"F{r}"] = f'=IF(E{r}="","",IFERROR(MAX(0,MIN(1,D{r}/B{r})),""))'
+        M[f"G{r}"] = f'=IF(OR(E{r}="",N(C{r})=0),"",IFERROR(IF(C{r}<TODAY(),0,MAX(1,(YEAR(C{r})-YEAR(TODAY()))*12+MONTH(C{r})-MONTH(TODAY()))),""))'
+        M[f"H{r}"] = f'=IF(G{r}="","",IFERROR(E{r}/MAX(1,G{r}),""))'
+        M[f"I{r}"] = f'=IF(E{r}="","",IF(E{r}=0,"Cumplida",IF(G{r}="","Sin fecha",IF(G{r}=0,"Vencida","En curso"))))'
+        for col in "BDEH": M[f"{col}{r}"].number_format = MON
+        M[f"C{r}"].number_format = "dd/mm/yyyy"; M[f"F{r}"].number_format = "0.0%"; M[f"G{r}"].number_format = "0"
+    M.conditional_formatting.add(f"F5:F{NM}", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color=VERDE))
+    for txt, color in (("Cumplida", "C6EFCE"), ("Vencida", ROJO), ("Sin fecha", "FFE699")):
+        M.conditional_formatting.add(f"I5:I{NM}", CellIsRule(operator="equal", formula=[f'"{txt}"'], fill=PatternFill("solid", fgColor=color)))
+    ejm = [("Fondo de emergencia", 900000, datetime.date(2027, 12, 31)),
+           ("Vacaciones de invierno", 600000, datetime.date(2027, 6, 30)),
+           ("Notebook nueva", 1200000, datetime.date(2027, 9, 30)),
+           ("Regalo de cumpleaños", 80000, datetime.date(2027, 3, 31))]
+    for r, row in enumerate(ejm, 5):
+        for col, v in zip("ABC", row): M[f"{col}{r}"] = v
+
+    A = wb.create_sheet("Aportes"); title(A, "Aportes", "Anotá cada vez que separás plata para una meta. Si la sacás, cargá el monto en negativo.")
+    head(A, 4, ["Fecha", "Meta", "Monto"], [14, 30, 18])
+    dvfa = DataValidation(type="date", operator="greaterThan", formula1="36526", allow_blank=True, showErrorMessage=True, error="Ingresá una fecha válida (dd/mm/aaaa)", errorTitle="Fecha inválida")
+    dvl = DataValidation(type="list", formula1=f"=Metas!$A$5:$A${NM}", allow_blank=True, showErrorMessage=True, error="Elegí una meta cargada en la hoja Metas", errorTitle="Meta inválida")
+    dvn = DataValidation(type="decimal", operator="between", formula1="-1000000000000", formula2="1000000000000", allow_blank=True, showErrorMessage=True, error="Ingresá un número", errorTitle="Monto inválido")
+    for d in (dvfa, dvl, dvn): A.add_data_validation(d)
+    dvfa.add(f"A5:A{NA}"); dvl.add(f"B5:B{NA}"); dvn.add(f"C5:C{NA}")
+    for r in range(5, NA + 1):
+        for col in "ABC": A[f"{col}{r}"].fill = IN
+        A[f"A{r}"].number_format = "dd/mm/yyyy"; A[f"C{r}"].number_format = MON
+    d = lambda m, x: datetime.date(2026, m, x)
+    eja = [(d(10, 5), "Fondo de emergencia", 100000), (d(10, 6), "Vacaciones de invierno", 50000),
+           (d(11, 5), "Fondo de emergencia", 100000), (d(11, 6), "Notebook nueva", 180000),
+           (d(11, 10), "Regalo de cumpleaños", 40000), (d(12, 5), "Fondo de emergencia", 100000),
+           (d(12, 6), "Vacaciones de invierno", 100000), (d(12, 10), "Notebook nueva", 120000),
+           (d(12, 15), "Regalo de cumpleaños", 40000)]
+    for r, row in enumerate(eja, 5):
+        for col, v in zip("ABC", row): A[f"{col}{r}"] = v
+
+    R = wb.create_sheet("Resumen", 0); title(R, "Resumen de tus metas", "Se calcula solo desde 'Metas' y 'Aportes'.")
+    head(R, 4, ["Indicador", "Valor"], [34, 22]); R.freeze_panes = None
+    mm = lambda c: f"Metas!${c}$5:${c}${NM}"
+    filas = [("Total objetivo", f'=SUMIF({mm("A")},"?*",{mm("B")})', MON),
+             ("Total ahorrado en tus metas", f'=SUM({mm("D")})', MON),
+             ("Total que falta", f'=SUM({mm("E")})', MON),
+             ("% de avance general", '=IF(N(B5)=0,"",(B5-B7)/B5)', "0.0%"),
+             ("Aporte mensual sugerido (total)", f'=SUM({mm("H")})', MON),
+             ("Metas cumplidas", f'=COUNTIF({mm("I")},"Cumplida")', "0"),
+             ("Metas vencidas", f'=COUNTIF({mm("I")},"Vencida")', "0"),
+             ("Aportes sin meta válida", f'=SUM({ap("C")})-SUM({mm("D")})', MON)]
+    for i, (k, f, nf) in enumerate(filas, 5):
+        R[f"A{i}"] = k; R[f"A{i}"].font = Font(bold=True); R[f"B{i}"] = f; R[f"B{i}"].number_format = nf
+    R.conditional_formatting.add("B8", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color=VERDE))
+
+    instr(wb, "Planificador de Metas de Ahorro", [
+        "En 'Metas' cargá una fila por meta: nombre, monto objetivo y fecha para lograrla (hay ejemplos: reemplazalos, junto con los de 'Aportes'). No repitas nombres.",
+        "Cada vez que separás plata, anotala en 'Aportes': fecha, meta (lista desplegable) y monto.",
+        "En 'Metas' se calculan solos lo ahorrado, lo que falta, el % de avance (con barra) y los meses que quedan.",
+        "El aporte mensual sugerido es lo que falta dividido los meses restantes (mínimo 1). Si la fecha ya pasó, la meta figura como Vencida: poné una fecha nueva.",
+        "En 'Resumen' ves el total de todas tus metas. Si 'Aportes sin meta válida' no da 0, revisá que los nombres coincidan.",
+        f"Hay lugar para {NM-4} metas y {NA-4} aportes. Funciona en Excel y en Google Sheets (Archivo > Importar)."])
+    wb.active = 0
+    wb.save(f"{OUT}/metas-ahorro.xlsx")
+
+stock(); finanzas(); quincena(); presupuestos(); caja(); agenda(); emprendimiento(); deudas(); alquileres(); ventas_redes(); metas_ahorro(); print("ok", os.listdir(OUT))
