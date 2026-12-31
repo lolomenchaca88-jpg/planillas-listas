@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pin: pack</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes glow{50%{box-shadow:0 0 0 14px rgba(255,216,77,.35)}}
+.a{animation:rise .7s ease-out both}.g{animation:glow 2.2s 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.a,.g{animation:none}}
+</style>
+</helmet>
+<div style="width:1000px;height:1500px;box-sizing:border-box;padding:64px 72px;background:#eef7f1;display:flex;flex-direction:column;gap:30px;font-family:Inter,sans-serif;color:#14130f">
+<div class="a" style="display:flex;flex-direction:column;gap:20px">
+<span style="align-self:flex-start;background:#1f7a4d;color:#ffffff;font-weight:700;font-size:24px;letter-spacing:2px;padding:12px 22px;border-radius:999px">PACK COMPLETO · 9 PLANILLAS</span>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:80px;line-height:1.02;letter-spacing:-2px;color:#0f3d2a">Arrancá 2027 con todo tu negocio ordenado</h1>
+<p style="margin:0;font-size:32px;line-height:1.35;color:#3d5a4a">Stock, caja, clientes, sueldos, deudas y tu plata: todo en Excel, listo para usar.</p>
+</div>
+<div class="a" style="animation-delay:.3s;background:#ffffff;border-radius:28px;padding:36px 44px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(15,61,42,.12)"><div style="display:flex;gap:16px;align-items:center;font-size:30px;padding:8px 0;border-bottom:1px solid #e3ece6"><span style="color:#1f7a4d;font-weight:700">✓</span><span>Control de Stock y Ventas</span></div><div style="display:flex;gap:16px;align-items:center;font-size:30px;padding:8px 0;border-bottom:1px solid #e3ece6"><span style="color:#1f7a4d;font-weight:700">✓</span><span>Presupuesto y Finanzas Personales</span></div><div style="display:flex;gap:16px;align-items:center;font-size:30px;padding:8px 0;border-bottom:1px solid #e3ece6"><span style="color:#1f7a4d;font-weight:700">✓</span><span>Pagos y Comisiones por Quincena</span></div><div style="display:flex;gap:16px;align-items:center;font-size:30px;padding:8px 0;border-bottom:1px solid #e3ece6"><span style="color:#1f7a4d;font-weight:700">✓</span><span>Presupuestos y Cotizaciones</span></div><div style="display:flex;gap:16px;align-items:center;font-size:30px;padding:8px 0;border-bottom:1px solid #e3ece6"><span style="color:#1f7a4d;font-weight:700">✓</span><span>Control de Caja Diaria</span></div><div style="display:flex;gap:16px;align-items:center;font-size:30px;padding:8px 0;border-bottom:1px solid #e3ece6"><span style="color:#1f7a4d;font-weight:700">✓</span><span>Agenda de Turnos y Clientes</span></div><div style="display:flex;gap:16px;align-items:center;font-size:30px;padding:8px 0;border-bottom:1px solid #e3ece6"><span style="color:#1f7a4d;font-weight:700">✓</span><span>Gastos de un Emprendimiento</span></div><div style="display:flex;gap:16px;align-items:center;font-size:30px;padding:8px 0;border-bottom:1px solid #e3ece6"><span style="color:#1f7a4d;font-weight:700">✓</span><span>Planificador de Deudas y Cuotas</span></div><div style="display:flex;gap:16px;align-items:center;font-size:30px;padding:8px 0;border-bottom:1px solid #e3ece6"><span style="color:#1f7a4d;font-weight:700">✓</span><span>Gestión de Alquileres</span></div>
+<div class="g" style="margin-top:24px;background:#0f3d2a;color:#ffffff;border-radius:18px;padding:26px 32px;display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:30px;color:#cfe8da">Por separado <s>USD 59</s></span>
+<span style="font-family:'Space Grotesk',sans-serif;font-size:72px;font-weight:700;color:#ffd84d">USD 19</span>
+</div></div>
+<div class="a" style="animation-delay:.6s;margin-top:auto;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<span style="font-size:28px;color:#3d5a4a">Excel y Google Sheets · planillas nuevas gratis</span>
+<span style="margin-top:10px;background:#ffd84d;color:#14130f;font-weight:700;font-size:34px;padding:24px 40px;border-radius:16px">Ver el pack →</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
