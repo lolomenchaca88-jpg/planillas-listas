@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo planificar varias metas de ahorro en Excel</title>
+<meta name="description" content="Guía para planificar varias metas de ahorro a la vez en Excel: monto, fecha, aportes, cuánto falta, % de avance y aporte mensual, con fórmulas y ejemplo.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-metas-de-ahorro-excel.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Cómo planificar varias metas de ahorro en Excel"><meta property="og:description" content="Guía para planificar varias metas de ahorro a la vez en Excel: monto, fecha, aportes, cuánto falta, % de avance y aporte mensual, con fórmulas y ejemplo."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-metas-de-ahorro-excel.html"><meta property="og:locale" content="es_AR">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.6}
+.w{max-width:680px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px;line-height:1.25}
+h2{font-size:21px;color:#1f7a4d;margin:28px 0 8px}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:18px 22px;margin:18px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:5px;font-size:14px;word-break:break-word}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#e8f5ee}
+.tw{overflow-x:auto}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center;margin:28px 0}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}.btn2{display:inline-block;margin-top:10px;color:#1f7a4d;font-weight:600}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Cómo planificar varias metas de ahorro en Excel</h1>
+<p>Las vacaciones, un fondo para imprevistos, cambiar la compu: cuando ahorrás para varias cosas a la vez, la plata se mezcla y nunca sabés cuánto llevás de cada una ni si vas a llegar. Con dos hojas y cinco fórmulas podés ver, para cada meta, cuánto falta y cuánto tenés que separar por mes.</p>
+
+<h2>1. La hoja «Metas»</h2>
+<p>Una fila por meta, con los títulos en la fila 1. Cada meta con un nombre distinto:</p>
+<div class="tw"><table>
+<tr><th>Col.</th><th>Dato</th><th>Cómo cargarlo</th></tr>
+<tr><td>A</td><td>Meta</td><td>Nombre corto, sin repetir.</td></tr>
+<tr><td>B</td><td>Monto objetivo</td><td>Cuánto necesitás juntar.</td></tr>
+<tr><td>C</td><td>Fecha objetivo</td><td>Para cuándo (dd/mm/aaaa).</td></tr>
+<tr><td>D</td><td>Ahorrado</td><td>Fórmula.</td></tr>
+<tr><td>E</td><td>Falta</td><td>Fórmula.</td></tr>
+<tr><td>F</td><td>% avance</td><td>Fórmula, con formato porcentaje.</td></tr>
+<tr><td>G</td><td>Meses restantes</td><td>Fórmula.</td></tr>
+<tr><td>H</td><td>Aporte mensual</td><td>Fórmula.</td></tr>
+</table></div>
+
+<h2>2. La hoja «Aportes»</h2>
+<p>Cada vez que separás plata, anotá una fila: <b>Fecha</b> (A), <b>Meta</b> (B, escrita igual que en la hoja Metas; mejor con lista desplegable) y <b>Monto</b> (C). Si sacás plata de una meta, cargala en negativo. Así queda el historial y el total se calcula solo.</p>
+
+<h2>3. Las fórmulas (fila 2 de «Metas»)</h2>
+<p><b>Ahorrado</b> (D2): suma todos los aportes de esa meta.</p>
+<div class="box"><code>=SUMAR.SI(Aportes!B:B; A2; Aportes!C:C)</code></div>
+<p><b>Falta</b> (E2): nunca menos de cero.</p>
+<div class="box"><code>=MAX(0; B2-D2)</code></div>
+<p><b>% avance</b> (F2): tope en 100%.</p>
+<div class="box"><code>=SI(B2&gt;0; MIN(1; D2/B2); "")</code></div>
+<p><b>Meses restantes</b> (G2): meses entre este mes y el de la fecha objetivo, como mínimo 1.</p>
+<div class="box"><code>=MAX(1; (AÑO(C2)-AÑO(HOY()))*12 + MES(C2)-MES(HOY()))</code></div>
+<p><b>Aporte mensual</b> (H2): lo que falta repartido en los meses que quedan.</p>
+<div class="box"><code>=E2/G2</code></div>
+<p>En Excel en inglés: <code>SUMIF</code>, <code>IF</code>, <code>YEAR</code>, <code>MONTH</code> y <code>TODAY</code>, con «,» como separador. Por ejemplo: <code>=MAX(1,(YEAR(C2)-YEAR(TODAY()))*12+MONTH(C2)-MONTH(TODAY()))</code>.</p>
+<p>Como usa <code>HOY()</code>, el aporte mensual se recalcula solo: si un mes no ahorraste, el mes siguiente te muestra cuánto tenés que subir para llegar igual.</p>
+
+<h2>4. Ejemplo (calculado en enero de 2027)</h2>
+<div class="tw"><table>
+<tr><th>Meta</th><th>Objetivo</th><th>Fecha</th><th>Ahorrado</th><th>Falta</th><th>Meses</th><th>Por mes</th></tr>
+<tr><td>Vacaciones</td><td>$900.000</td><td>07/2027</td><td>$150.000</td><td>$750.000</td><td>6</td><td>$125.000</td></tr>
+<tr><td>Compu nueva</td><td>$1.200.000</td><td>10/2027</td><td>$300.000</td><td>$900.000</td><td>9</td><td>$100.000</td></tr>
+<tr><td>Fondo de emergencia</td><td>$600.000</td><td>12/2027</td><td>$50.000</td><td>$550.000</td><td>11</td><td>$50.000</td></tr>
+<tr><th>Total</th><th>$2.700.000</th><th></th><th>$500.000</th><th>$2.200.000</th><th></th><th>$275.000</th></tr>
+</table></div>
+<p>La suma de la última columna es lo que tenés que separar cada mes en total. Si $275.000 no te entra en el presupuesto, tenés tres palancas: correr una fecha, bajar un monto o priorizar una meta y pausar otra.</p>
+
+<h2>Consejos</h2>
+<ul>
+<li>Separá la plata el día que cobrás, no lo que sobra a fin de mes.</li>
+<li>Empezá por el fondo de emergencia: evita que un imprevisto te haga vaciar las otras metas.</li>
+<li>Si ahorrás en otra moneda, usá una sola para todas las metas o agregá una columna de moneda.</li>
+<li>Revisá la hoja una vez por mes, cuando cargás los aportes.</li>
+</ul>
+<p>Para una sola meta, probá la <a href="calculadora-meta-ahorro.html">calculadora de meta de ahorro</a>.</p>
+
+<div class="cta"><b>¿Preferís no armarla vos?</b><p>El <b>Planificador de Metas de Ahorro</b> trae las hojas Metas y Aportes listas, con lista desplegable, barra de avance, aporte mensual sugerido, estado de cada meta y resumen total.</p><a class="btn" href="index.html#p-metas">Ver el Planificador de Metas de Ahorro</a><br><a class="btn2" href="index.html#p-finanzas">Ver la planilla de Finanzas Personales</a></div>
+<p><small>Las fórmulas en español usan «;» como separador. Si tu Excel usa «,», reemplazalo. Los importes del ejemplo son ficticios.</small></p>
+</div>
+</body></html>

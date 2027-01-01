@@ -17,9 +17,11 @@
 - [x] pin: Quincena ("¿Cuánto le pagás a cada uno esta quincena?")
 - [x] pin: Emprendimiento/Pack ángulo nuevo con productos reales (Pack 2027)
 - [x] producto: Planificador de metas de ahorro (varias metas, aportes, % avance)
-- [ ] seo: guía "Cómo planificar varias metas de ahorro en Excel" → producto metas (CTA a index#p-metas hasta que haya link)
+- [x] seo: guía "Cómo planificar varias metas de ahorro en Excel" → producto metas (CTA a index#p-metas hasta que haya link)
 - [ ] pin: Metas de ahorro ("¿Cuánto tenés que ahorrar por mes?") — esperar link de pago
-- [ ] pin: Caja diaria ángulo nuevo ("¿Cerró la caja o falta plata?")
+- [x] pin: Caja diaria ángulo nuevo ("¿Cerró la caja o falta plata?")
+- [ ] pin: Alquileres ángulo nuevo ("¿Cuánto aumenta el alquiler este mes?") solo con funciones reales de la planilla
+- [ ] seo: guía "Cómo hacer un cierre de caja diario en Excel" → producto caja
 - [ ] mejora: revisar textos de pines si siguen en 0 impresiones a mediados de enero
 
 - [x] marketing: crear marketing/semana-01/ con 7 posts listos (imagen PNG 1000x1500 + texto + hashtags), uno por planilla/calculadora, para Pinterest, Facebook e Instagram; mandarlos al dueño con SendUserFile
