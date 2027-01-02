@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo hacer un cierre de caja diario en Excel</title>
+<meta name="description" content="Guía paso a paso para hacer el cierre de caja diario en Excel: saldo inicial, ingresos y egresos por medio de pago, efectivo contado, diferencia y resumen del mes.">
+<link rel="canonical" href="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-cierre-de-caja-excel.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Cómo hacer un cierre de caja diario en Excel"><meta property="og:description" content="Guía paso a paso para hacer el cierre de caja diario en Excel: saldo inicial, ingresos y egresos por medio de pago, efectivo contado, diferencia y resumen del mes."><meta property="og:url" content="https://lolomenchaca88-jpg.github.io/planillas-listas/guia-cierre-de-caja-excel.html"><meta property="og:locale" content="es_AR">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;background:#fafafa;line-height:1.6}
+.w{max-width:680px;margin:0 auto;padding:32px 20px}h1{font-size:28px;color:#1f7a4d;margin:0 0 6px;line-height:1.25}
+h2{font-size:21px;color:#1f7a4d;margin:28px 0 8px}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:18px 22px;margin:18px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:5px;font-size:14px;word-break:break-word}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#e8f5ee}
+.tw{overflow-x:auto}
+.cta{background:#e8f5ee;border:2px solid #1f7a4d;border-radius:14px;padding:20px;text-align:center;margin:28px 0}
+.btn{display:inline-block;background:#1f7a4d;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+small{color:#666}.btn2{display:inline-block;margin-top:10px;color:#1f7a4d;font-weight:600}
+</style>
+</head>
+<body><div class="w">
+<a href="index.html">← Planillas Listas</a>
+<h1>Cómo hacer un cierre de caja diario en Excel</h1>
+<p>El cierre de caja responde una pregunta concreta: ¿la plata que hay en el cajón es la que tendría que haber? Para saberlo cada día necesitás anotar los movimientos, calcular el efectivo esperado, contar el real y comparar. Se arma con una hoja de movimientos, una de cierre y unas pocas fórmulas.</p>
+
+<h2>1. Anotá cada ingreso y egreso</h2>
+<p>En una hoja «Movimientos», con los títulos en la fila 1, cargá una fila por movimiento:</p>
+<div class="tw"><table>
+<tr><th>Col.</th><th>Dato</th><th>Cómo cargarlo</th></tr>
+<tr><td>A</td><td>Fecha</td><td>dd/mm/aaaa, sin hora.</td></tr>
+<tr><td>B</td><td>Concepto</td><td>Venta, pago a proveedor, flete, retiro, etc.</td></tr>
+<tr><td>C</td><td>Tipo</td><td>Ingreso o Egreso (lista desplegable).</td></tr>
+<tr><td>D</td><td>Medio de pago</td><td>Efectivo, Débito, Crédito, Transferencia o MercadoPago.</td></tr>
+<tr><td>E</td><td>Monto</td><td>Siempre en positivo: el tipo define si suma o resta.</td></tr>
+</table></div>
+<p>Anotá también la plata que sacás del cajón (un retiro o un depósito en el banco) como egreso en efectivo. Si no, te va a aparecer como faltante.</p>
+
+<h2>2. Armá la hoja «Cierre»</h2>
+<p>Una fila por día:</p>
+<div class="tw"><table>
+<tr><th>Col.</th><th>Dato</th><th>Cómo cargarlo</th></tr>
+<tr><td>A</td><td>Fecha</td><td>La escribís vos.</td></tr>
+<tr><td>B</td><td>Saldo inicial</td><td>A mano solo el primer día; después, fórmula.</td></tr>
+<tr><td>C</td><td>Ingresos en efectivo</td><td>Fórmula.</td></tr>
+<tr><td>D</td><td>Egresos en efectivo</td><td>Fórmula.</td></tr>
+<tr><td>E</td><td>Efectivo esperado</td><td>Fórmula.</td></tr>
+<tr><td>F</td><td>Efectivo contado</td><td>Lo que contás al cerrar.</td></tr>
+<tr><td>G</td><td>Diferencia</td><td>Fórmula.</td></tr>
+<tr><td>H</td><td>Estado</td><td>Fórmula.</td></tr>
+</table></div>
+
+<h2>3. Las fórmulas</h2>
+<p><b>Saldo inicial</b>: en B2 escribí a mano lo que había en el cajón al empezar. Desde B3, el día arranca con lo contado el día anterior (o con el esperado, si no lo contaste):</p>
+<div class="box"><code>=SI(F2&lt;&gt;""; F2; E2)</code></div>
+<p><b>Ingresos en efectivo</b> (C2): suma solo lo que entró en efectivo ese día.</p>
+<div class="box"><code>=SUMAR.SI.CONJUNTO(Movimientos!E:E; Movimientos!A:A; A2; Movimientos!C:C; "Ingreso"; Movimientos!D:D; "Efectivo")</code></div>
+<p><b>Egresos en efectivo</b> (D2): igual, con «Egreso».</p>
+<div class="box"><code>=SUMAR.SI.CONJUNTO(Movimientos!E:E; Movimientos!A:A; A2; Movimientos!C:C; "Egreso"; Movimientos!D:D; "Efectivo")</code></div>
+<p><b>Efectivo esperado</b> (E2):</p>
+<div class="box"><code>=B2+C2-D2</code></div>
+<p><b>Diferencia</b> (G2): contado menos esperado. Queda vacía hasta que cargues el conteo.</p>
+<div class="box"><code>=SI(F2=""; ""; F2-E2)</code></div>
+<p><b>Estado</b> (H2):</p>
+<div class="box"><code>=SI(F2=""; ""; SI(REDONDEAR(G2;2)=0; "OK"; SI(G2&lt;0; "FALTANTE"; "SOBRANTE")))</code></div>
+<p>En Excel en inglés: <code>SUMIFS</code>, <code>IF</code> y <code>ROUND</code>, con «,» como separador.</p>
+<p>Los cobros con débito, crédito, transferencia o MercadoPago no entran en esta cuenta porque no están en el cajón. Controlalos aparte contra el resumen de cada medio.</p>
+
+<h2>4. Ejemplo con dos días</h2>
+<p>El 04/01/2027 la caja empieza con $20.000 y se anotan estos movimientos:</p>
+<div class="tw"><table>
+<tr><th>Concepto</th><th>Tipo</th><th>Medio de pago</th><th>Monto</th></tr>
+<tr><td>Ventas</td><td>Ingreso</td><td>Efectivo</td><td>$85.000</td></tr>
+<tr><td>Ventas</td><td>Ingreso</td><td>Débito</td><td>$40.000</td></tr>
+<tr><td>Ventas</td><td>Ingreso</td><td>MercadoPago</td><td>$30.000</td></tr>
+<tr><td>Ventas</td><td>Ingreso</td><td>Transferencia</td><td>$15.000</td></tr>
+<tr><td>Proveedor</td><td>Egreso</td><td>Efectivo</td><td>$32.000</td></tr>
+<tr><td>Flete</td><td>Egreso</td><td>Efectivo</td><td>$3.000</td></tr>
+<tr><td>Proveedor</td><td>Egreso</td><td>Transferencia</td><td>$25.000</td></tr>
+</table></div>
+<p>El 05/01/2027 entran $60.000 en efectivo por ventas y salen $50.000 en efectivo para el banco. Los cierres quedan así:</p>
+<div class="tw"><table>
+<tr><th>Fecha</th><th>Saldo inicial</th><th>Ingresos ef.</th><th>Egresos ef.</th><th>Esperado</th><th>Contado</th><th>Diferencia</th><th>Estado</th></tr>
+<tr><td>04/01</td><td>$20.000</td><td>$85.000</td><td>$35.000</td><td>$70.000</td><td>$69.500</td><td>-$500</td><td>FALTANTE</td></tr>
+<tr><td>05/01</td><td>$69.500</td><td>$60.000</td><td>$50.000</td><td>$79.500</td><td>$79.700</td><td>$200</td><td>SOBRANTE</td></tr>
+</table></div>
+
+<h2>5. Resumen del mes</h2>
+<p>En una tercera hoja, sumá ingresos y egresos de cada medio de pago entre el primer y el último día del mes. Si los dos días del ejemplo fueran todo el mes:</p>
+<div class="tw"><table>
+<tr><th>Medio de pago</th><th>Ingresos</th><th>Egresos</th><th>Neto</th></tr>
+<tr><td>Efectivo</td><td>$145.000</td><td>$85.000</td><td>$60.000</td></tr>
+<tr><td>Débito</td><td>$40.000</td><td>$0</td><td>$40.000</td></tr>
+<tr><td>Crédito</td><td>$0</td><td>$0</td><td>$0</td></tr>
+<tr><td>Transferencia</td><td>$15.000</td><td>$25.000</td><td>-$10.000</td></tr>
+<tr><td>MercadoPago</td><td>$30.000</td><td>$0</td><td>$30.000</td></tr>
+<tr><th>Total</th><th>$230.000</th><th>$110.000</th><th>$120.000</th></tr>
+</table></div>
+<p>La diferencia de caja acumulada es de -$300 (-$500 + $200). Mirá también día por día: un sobrante puede tapar un faltante en el total. Ojo: el neto no es la ganancia del negocio, y un depósito en el banco cuenta como egreso de efectivo aunque no sea un gasto.</p>
+
+<h2>Preguntas frecuentes</h2>
+<p><b>¿Qué reviso si hay una diferencia?</b><br>Volvé a contar y después buscá movimientos sin anotar, montos mal tipeados, el medio de pago equivocado o una fecha de otro día.</p>
+<p><b>¿Borro la diferencia para el día siguiente?</b><br>No hace falta: el día siguiente arranca con el efectivo que contaste, y la diferencia queda registrada en su fecha.</p>
+<p><b>¿Sirve en Google Sheets?</b><br>Sí, las fórmulas de esta guía funcionan también ahí.</p>
+
+<div class="cta"><b>¿Preferís no armarla vos?</b><p>El <b>Control de Caja Diaria</b> trae las hojas Movimientos, Cierre diario y Resumen listas: listas desplegables, cierre con diferencia y estado automáticos, totales del mes por medio de pago y gráfico.</p><a class="btn" href="index.html#p-caja">Ver el Control de Caja Diaria</a><br><a class="btn2" href="index.html#p-pack">Ver el Pack completo de planillas</a></div>
+<p><small>Las fórmulas en español usan «;» como separador. Si tu Excel usa «,», reemplazalo. Los importes del ejemplo son ficticios.</small></p>
+</div>
+</body></html>

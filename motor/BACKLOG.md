@@ -20,8 +20,10 @@
 - [x] seo: guía "Cómo planificar varias metas de ahorro en Excel" → producto metas (CTA a index#p-metas hasta que haya link)
 - [ ] pin: Metas de ahorro ("¿Cuánto tenés que ahorrar por mes?") — esperar link de pago
 - [x] pin: Caja diaria ángulo nuevo ("¿Cerró la caja o falta plata?")
-- [ ] pin: Alquileres ángulo nuevo ("¿Cuánto aumenta el alquiler este mes?") solo con funciones reales de la planilla
-- [ ] seo: guía "Cómo hacer un cierre de caja diario en Excel" → producto caja
+- [x] pin: Alquileres ángulo nuevo ("¿Cuánto aumenta el alquiler este mes?") solo con funciones reales de la planilla
+- [x] seo: guía "Cómo hacer un cierre de caja diario en Excel" → producto caja
+- [ ] pin: Agenda ángulo nuevo ("¿Cuánto perdés por cada turno vacío?") solo con funciones reales
+- [ ] seo: calculadora de ajuste de alquiler por % y frecuencia → producto alquileres
 - [ ] mejora: revisar textos de pines si siguen en 0 impresiones a mediados de enero
 
 - [x] marketing: crear marketing/semana-01/ con 7 posts listos (imagen PNG 1000x1500 + texto + hashtags), uno por planilla/calculadora, para Pinterest, Facebook e Instagram; mandarlos al dueño con SendUserFile
